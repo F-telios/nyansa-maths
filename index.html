@@ -2519,21 +2519,21 @@ var SHS = (function () {
 /* ============ SETTINGS — edit these ============ */
 const CONFIG = {
   brand: 'Nyansa Maths',
-  price: 'GH₵ 100 per term',
-  priceFr: 'GH₵ 100 par trimestre',
-  priceShort: 'GH₵ 100',
-  priceBoth: 'GH₵ 170 per term for Maths + English (save GH₵ 30)',
-  priceBothFr: 'GH₵ 170 par trimestre pour Maths + Anglais (économisez GH₵ 30)',
-  priceShs2: 'GH₵ 170 per term for any 2 SHS subjects (save GH₵ 30)',
-  priceShs2Fr: 'GH₵ 170 par trimestre pour 2 matières SHS au choix (économisez GH₵ 30)',
+  price: 'GH₵ 40 per term',
+  priceFr: 'GH₵ 40 par trimestre',
+  priceShort: 'GH₵ 40',
+  priceBoth: 'GH₵ 70 per term for Maths + English (save GH₵ 10)',
+  priceBothFr: 'GH₵ 70 par trimestre pour Maths + Anglais (économisez GH₵ 10)',
+  priceShs2: 'GH₵ 70 per term for any 2 SHS subjects (save GH₵ 10)',
+  priceShs2Fr: 'GH₵ 70 par trimestre pour 2 matières SHS au choix (économisez GH₵ 10)',
   momoNumber: '059 835 6726',
   momoName: 'Florent Saliou',
   whatsapp: '233240713294',   // international format, digits only
   freePapers: 1,             // papers free at every level (0 = everything paid)
   papersPerLevel: 30,
   questionsPerPaper: 20,
-  familyPrice: 'GH₵ 80 per child per term (one subject) when 2 or more children join',
-  familyPriceFr: 'GH₵ 80 par enfant et par trimestre (une matière) à partir de 2 enfants',
+  familyPrice: 'GH₵ 35 per child per term (one subject) when 2 or more children join',
+  familyPriceFr: 'GH₵ 35 par enfant et par trimestre (une matière) à partir de 2 enfants',
   schoolPrice: 'GH₵ 400 per class per term (one code for all pupils in the class)',
   schoolPriceFr: 'GH₵ 400 par classe et par trimestre (un seul code pour toute la classe)',
   agentCommission: 5,        // GH₵ paid to an agent for each parent they bring
@@ -2933,10 +2933,10 @@ const toPlain = h => String(h).replace(/<sup>(.*?)<\/sup>/g, (m, x) => x.replace
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
 const SLUG_OF = ['', 'class-1', 'class-2', 'class-3', 'class-4', 'class-5', 'class-6', 'jhs-1', 'jhs-2', 'jhs-3', 'shs-1', 'shs-2', 'shs-3'];
 const subjSlug = s => s === 'maths' ? '' : '-' + s;
-const shsPrice = n => n <= 1 ? 100 : 170 + (n - 2) * 70;   // tutor's default amount; edit it if you agreed another price
+const shsPrice = n => n <= 1 ? 40 : 70 + (n - 2) * 30;   // tutor's default amount; edit it if you agreed another price
 window.nyShsPrice = () => { const n = document.querySelectorAll('input[name=gsx]:checked').length, gp = $('#gp'); if (gp) gp.value = shsPrice(n); };
 window.nyShsToggle = () => { const v = $('#gc').value, shs = v !== 'A' && isShs(v); $('#gsb').style.display = shs ? 'none' : ''; $('#gss').style.display = shs ? '' : 'none';
-  if (shs) nyShsPrice(); else { const gs = $('#gs'); $('#gp').value = gs && gs.value === 'both' ? 170 : 100; } };
+  if (shs) nyShsPrice(); else { const gs = $('#gs'); $('#gp').value = gs && gs.value === 'both' ? 70 : 40; } };
 function makeQotd(cls, sub){
   for (let k = 0; k < 30; k++){
     const qs = genQs(sub, cls, cls >= 7 ? 2 : 1, 1000 + Math.floor(Math.random() * 9000), 'en');
@@ -2966,13 +2966,13 @@ function tutorView(){
     <p class="sub">When a parent pays, make a code for their child’s class and send it to them. Each code is also saved in your sales record on this device.</p>
     <div class="grid2">
       <div><label for="gc">Class</label><select id="gc" onchange="nyShsToggle()">${CLASSES.map(c => `<option value="${c.id}">${c.n}</option>`).join('')}<option value="A">All basic classes, Class 1 – JHS 3 (family / school)</option></select></div>
-      <div id="gsb"><label for="gs">Subject</label><select id="gs" onchange="document.getElementById('gp').value=this.value==='both'?170:100"><option value="maths">Maths (${esc(CONFIG.priceShort)})</option><option value="english">English (${esc(CONFIG.priceShort)})</option><option value="both">Maths + English (GH₵ 170)</option></select></div>
+      <div id="gsb"><label for="gs">Subject</label><select id="gs" onchange="document.getElementById('gp').value=this.value==='both'?70:40"><option value="maths">Maths (${esc(CONFIG.priceShort)})</option><option value="english">English (${esc(CONFIG.priceShort)})</option><option value="both">Maths + English (GH₵ 70)</option></select></div>
       <div id="gss" style="display:none"><label>SHS subjects (tick all that were paid for)</label><div class="chks">${SHS_SUBJ.map((k, i) => `<label class="chk"><input type="checkbox" name="gsx" value="${k}" ${i === 0 ? 'checked' : ''} onchange="nyShsPrice()"> ${SUBJ[k].en}</label>`).join('')}</div></div>
       <div><label for="gm">Valid for</label><select id="gm"><option value="1">This month (until end of ${yymmEn(now)})</option><option value="2">2 months</option><option value="3" selected>3 months (a term)</option><option value="6">6 months</option><option value="12">12 months</option></select></div>
       <div><label for="gn">How many codes</label><select id="gn">${[1,2,3,5,10,20,40].map(n => `<option>${n}</option>`).join('')}</select></div>
       <div><label for="gw">Parent / school name</label><input id="gw" class="inp" placeholder="e.g. Mrs Mensah"></div>
       <div><label for="ga">Agent (if referred)</label><input id="ga" class="inp" placeholder="e.g. KOFI" list="agl"><datalist id="agl">${Object.keys(agents).map(k => `<option value="${esc(k)}">`).join('')}</datalist></div>
-      <div><label for="gp">Amount paid (GH₵, total)</label><input id="gp" class="inp" type="number" inputmode="decimal" value="100"></div>
+      <div><label for="gp">Amount paid (GH₵, total)</label><input id="gp" class="inp" type="number" inputmode="decimal" value="40"></div>
     </div>
     <div class="nav" style="justify-content:flex-start"><button class="btn gold" data-a="gen">Generate codes</button></div><div id="gmsg" class="msg e"></div>
     <div class="codes">${S.gen.map((g, i) => `<div class="code"><span>${g.code}</span><span class="sub" style="font-family:Nunito;font-size:13px">${codeLabel(g.cls)} · until end of ${yymmEn(g.yymm)}</span><button class="btn ghost" data-a="copy" data-c="${i}">Copy message</button></div>`).join('')}</div>
