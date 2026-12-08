@@ -138,6 +138,7 @@ section{padding:26px 0}
 .pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.pstats>div{background:var(--paper,#fffdf6);border:1.5px solid var(--line,#d9d2bd);border-radius:14px;padding:12px;text-align:center}.pstats b{display:block;font-size:24px}.pstats small{color:var(--muted,#6b6b6b)}
 .pg{margin:14px 0}.tp{margin:10px 0}.tpl{display:flex;justify-content:space-between;font-weight:700;font-size:15px}.tpb{height:10px;border-radius:6px;background:#ece6d3;overflow:hidden;margin:4px 0}.tpb i{display:block;height:100%;border-radius:6px}.tp small{color:var(--muted,#6b6b6b)}
 .hr{display:grid;grid-template-columns:90px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px dashed #ddd5bf;font-size:14px}.hr:last-child{border:none}
+.thq h3{margin:0 0 8px}.thq h3 small{font-weight:400;color:var(--muted,#6b6b6b)}.thp{padding:10px 0;border-top:1px dashed #ddd5bf}.thp .q{margin-bottom:8px}.thp .q small{color:var(--muted,#6b6b6b)}.ma{background:#eef6ee;border-left:4px solid #1e7d3a;padding:8px 10px;border-radius:8px;margin:6px 0;font-size:15px}.selfm{display:flex;gap:8px;flex-wrap:wrap}
 .contacts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.wa.sms{background:#1f6fd1}.wa.mail{background:#9b2848}.fcontact a{color:inherit}
 .wa{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;text-decoration:none;min-height:44px}
 .price{font-family:"Baloo 2";font-size:28px;color:var(--board)}
@@ -2500,7 +2501,217 @@ var SHS = (function () {
     11: [chEnthalpy, chRate, chEquil, chAcid, chShape, chOrgName, chOrgFacts, chPeriodic, chBond, chMoles, chStoich, chQual, chGas],
     12: [chPH, chRedox, chElectro, chAcid, chEquil, chOrgFacts, chEnthalpy, chRate, chStoich, chMoles, chShape, chPeriodic]
   };
-  var BANKS = { core: CORE, elective: ELECT, physics: PHYS, chemistry: CHEM };
+  /* ================= JHS INTEGRATED SCIENCE (B7–B9, Common Core Programme) ================= */
+  var sMatter = bank('Diversity of matter', [
+    ['Which of these is a living thing?', 'A mushroom', ['A stone', 'A plastic cup', 'Water'], 'A mushroom (fungus) feeds, grows, respires and reproduces.'],
+    ['Which is NOT a characteristic of living things?', 'Rusting', ['Respiration', 'Reproduction', 'Excretion'], 'Rusting is a chemical change in iron, not a life process.'],
+    ['The basic unit of life is the', 'cell', ['atom', 'tissue', 'organ'], 'All living things are made of one or more cells.'],
+    ['Which part of a plant cell is NOT found in an animal cell?', 'Cell wall', ['Nucleus', 'Cell membrane', 'Cytoplasm'], 'Plant cells have a cell wall (and chloroplasts); animal cells do not.'],
+    ['The part of the cell that controls its activities is the', 'nucleus', ['cytoplasm', 'vacuole', 'cell wall'], 'The nucleus contains genetic material and controls the cell.'],
+    ['Chlorophyll is found in the', 'chloroplast', ['nucleus', 'mitochondrion', 'vacuole'], 'Chloroplasts trap light energy for photosynthesis.'],
+    ['Animals with a backbone are called', 'vertebrates', ['invertebrates', 'arthropods', 'molluscs'], 'Fish, amphibians, reptiles, birds and mammals have backbones.'],
+    ['Which of these is an invertebrate?', 'Snail', ['Frog', 'Lizard', 'Tilapia'], 'A snail is a mollusc and has no backbone.'],
+    ['A bat is classified as a', 'mammal', ['bird', 'reptile', 'amphibian'], 'Bats have fur and feed their young with milk.'],
+    ['Which group of animals has three body parts and six legs?', 'Insects', ['Spiders', 'Millipedes', 'Crabs'], 'Insects have a head, thorax and abdomen with six legs.'],
+    ['Which of the following is a non-flowering plant?', 'Fern', ['Maize', 'Mango', 'Hibiscus'], 'Ferns reproduce with spores, not flowers and seeds.'],
+    ['Matter is anything that', 'has mass and occupies space', ['can be seen only', 'is hard', 'gives out light'], 'Solids, liquids and gases are all matter.'],
+    ['Which state of matter has a definite volume but no definite shape?', 'Liquid', ['Solid', 'Gas', 'Plasma'], 'Liquids take the shape of their container but keep their volume.'],
+    ['The change from liquid to gas is called', 'evaporation', ['condensation', 'melting', 'freezing'], 'Heating a liquid turns it into vapour.'],
+    ['The change from gas to liquid is called', 'condensation', ['evaporation', 'sublimation', 'melting'], 'Cooling vapour turns it back into liquid.'],
+    ['Which substance sublimes when heated?', 'Iodine', ['Salt', 'Sugar', 'Sand'], 'Iodine changes directly from solid to vapour.'],
+    ['Which of these is a pure substance?', 'Distilled water', ['Sea water', 'Air', 'Palm wine'], 'Distilled water has only one substance, H₂O.'],
+    ['Common salt (sodium chloride) is an example of a', 'compound', ['element', 'mixture', 'metal'], 'It is made of sodium and chlorine chemically combined.'],
+    ['Which of these is an element?', 'Oxygen', ['Water', 'Salt', 'Air'], 'Oxygen is made of only one kind of atom.'],
+    ['Air is an example of a', 'mixture', ['compound', 'element', 'metal'], 'Air contains nitrogen, oxygen, carbon dioxide and other gases, not chemically combined.'],
+    ['Which method is best for separating sand from water?', 'Filtration', ['Evaporation', 'Distillation', 'Sublimation'], 'The sand stays on the filter paper; the water passes through.'],
+    ['Which method separates salt from salt solution?', 'Evaporation', ['Filtration', 'Decantation', 'Sieving'], 'Heating removes the water and leaves the salt.'],
+    ['Which method separates the dyes in ink?', 'Chromatography', ['Filtration', 'Sieving', 'Magnetism'], 'Different dyes move up the paper at different speeds.'],
+    ['Iron filings can be separated from sulphur powder using a', 'magnet', ['sieve', 'filter paper', 'funnel'], 'Iron is magnetic; sulphur is not.'],
+    ['The smallest particle of an element is the', 'atom', ['molecule', 'cell', 'ion'], 'An atom keeps the properties of the element.'],
+    ['The positively charged particle in an atom is the', 'proton', ['electron', 'neutron', 'nucleus'], 'Protons are in the nucleus; electrons are negative; neutrons have no charge.'],
+    ['Which of these metals is liquid at room temperature?', 'Mercury', ['Iron', 'Copper', 'Gold'], 'Mercury melts at about −39 °C.'],
+    ['Which of these is a good conductor of electricity?', 'Copper', ['Rubber', 'Wood', 'Plastic'], 'Metals such as copper have free electrons.'],
+    ['Lime juice turns blue litmus paper', 'red', ['blue', 'green', 'yellow'], 'Lime juice is acidic.'],
+    ['A solution with pH 7 is', 'neutral', ['strongly acidic', 'strongly alkaline', 'weakly acidic'], 'pH below 7 is acidic, above 7 is alkaline.'],
+    ['Wood ash solution is', 'alkaline (basic)', ['acidic', 'neutral', 'salty only'], 'Wood ash contains potassium carbonate, which is alkaline; it is used in making local soap.']
+  ]);
+  var sCycles = bank('Cycles', [
+    ['The process by which green plants make food using sunlight is called', 'photosynthesis', ['respiration', 'transpiration', 'digestion'], 'Plants use carbon dioxide, water and light to make glucose and oxygen.'],
+    ['Which gas do plants take in during photosynthesis?', 'Carbon dioxide', ['Oxygen', 'Nitrogen', 'Hydrogen'], 'CO₂ + water → glucose + oxygen (with light and chlorophyll).'],
+    ['The loss of water vapour from the leaves of a plant is called', 'transpiration', ['respiration', 'germination', 'pollination'], 'Water evaporates mainly through the stomata.'],
+    ['The transfer of pollen from the anther to the stigma is called', 'pollination', ['fertilisation', 'germination', 'dispersal'], 'It can be done by insects, wind, water or animals.'],
+    ['The male part of a flower is the', 'stamen', ['pistil', 'sepal', 'ovary'], 'The stamen is made of the anther and filament.'],
+    ['Seeds that are dispersed by wind are usually', 'light, with wings or hairs', ['heavy and hard', 'juicy and colourful', 'hooked'], 'Example: the seeds of the silk cotton tree.'],
+    ['Which condition is NOT needed for seed germination?', 'Light', ['Water', 'Oxygen', 'Suitable temperature'], 'Most seeds germinate in the dark; they need water, air and warmth.'],
+    ['The stages in the life cycle of a mosquito are', 'egg, larva, pupa, adult', ['egg, nymph, adult', 'egg, adult', 'larva, egg, adult'], 'Mosquitoes undergo complete metamorphosis.'],
+    ['A cockroach develops by incomplete metamorphosis. Its stages are', 'egg, nymph, adult', ['egg, larva, pupa, adult', 'egg, pupa, adult', 'larva, adult'], 'The nymph looks like a small adult without wings.'],
+    ['In the water cycle, water vapour cools to form clouds by', 'condensation', ['evaporation', 'transpiration', 'infiltration'], 'Cooling turns vapour into tiny water droplets.'],
+    ['Which process returns water to the earth in the water cycle?', 'Precipitation (rain)', ['Evaporation', 'Transpiration', 'Condensation'], 'Rain, hail and snow are precipitation.'],
+    ['Nitrogen-fixing bacteria are found in the root nodules of', 'legumes such as groundnut', ['maize', 'cassava', 'yam'], 'They convert nitrogen from the air into compounds plants can use.'],
+    ['Crop rotation helps to', 'maintain soil fertility and control pests', ['increase soil erosion', 'kill all soil organisms', 'make the soil acidic'], 'Different crops use different nutrients and break pest cycles.'],
+    ['Which of these is a cereal crop?', 'Maize', ['Yam', 'Cocoa', 'Tomato'], 'Cereals include maize, rice, millet and sorghum.'],
+    ['Which of these is a cash crop grown widely in Ghana?', 'Cocoa', ['Garden egg', 'Okro', 'Pepper'], 'Cocoa is one of Ghana’s main export crops.'],
+    ['The breaking down of rocks into smaller particles is called', 'weathering', ['erosion', 'leaching', 'deposition'], 'Weathering forms soil over time.'],
+    ['Which soil type holds the most water?', 'Clay soil', ['Sandy soil', 'Gravel', 'Loamy sand'], 'Clay has tiny particles and small pores.'],
+    ['The best soil for most crops is', 'loamy soil', ['sandy soil', 'clay soil', 'rocky soil'], 'Loam has a good mix of sand, silt, clay and humus.'],
+    ['Decayed plant and animal matter in the soil is called', 'humus', ['silt', 'gravel', 'lime'], 'Humus improves soil fertility and water holding.']
+  ]);
+  var sSystems = bank('Systems', [
+    ['Which organ pumps blood round the body?', 'Heart', ['Lungs', 'Liver', 'Kidney'], 'The heart is a muscular pump.'],
+    ['Blood vessels that carry blood away from the heart are', 'arteries', ['veins', 'capillaries', 'nerves'], 'Arteries have thick walls because the blood is under high pressure.'],
+    ['Which blood cells fight infection?', 'White blood cells', ['Red blood cells', 'Platelets', 'Plasma'], 'White cells destroy germs and make antibodies.'],
+    ['Red blood cells carry oxygen using', 'haemoglobin', ['chlorophyll', 'insulin', 'plasma'], 'Haemoglobin combines with oxygen in the lungs.'],
+    ['Gaseous exchange in humans takes place in the', 'alveoli of the lungs', ['trachea', 'stomach', 'heart'], 'Oxygen enters the blood and carbon dioxide leaves it in the alveoli.'],
+    ['Digestion of starch begins in the', 'mouth', ['stomach', 'small intestine', 'large intestine'], 'Saliva contains the enzyme amylase.'],
+    ['Most digested food is absorbed in the', 'small intestine', ['stomach', 'large intestine', 'oesophagus'], 'Villi give a large surface area for absorption.'],
+    ['Which organ removes urea from the blood?', 'Kidney', ['Heart', 'Lungs', 'Stomach'], 'Kidneys filter blood and form urine.'],
+    ['The longest bone in the human body is the', 'femur (thigh bone)', ['humerus', 'skull', 'rib'], 'The femur is in the thigh.'],
+    ['The joint at the knee is an example of a', 'hinge joint', ['ball and socket joint', 'fixed joint', 'pivot joint'], 'It moves in one plane, like a door hinge.'],
+    ['The shoulder joint is a', 'ball and socket joint', ['hinge joint', 'fixed joint', 'gliding joint'], 'It allows movement in many directions.'],
+    ['Which sense organ detects light?', 'Eye', ['Ear', 'Nose', 'Tongue'], 'Light-sensitive cells are in the retina.'],
+    ['The planet nearest to the Sun is', 'Mercury', ['Venus', 'Earth', 'Mars'], 'Order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.'],
+    ['The largest planet in the solar system is', 'Jupiter', ['Saturn', 'Earth', 'Neptune'], 'Jupiter is a gas giant.'],
+    ['Day and night are caused by', 'the rotation of the Earth on its axis', ['the revolution of the Earth round the Sun', 'the movement of the Moon', 'clouds covering the Sun'], 'One rotation takes about 24 hours.'],
+    ['The Earth takes about how long to go round the Sun?', '365¼ days', ['24 hours', '28 days', '12 hours'], 'This is one year; the extra ¼ day gives a leap year every 4 years.'],
+    ['A solar eclipse happens when', 'the Moon comes between the Sun and the Earth', ['the Earth comes between the Sun and the Moon', 'the Sun comes between the Earth and the Moon', 'clouds block the Sun'], 'The Moon’s shadow falls on the Earth.'],
+    ['In a food chain, green plants are called', 'producers', ['consumers', 'decomposers', 'predators'], 'They make their own food by photosynthesis.'],
+    ['Organisms that break down dead matter are called', 'decomposers', ['producers', 'herbivores', 'carnivores'], 'Bacteria and fungi recycle nutrients.'],
+    ['In the food chain grass → grasshopper → lizard → hawk, the secondary consumer is the', 'lizard', ['grass', 'grasshopper', 'hawk'], 'The grasshopper is primary; the lizard eats it, so it is secondary.'],
+    ['All the living and non-living things interacting in an area form a(n)', 'ecosystem', ['population', 'community', 'habitat'], 'An ecosystem includes organisms and their physical environment.']
+  ]);
+  var sEnergy = bank('Forces and energy', [
+    ['The SI unit of energy is the', 'joule', ['watt', 'newton', 'volt'], 'Energy and work are measured in joules (J).'],
+    ['A torchlight battery changes', 'chemical energy into electrical energy', ['light energy into chemical energy', 'heat energy into sound energy', 'electrical energy into chemical energy'], 'Chemicals in the cell react to drive a current.'],
+    ['A solar panel changes', 'light energy into electrical energy', ['electrical energy into light energy', 'heat energy into chemical energy', 'sound energy into electrical energy'], 'Solar cells convert sunlight into electricity.'],
+    ['Which of these is a renewable source of energy?', 'Solar energy', ['Crude oil', 'Coal', 'Natural gas'], 'Sunlight will not run out; fossil fuels will.'],
+    ['Akosombo Dam generates electricity from', 'the energy of moving water (hydroelectric power)', ['burning coal', 'nuclear fuel', 'wind'], 'Falling water turns turbines connected to generators.'],
+    ['A force is a', 'push or a pull', ['type of energy', 'unit of mass', 'kind of machine'], 'Forces can change the shape, speed or direction of objects.'],
+    ['The force that pulls objects towards the Earth is', 'gravity', ['friction', 'magnetism', 'upthrust'], 'Gravity gives objects weight.'],
+    ['The force that opposes motion between two surfaces in contact is', 'friction', ['gravity', 'tension', 'upthrust'], 'Friction acts against the direction of movement.'],
+    ['A pair of scissors is an example of a', 'first-class lever', ['second-class lever', 'third-class lever', 'pulley'], 'The pivot is between the effort and the load.'],
+    ['A wheelbarrow is a', 'second-class lever', ['first-class lever', 'third-class lever', 'wedge'], 'The load is between the pivot (wheel) and the effort.'],
+    ['Heat travels through metals mainly by', 'conduction', ['convection', 'radiation', 'evaporation'], 'Particles pass energy along by vibrating.'],
+    ['Heat from the Sun reaches the Earth by', 'radiation', ['conduction', 'convection', 'reflection only'], 'Radiation does not need a medium.'],
+    ['Sea breeze blows during the day from', 'the sea to the land', ['the land to the sea', 'the mountains', 'the desert'], 'Land heats faster; warm air rises over land and cooler sea air moves in.'],
+    ['Light travels in', 'straight lines', ['curves only', 'circles', 'zigzags'], 'This is why shadows form.'],
+    ['The image formed by a plane mirror is', 'upright and laterally inverted', ['upside down', 'magnified', 'real'], 'Left and right appear swapped.'],
+    ['A simple electric circuit needs a source, a load and a', 'complete conducting path', ['magnet', 'insulator only', 'fuse only'], 'Current flows only in a closed circuit.'],
+    ['Which device is used to measure electric current?', 'Ammeter', ['Voltmeter', 'Thermometer', 'Barometer'], 'An ammeter is connected in series.'],
+    ['The unit of electric current is the', 'ampere', ['volt', 'ohm', 'watt'], 'Current is measured in amperes (A).'],
+    ['A fuse protects a circuit by', 'melting when too much current flows', ['storing charge', 'increasing the voltage', 'changing a.c. to d.c.'], 'The thin wire melts and breaks the circuit.'],
+    ['Like poles of magnets', 'repel', ['attract', 'have no effect', 'become neutral'], 'Unlike poles attract; like poles repel.'],
+    ['Sound is produced by', 'vibrating objects', ['light rays', 'magnets', 'still air'], 'The vibrations travel as waves.']
+  ]);
+  var sEnv = bank('Humans and the environment', [
+    ['Malaria is transmitted by the', 'female Anopheles mosquito', ['housefly', 'tsetse fly', 'blackfly'], 'The mosquito carries the Plasmodium parasite.'],
+    ['Malaria is caused by a', 'protozoan (Plasmodium)', ['virus', 'bacterium', 'fungus'], 'Plasmodium is a single-celled parasite.'],
+    ['Cholera is mainly spread through', 'contaminated food and water', ['mosquito bites', 'sharing clothes', 'cold weather'], 'Good sanitation and safe water prevent it.'],
+    ['River blindness (onchocerciasis) is spread by the', 'blackfly (Simulium)', ['Anopheles mosquito', 'tsetse fly', 'housefly'], 'The blackfly breeds in fast-flowing rivers.'],
+    ['Sleeping sickness is spread by the', 'tsetse fly', ['housefly', 'mosquito', 'blackfly'], 'It carries the Trypanosoma parasite.'],
+    ['A disease caused by lack of vitamin C is', 'scurvy', ['rickets', 'kwashiorkor', 'night blindness'], 'Citrus fruits are rich in vitamin C.'],
+    ['Kwashiorkor is caused by lack of', 'protein', ['vitamin A', 'carbohydrate', 'water'], 'Signs include a swollen belly and reddish hair.'],
+    ['Which food is rich in carbohydrates?', 'Yam', ['Fish', 'Beans', 'Eggs'], 'Starchy foods like yam, cassava and rice give energy.'],
+    ['Which food class helps to build and repair the body?', 'Proteins', ['Carbohydrates', 'Fats and oils', 'Water'], 'Fish, meat, eggs and beans are rich in protein.'],
+    ['Burning of bushes mainly leads to', 'loss of soil fertility and air pollution', ['more rainfall', 'better soil structure', 'more animals'], 'It destroys organic matter and releases smoke.'],
+    ['Illegal mining (galamsey) mainly pollutes', 'rivers and farmland', ['the ozone layer', 'outer space', 'the Sun'], 'Mercury and silt from mining destroy water bodies and land.'],
+    ['Which gas is mainly responsible for global warming?', 'Carbon dioxide', ['Oxygen', 'Nitrogen', 'Helium'], 'CO₂ traps heat in the atmosphere (greenhouse effect).'],
+    ['Planting trees helps to', 'reduce erosion and absorb carbon dioxide', ['increase flooding', 'reduce rainfall', 'pollute the air'], 'Trees protect soil and take in CO₂.'],
+    ['Plastic waste is harmful because it', 'does not decompose easily and blocks drains', ['improves soil fertility', 'is eaten safely by animals', 'disappears in a week'], 'Plastics last for hundreds of years and cause flooding.'],
+    ['Which is the best way to manage household waste?', 'Reduce, reuse and recycle', ['Burn everything in the compound', 'Throw it into gutters', 'Bury plastics in farmland'], 'The 3Rs reduce the amount of waste.'],
+    ['First aid for a minor burn is to', 'cool it under clean running water', ['apply palm oil', 'burst the blisters', 'cover it with sand'], 'Cool water reduces heat damage and pain.'],
+    ['HIV is mainly transmitted through', 'unprotected sex, infected blood and mother to child', ['handshakes', 'mosquito bites', 'sharing plates'], 'Casual contact does not spread HIV.'],
+    ['Vaccination protects against disease by', 'helping the body make antibodies', ['killing all bacteria in the body', 'replacing blood cells', 'curing every illness'], 'Vaccines train the immune system.']
+  ]);
+  var sCalc = function (r, lvl) {
+    var k = r.n(0, lvl === 0 ? 2 : 5);
+    if (k === 0) { var d = r.n(2, 30) * 10, t = r.pick([2, 4, 5, 10, 20]); return Q(r, 'Forces and energy', 'A girl walks ' + d + ' m in ' + t + ' s. What is her average speed?', rd(d / t, 2), [d * t, rd(t / d, 3), d + t], 'Speed = distance ÷ time = ' + d + ' ÷ ' + t + ' = ' + fmt(rd(d / t, 2)) + ' m/s.', { suf: ' m/s' }); }
+    if (k === 1) { var m = r.n(2, 40) * 5, V = r.pick([5, 10, 20, 25, 50]); return Q(r, 'Diversity of matter', 'A block has a mass of ' + m + ' g and a volume of ' + V + ' cm³. Find its density.', rd(m / V, 2), [m * V, rd(V / m, 3), m - V], 'Density = mass ÷ volume = ' + m + ' ÷ ' + V + ' = ' + fmt(rd(m / V, 2)) + ' g/cm³.', { suf: ' g/cm³' }); }
+    if (k === 2) { var c = r.pick([0, 10, 25, 37, 50, 100]); return Q(r, 'Forces and energy', 'Convert ' + c + ' °C to kelvin.', c + 273, [c - 273, c * 2, 273 - c], 'K = °C + 273 = ' + c + ' + 273 = ' + (c + 273) + ' K.', { suf: ' K' }); }
+    if (k === 3) { var F = r.n(5, 50) * 10, s = r.n(2, 20); return Q(r, 'Forces and energy', 'A force of ' + F + ' N moves a box ' + s + ' m in the direction of the force. Find the work done.', F * s, [rd(F / s, 2), F + s, F * s * 10], 'Work = force × distance = ' + F + ' × ' + s + ' = ' + (F * s) + ' J.', { suf: ' J' }); }
+    if (k === 4) { var V2 = r.pick([3, 6, 9, 12, 24]), R = r.pick([2, 3, 4, 6]); return Q(r, 'Forces and energy', 'A ' + R + ' Ω resistor is connected to a ' + V2 + ' V battery. Find the current.', rd(V2 / R, 2), [V2 * R, rd(R / V2, 2), V2 + R], 'Ohm’s law: I = V ÷ R = ' + V2 + ' ÷ ' + R + ' = ' + fmt(rd(V2 / R, 2)) + ' A.', { suf: ' A' }); }
+    var L = r.n(10, 100) * 10, E = L / r.pick([2, 4, 5]); return Q(r, 'Forces and energy', 'A machine lifts a load of ' + L + ' N using an effort of ' + E + ' N. Find its mechanical advantage.', rd(L / E, 2), [rd(E / L, 3), L - E, L * E], 'MA = load ÷ effort = ' + L + ' ÷ ' + E + ' = ' + fmt(rd(L / E, 2)) + '.');
+  };
+  var SCI = { 7: [sMatter, sMatter, sCycles, sSystems, sEnergy, sEnv, sCalc], 8: [sMatter, sCycles, sSystems, sSystems, sEnergy, sEnv, sCalc], 9: [sMatter, sCycles, sSystems, sEnergy, sEnergy, sEnv, sEnv, sCalc] };
+
+  /* ================= JHS SOCIAL STUDIES (B7–B9) ================= */
+  var ssEnv = bank('Environment', [
+    ['The longest river in Ghana is the', 'Volta', ['Pra', 'Tano', 'Densu'], 'The Volta and its tributaries drain most of Ghana.'],
+    ['The highest point in Ghana is', 'Mount Afadja (Afadjato)', ['Kwahu Plateau', 'Atewa Range', 'Akwapim Hills'], 'Afadjato in the Volta Region is about 885 m high.'],
+    ['Lake Volta was formed when the', 'Akosombo Dam was built', ['Bui Dam was built', 'sea flooded the land', 'Pra River changed course'], 'The dam was completed in 1965 and created one of the largest man-made lakes in the world.'],
+    ['Lake Bosomtwe is a natural lake found in the', 'Ashanti Region', ['Volta Region', 'Central Region', 'Northern Region'], 'It is believed to have been formed by a meteorite impact.'],
+    ['The dry, dusty wind that blows from the Sahara between November and March is the', 'Harmattan', ['South-West Monsoon', 'sea breeze', 'land breeze'], 'It is the north-east trade wind.'],
+    ['The rain-bearing wind in Ghana is the', 'South-West Monsoon', ['Harmattan', 'North-East Trade Wind', 'land breeze'], 'It blows from the Atlantic Ocean.'],
+    ['The vegetation zone in northern Ghana is mainly', 'savanna (grassland)', ['tropical rain forest', 'mangrove swamp', 'desert'], 'Guinea and Sudan savanna cover the north.'],
+    ['Mangrove vegetation is found', 'along the coast in swampy areas', ['in the Sahel', 'on mountains', 'in the middle of the forest'], 'Mangroves grow in salty, muddy lagoon areas.'],
+    ['The imaginary line at 0° latitude is the', 'Equator', ['Greenwich Meridian', 'Tropic of Cancer', 'Arctic Circle'], 'It divides the Earth into northern and southern hemispheres.'],
+    ['The Greenwich Meridian (0° longitude) passes through which Ghanaian city?', 'Tema', ['Kumasi', 'Tamale', 'Cape Coast'], 'Tema is described as the town at the centre of the world.'],
+    ['Lines of longitude are used to calculate', 'time', ['rainfall', 'temperature', 'population'], 'Every 15° of longitude is 1 hour difference.'],
+    ['The direction halfway between north and east is', 'north-east', ['south-east', 'north-west', 'south-west'], 'It is a secondary compass point.'],
+    ['Which of these is a human activity that causes land degradation?', 'Illegal mining (galamsey)', ['Rainfall', 'Earthquakes', 'Sunshine'], 'It destroys topsoil, forests and rivers.'],
+    ['Deforestation can lead to', 'soil erosion and reduced rainfall', ['more forest animals', 'better soil fertility', 'more timber in the future'], 'Without trees soil is washed away.'],
+    ['Which of these is a non-renewable resource?', 'Gold', ['Forest', 'Fish', 'Solar energy'], 'Minerals cannot be replaced once mined.'],
+    ['The main mineral mined at Obuasi is', 'gold', ['bauxite', 'manganese', 'diamond'], 'Obuasi has one of the largest gold mines in Ghana.'],
+    ['Bauxite is mined at Awaso and Nyinahin and is used to make', 'aluminium', ['steel', 'glass', 'cement'], 'Bauxite is the ore of aluminium.'],
+    ['Ghana’s first commercial oil field, discovered in 2007, is the', 'Jubilee Field', ['Saltpond Field', 'Volta Field', 'Tano Field'], 'Commercial production started in 2010.']
+  ]);
+  var ssGov = bank('Governance and citizenship', [
+    ['Ghana gained independence on', '6 March 1957', ['1 July 1960', '24 February 1966', '7 January 1993'], 'Ghana was the first sub-Saharan colony to gain independence.'],
+    ['Ghana became a republic on', '1 July 1960', ['6 March 1957', '24 September 1979', '7 January 1993'], 'Dr Kwame Nkrumah became the first President.'],
+    ['The current constitution of Ghana came into force on', '7 January 1993', ['6 March 1957', '1 July 1960', '24 September 1979'], 'It began the Fourth Republic.'],
+    ['The arm of government that makes laws is the', 'Legislature (Parliament)', ['Executive', 'Judiciary', 'Police Service'], 'Parliament debates and passes bills.'],
+    ['The arm of government that interprets laws is the', 'Judiciary', ['Executive', 'Legislature', 'Electoral Commission'], 'Courts settle disputes and interpret the constitution.'],
+    ['The arm of government that implements laws is the', 'Executive', ['Judiciary', 'Legislature', 'Council of State'], 'It is headed by the President.'],
+    ['The highest court in Ghana is the', 'Supreme Court', ['High Court', 'Court of Appeal', 'Circuit Court'], 'It is the final court of appeal and interprets the constitution.'],
+    ['In Ghana, the term of office of the President is', 'four years, renewable once', ['five years', 'six years', 'for life'], 'A President can serve a maximum of two four-year terms.'],
+    ['The body responsible for conducting elections in Ghana is the', 'Electoral Commission', ['National Commission for Civic Education', 'CHRAJ', 'Council of State'], 'It registers voters and organises elections.'],
+    ['The minimum voting age in Ghana is', '18 years', ['16 years', '21 years', '25 years'], 'Citizens aged 18 and above can register and vote.'],
+    ['CHRAJ stands for', 'Commission on Human Rights and Administrative Justice', ['Council for Human Rights and Justice', 'Commission for Health, Roads and Jobs', 'Centre for Human Rights and Advocacy'], 'It protects human rights and fights corruption and abuse of power.'],
+    ['The National Commission for Civic Education (NCCE) mainly', 'educates citizens on their rights and duties', ['conducts elections', 'makes laws', 'collects taxes'], 'It promotes awareness of the constitution.'],
+    ['Which of these is a duty of a citizen?', 'Paying taxes', ['Owning a car', 'Travelling abroad', 'Joining a political party'], 'Citizens must obey laws, pay taxes and protect public property.'],
+    ['Which of these is a fundamental human right?', 'Right to life', ['Right to free cars', 'Right to rule', 'Right to avoid taxes'], 'Chapter 5 of the 1992 Constitution protects fundamental human rights.'],
+    ['Democracy is government', 'of the people, by the people, for the people', ['by soldiers only', 'by one king', 'by foreigners'], 'This definition is associated with Abraham Lincoln.'],
+    ['The local government unit headed by a District Chief Executive is the', 'District Assembly', ['Regional Coordinating Council', 'Parliament', 'Council of State'], 'District Assemblies are the main local government bodies.'],
+    ['Ghana currently has how many administrative regions?', '16', ['10', '12', '18'], 'Six new regions were created in 2018–2019, taking the total from 10 to 16.'],
+    ['Ghana’s national anthem begins with the words', '“God bless our homeland Ghana”', ['“Arise, O compatriots”', '“Lift every voice”', '“Hail Ghana”'], '“God Bless Our Homeland Ghana” is the national anthem.']
+  ]);
+  var ssCulture = bank('Culture and society', [
+    ['The Homowo festival is celebrated by the', 'Ga', ['Ewe', 'Asante', 'Fante'], 'Homowo means “hooting at hunger”.'],
+    ['The Aboakyer (deer-hunting) festival is celebrated by the people of', 'Winneba (Effutu)', ['Kumasi', 'Ho', 'Tamale'], 'The Asafo companies hunt a live deer.'],
+    ['The Hogbetsotso festival is celebrated by the', 'Anlo Ewe', ['Ga', 'Dagomba', 'Krobo'], 'It remembers their migration from Notsie.'],
+    ['The Damba festival is celebrated mainly by the', 'Dagomba', ['Fante', 'Akyem', 'Nzema'], 'It is linked to the birth of the Prophet Muhammad.'],
+    ['The Fetu Afahye festival is celebrated in', 'Cape Coast', ['Elmina', 'Winneba', 'Accra'], 'It is a festival of the Oguaa people.'],
+    ['The Akwasidae festival is celebrated by the', 'Asante', ['Ga', 'Ewe', 'Gonja'], 'It is held every six weeks on a Sunday to honour the ancestors.'],
+    ['In a matrilineal system, a person inherits from the', 'mother’s side of the family', ['father’s side only', 'government', 'community leader'], 'Most Akan groups are matrilineal.'],
+    ['The extended family is made up of', 'parents, children and other relatives', ['only father and mother', 'only children', 'friends from school'], 'It includes grandparents, uncles, aunts and cousins.'],
+    ['Which of these is a positive cultural practice?', 'Respect for the elderly', ['Female genital mutilation', 'Trokosi', 'Widowhood rites that abuse women'], 'Respect for elders promotes good behaviour; the others violate human rights.'],
+    ['Adolescence is the stage of development between', 'childhood and adulthood', ['birth and infancy', 'adulthood and old age', 'pregnancy and birth'], 'It comes with physical and emotional changes.'],
+    ['Peer pressure is the influence of', 'friends of the same age group', ['parents only', 'teachers only', 'government'], 'It can be positive or negative.'],
+    ['Which is a good way to resolve conflict?', 'Dialogue and negotiation', ['Fighting', 'Insults', 'Ignoring the problem forever'], 'Peaceful talks lead to lasting solutions.']
+  ]);
+  var ssEcon = bank('Social and economic development', [
+    ['A census is the', 'official counting of the people in a country', ['counting of animals', 'sharing of land', 'election of leaders'], 'Ghana’s most recent census was in 2021.'],
+    ['Rural-urban migration is the movement of people from', 'villages to towns and cities', ['towns to villages', 'one country to another only', 'the sea to the land'], 'People move in search of jobs and better facilities.'],
+    ['One effect of rural-urban migration on towns is', 'overcrowding and slums', ['fewer people in towns', 'more farmland in towns', 'less traffic'], 'Rapid growth strains housing and services.'],
+    ['A person who starts and runs his or her own business is called a(n)', 'entrepreneur', ['employee', 'consumer', 'tax collector'], 'Entrepreneurs take risks to make profit.'],
+    ['Money kept aside for future use is called', 'savings', ['loan', 'tax', 'debt'], 'Saving helps people meet future needs.'],
+    ['Tourism helps Ghana’s economy by', 'bringing in foreign exchange and creating jobs', ['increasing pollution only', 'reducing foreign visitors', 'closing hotels'], 'Tourists spend money in hotels, transport and markets.'],
+    ['Which of these is a major tourist site in the Central Region?', 'Kakum National Park', ['Mole National Park', 'Wli Waterfalls', 'Paga Crocodile Pond'], 'Kakum is famous for its canopy walkway.'],
+    ['Mole National Park is located in the', 'Savannah Region', ['Central Region', 'Volta Region', 'Western Region'], 'It is Ghana’s largest wildlife reserve.'],
+    ['Taxes are used by government mainly to', 'provide public services such as roads and schools', ['pay only politicians', 'buy luxury cars', 'punish citizens'], 'Taxes fund development projects.'],
+    ['The main export crop of Ghana is', 'cocoa', ['rice', 'yam', 'tomatoes'], 'Ghana is one of the world’s largest cocoa producers.'],
+    ['Which of these is a cause of unemployment?', 'Lack of skills for available jobs', ['Too many factories', 'Too much demand for workers', 'High wages everywhere'], 'Skills training can reduce unemployment.'],
+    ['Which of these is a form of transport that is cheapest for carrying heavy goods over long distances?', 'Water transport', ['Air transport', 'Motor bikes', 'Head porterage'], 'Ships and boats carry bulky goods cheaply.']
+  ]);
+  var ssCalc = function (r, lvl) {
+    var k = r.n(0, lvl === 0 ? 1 : 3);
+    if (k === 0) { var sc = r.pick([10000, 25000, 50000, 100000]), cm = r.n(2, 12), km = cm * sc / 100000; return Q(r, 'Map work', 'On a map of scale 1 : ' + fmt(sc) + ', two towns are ' + cm + ' cm apart. What is the actual distance in kilometres?', km, [cm * sc / 1000, cm * sc, rd(km * 10, 2)], '1 cm represents ' + fmt(sc) + ' cm = ' + fmt(sc / 100000) + ' km. ' + cm + ' × ' + fmt(sc / 100000) + ' = ' + fmt(km) + ' km.', { suf: ' km' }); }
+    if (k === 1) { var deg = r.pick([15, 30, 45, 60, 75, 90]), hrs = deg / 15, dir = r.pick(['east', 'west']), h0 = 12, ans = dir === 'east' ? h0 + hrs : h0 - hrs;
+      return Q(r, 'Map work', 'When it is 12 noon in Tema (0°), what time is it at a place ' + deg + '° ' + dir + ' of Greenwich?', (ans > 12 ? (ans - 12) + ' p.m.' : ans === 12 ? '12 noon' : ans + ' a.m.'), [(dir === 'east' ? (h0 - hrs) + ' a.m.' : (h0 + hrs - 12) + ' p.m.'), '12 midnight', (hrs) + ' a.m.', (h0 + 1 - 12 || 1) + ' p.m.'], 'Every 15° = 1 hour. ' + deg + '° = ' + hrs + ' hour(s). Places to the east are ahead; to the west are behind.'); }
+    if (k === 2) { var pop = r.n(2, 60) * 10000, area = r.pick([100, 200, 250, 400, 500, 1000]); return Q(r, 'Social and economic development', 'A district has a population of ' + fmt(pop) + ' and an area of ' + area + ' km². Find its population density.', rd(pop / area, 1), [pop * area, rd(area / pop, 4), rd(pop / area / 10, 1)], 'Population density = population ÷ area = ' + fmt(pop) + ' ÷ ' + area + ' = ' + fmt(rd(pop / area, 1)) + ' people per km².', { suf: ' per km²' }); }
+    var b = r.n(30, 45), d = r.n(8, 12), g = b - d; return Q(r, 'Social and economic development', 'A country has a birth rate of ' + b + ' per 1,000 and a death rate of ' + d + ' per 1,000. What is its natural growth rate as a percentage?', rd(g / 10, 1), [b + d, g, rd((b + d) / 10, 1)], 'Natural increase = ' + b + ' − ' + d + ' = ' + g + ' per 1,000 = ' + fmt(rd(g / 10, 1)) + '%.', { suf: '%' });
+  };
+  var SOC = { 7: [ssEnv, ssEnv, ssGov, ssCulture, ssEcon, ssCalc], 8: [ssEnv, ssGov, ssGov, ssCulture, ssEcon, ssCalc], 9: [ssEnv, ssGov, ssCulture, ssEcon, ssEcon, ssCalc] };
+  var BANKS = { core: CORE, elective: ELECT, physics: PHYS, chemistry: CHEM, science: SCI, social: SOC };
   function paper(subject, cls, lvl, num, count) {
     count = count || 20;
     var gens = BANKS[subject][cls];
@@ -2546,6 +2757,7 @@ const CONFIG = {
   agentCommission: 5,        // GH₵ paid to an agent for each parent they bring
   tutorName: 'Mr Saliou',
   siteUrl: 'https://nyansamaths.netlify.app',
+  theoryPapers: 20, theoryQuestions: 5,
   mocks: 20, mockQuestions: 40, mockMinutes: 60, freeMocks: 1,
   tutorPin: '2026',
   secret: 'k7Q2-mpq-9xVt-ghana-4Lw8',  // used to sign access codes — keep private
@@ -2575,7 +2787,7 @@ const CLASSES = [
   {id:10,n:'SHS 1',nf:'SHS 1',s:'Year 1',c:'#8a4b0f'},{id:11,n:'SHS 2',nf:'SHS 2',s:'Year 2',c:'#5b2c83'},{id:12,n:'SHS 3',nf:'SHS 3',s:'Year 3 · WASSCE',c:'#0d5c63'}];
 const isShs = cls => +cls >= 10;
 const stage = () => store.get('stage', 'basic');
-const STAGE_CLASSES = st => CLASSES.filter(c => st === 'shs' ? c.id >= 10 : c.id <= 9);
+const STAGE_CLASSES = st => CLASSES.filter(c => st === 'shs' ? c.id >= 10 : c.id <= 9 && (!JHS_ONLY.includes(store.get('subj', 'maths')) || c.id >= 7));
 const cname = c => t(c.n, c.nf);
 const LV = [{n:'Level 1',nf:'Niveau 1',t:'Easy',tf:'Facile'},{n:'Level 2',nf:'Niveau 2',t:'Moderate',tf:'Moyen'},{n:'Level 3',nf:'Niveau 3',t:'Difficult',tf:'Difficile'}];
 const lvn = i => t(LV[i].n, LV[i].nf), lvt = i => t(LV[i].t, LV[i].tf);
@@ -2613,8 +2825,11 @@ const SUBJ = {
   core:{en:'Core Maths',fr:'Maths (tronc commun)',long:'Core Mathematics',longFr:'Mathématiques (tronc commun)',icon:'📐',kp:'core-'},
   elective:{en:'Elective Maths',fr:'Maths (option)',long:'Additional Mathematics',longFr:'Mathématiques avancées',icon:'∫',kp:'elect-'},
   physics:{en:'Physics',fr:'Physique',long:'Physics',longFr:'Physique',icon:'⚛️',kp:'phys-'},
-  chemistry:{en:'Chemistry',fr:'Chimie',long:'Chemistry',longFr:'Chimie',icon:'🧪',kp:'chem-'}};
-const BASIC_SUBJ = ['maths', 'english'], SHS_SUBJ = ['core', 'elective', 'physics', 'chemistry'];
+  chemistry:{en:'Chemistry',fr:'Chimie',long:'Chemistry',longFr:'Chimie',icon:'🧪',kp:'chem-'},
+  science:{en:'Science',fr:'Sciences',long:'Integrated Science',longFr:'Sciences intégrées',icon:'🔬',kp:'sci-'},
+  social:{en:'Social Studies',fr:'Études sociales',long:'Social Studies',longFr:'Études sociales',icon:'🌍',kp:'soc-'}};
+const BASIC_SUBJ = ['maths', 'english', 'science', 'social'], SHS_SUBJ = ['core', 'elective', 'physics', 'chemistry'], JHS_ONLY = ['science', 'social'], JHS_SUBJ = ['maths', 'english', 'science', 'social'];
+const classSubj = cls => isShs(cls) ? SHS_SUBJ : +cls >= 7 ? BASIC_SUBJ : ['maths', 'english'];
 const stageSubj = st => st === 'shs' ? SHS_SUBJ : BASIC_SUBJ;
 const subj = () => stage() === 'shs' ? store.get('ssubj', 'core') : store.get('subj', 'maths');
 function setSubj(c){ if (SHS_SUBJ.includes(c)){ store.set('ssubj', c); store.set('stage', 'shs'); } else { store.set('subj', c); store.set('stage', 'basic'); } }
@@ -2623,15 +2838,17 @@ const frOk = s => (s || subj()) === 'maths';
 const subjName = s => t(SUBJ[s || subj()].en, SUBJ[s || subj()].fr);
 const subjNameEn = s => SUBJ[s || subj()].en;
 const subjLong = s => t(SUBJ[s || subj()].long, SUBJ[s || subj()].longFr);
-const workLabel = s => { s = s || subj(); return s === 'english' ? t('Explanation:', 'Explication :') : s === 'physics' || s === 'chemistry' ? t('Solution:', 'Solution :') : t('Working:', 'Démarche :'); };
-const hasMock = (cls, s) => (+cls === 9 && (s || subj()) === 'maths') || +cls === 12;
+const workLabel = s => { s = s || subj(); return s === 'english' || s === 'social' ? t('Explanation:', 'Explication :') : s === 'physics' || s === 'chemistry' || s === 'science' ? t('Solution:', 'Solution :') : t('Working:', 'Démarche :'); };
+const hasMock = (cls, s) => (+cls === 9 && ['maths', 'science', 'social'].includes(s || subj())) || +cls === 12;
+const hasTheory = (cls, s) => +cls >= 7 && (s || subj()) !== 'english';
 const mockName = cls => +cls === 12 ? t('WASSCE Mock', 'Examen blanc WASSCE') : t('BECE Mock', 'Examen blanc BECE');
 const mockNameEn = cls => +cls === 12 ? 'WASSCE Mock' : 'BECE Mock';
 const EN_CH = ['B','C','D','E','F','G','H','J','K'], BOTH_CH = ['M','N','P','Q','R','S','T','U','V'], SHS_CH = ['X','Y','Z'];
 /* SHS codes: X/Y/Z = SHS 1/2/3; the first serial character is a subject mask (1 core, 2 elective, 4 physics, 8 chemistry) */
 function decodeCls(ch){
   ch = String(ch);
-  if (ch.length === 2 && SHS_CH.includes(ch[0])){ const m = ALPH.indexOf(ch[1]); if (m < 1 || m > 15) return null;
+  if (ch.length === 2 && SHS_CH.includes(ch[0])){ const m = ALPH.indexOf(ch[1]); if (m < 1 || m > 31 || m === 16) return null;
+    if (m > 16) return {cls: 7 + SHS_CH.indexOf(ch[0]), subs: JHS_SUBJ.filter((_, i) => m & (1 << i))};   // JHS 1-3 with any of maths, english, science, social
     return {cls: 10 + SHS_CH.indexOf(ch[0]), subs: SHS_SUBJ.filter((_, i) => m & (1 << i))}; }
   if (/^[1-9]$/.test(ch)) return {cls:+ch, subs:['maths']}; if (ch === 'A') return {cls:0, subs:['maths']};
   let i = EN_CH.indexOf(ch); if (i >= 0) return {cls:i + 1, subs:['english']}; if (ch === 'L') return {cls:0, subs:['english']};
@@ -2640,6 +2857,8 @@ function decodeCls(ch){
 }
 function encodeCls(cls, sub){   // sub: 'maths' | 'english' | 'both' | array of SHS subjects
   if (isShs(cls)){ const list = Array.isArray(sub) ? sub : [sub]; let m = 0; SHS_SUBJ.forEach((k, i) => { if (list.includes(k)) m |= 1 << i; }); return SHS_CH[+cls - 10] + ALPH[m]; }
+  if (Array.isArray(sub)){ if (sub.every(k => k === 'maths' || k === 'english')) sub = sub.length === 2 ? 'both' : sub[0];
+    else { let m = 16; JHS_SUBJ.forEach((k, i) => { if (sub.includes(k)) m |= 1 << i; }); return SHS_CH[+cls - 7] + ALPH[m]; } }
   const all = cls === 'A', n = all ? 0 : +cls;
   if (sub === 'maths') return all ? 'A' : String(n); if (sub === 'english') return all ? 'L' : EN_CH[n - 1]; return all ? 'W' : BOTH_CH[n - 1]; }
 function codeLabel(ch){ const d = decodeCls(String(ch)); if (!d) return String(ch); return (d.cls ? CLASSES[d.cls - 1].n : 'All classes') + ' · ' + d.subs.map(k => SUBJ[k].en).join(' + '); }
@@ -2653,7 +2872,7 @@ const isOpen = (cls, p) => p <= CONFIG.freePapers || hasAccess(cls);
 const S = { view:'home', cls:1, lvl:0, quiz:null, tutor:false, gen:[] };
 const best = () => store.get('best', {});
 const key = (c, l, p, s) => SUBJ[s || subj()].kp + c + '-' + l + '-' + p;
-const genQs = (s, cls, lvl, p, l) => SHS_SUBJ.includes(s) ? SHS.paper(s, +cls, lvl, p, CONFIG.questionsPerPaper) : isEn(s) ? ENGLISH.paper(cls, lvl, p, CONFIG.questionsPerPaper) : ENGINE.paper(cls, lvl, p, CONFIG.questionsPerPaper, l);
+const genQs = (s, cls, lvl, p, l) => SHS_SUBJ.includes(s) || JHS_ONLY.includes(s) ? SHS.paper(s, +cls, lvl, p, CONFIG.questionsPerPaper) : isEn(s) ? ENGLISH.paper(cls, lvl, p, CONFIG.questionsPerPaper) : ENGINE.paper(cls, lvl, p, CONFIG.questionsPerPaper, l);
 function go(view){ S.view = view; render(); window.scrollTo(0, 0); }
 const langSwitch = (light) => `<div class="lang${light ? ' light' : ''}" role="group" aria-label="Language / Langue">
   <button data-a="lang" data-c="en" aria-pressed="${lang() === 'en'}" aria-label="English">${light ? 'EN' : 'English'}</button><button data-a="lang" data-c="fr" aria-pressed="${lang() === 'fr'}" aria-label="Français">${light ? 'FR' : 'Français'}</button></div>`;
@@ -2661,13 +2880,13 @@ const waLink = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURICompone
 const ref = () => store.get('ref', '');
 function mockQs(n, l, s, cls){
   const h = CONFIG.mockQuestions / 2;
-  if (+cls === 12){ const a = Math.round(CONFIG.mockQuestions * 0.35), b = Math.round(CONFIG.mockQuestions * 0.3), c = CONFIG.mockQuestions - a - b;   // WASSCE covers all three years
-    return SHS.paper(s, 12, 2, 100 + n, a).concat(SHS.paper(s, 11, 2, 100 + n, b), SHS.paper(s, 10, 1, 100 + n, c)); }
+  if (+cls === 12 || JHS_ONLY.includes(s)){ const y = +cls; const a = Math.round(CONFIG.mockQuestions * 0.35), b = Math.round(CONFIG.mockQuestions * 0.3), c = CONFIG.mockQuestions - a - b;   // WASSCE covers all three years
+    return SHS.paper(s, y, 2, 100 + n, a).concat(SHS.paper(s, y - 1, 2, 100 + n, b), SHS.paper(s, y - 2, 1, 100 + n, c)); }
   return ENGINE.paper(9, 1, 100 + n, h, l).concat(ENGINE.paper(9, 2, 100 + n, h, l)); }
 const mockOpen = (n, cls, s) => n <= CONFIG.freeMocks || hasAccess(cls || 9, s || 'maths');
-const mockKey = (cls, s, n) => +cls === 12 ? 'mock-' + s + '-' + n : 'mock-' + n;
-const zLabel = Z => Z.mode === 'weak' ? cname(CLASSES[Z.cls - 1]) + ' · ' + subjName(Z.subj) + ' · ' + t('Weak topics practice', 'Révision des points faibles') : Z.mode === 'mock' ? mockName(Z.cls) + ' ' + Z.paper + (+Z.cls === 12 ? ' · ' + subjName(Z.subj) : '') : cname(CLASSES[Z.cls - 1]) + ' · ' + subjName(Z.subj) + ' · ' + lvt(Z.lvl) + ' · ' + t('Paper', 'Épreuve') + ' ' + Z.paper;
-const zLabelEn = Z => Z.mode === 'weak' ? CLASSES[Z.cls - 1].n + ' · ' + subjNameEn(Z.subj) + ' · Weak topics practice' : Z.mode === 'mock' ? mockNameEn(Z.cls) + ' ' + Z.paper + (+Z.cls === 12 ? ' · ' + subjNameEn(Z.subj) : '') : CLASSES[Z.cls - 1].n + ' · ' + subjNameEn(Z.subj) + ' · ' + LV[Z.lvl].t + ' · Paper ' + Z.paper;
+const mockKey = (cls, s, n) => +cls === 12 || s !== 'maths' ? 'mock-' + s + '-' + n : 'mock-' + n;
+const zLabel = Z => Z.mode === 'mock' && +Z.cls === 9 && Z.subj !== 'maths' ? mockName(9) + ' ' + Z.paper + ' · ' + subjName(Z.subj) : Z.mode === 'weak' ? cname(CLASSES[Z.cls - 1]) + ' · ' + subjName(Z.subj) + ' · ' + t('Weak topics practice', 'Révision des points faibles') : Z.mode === 'mock' ? mockName(Z.cls) + ' ' + Z.paper + (+Z.cls === 12 ? ' · ' + subjName(Z.subj) : '') : cname(CLASSES[Z.cls - 1]) + ' · ' + subjName(Z.subj) + ' · ' + lvt(Z.lvl) + ' · ' + t('Paper', 'Épreuve') + ' ' + Z.paper;
+const zLabelEn = Z => Z.mode === 'mock' && +Z.cls === 9 && Z.subj !== 'maths' ? 'BECE Mock ' + Z.paper + ' · ' + subjNameEn(Z.subj) : Z.mode === 'weak' ? CLASSES[Z.cls - 1].n + ' · ' + subjNameEn(Z.subj) + ' · Weak topics practice' : Z.mode === 'mock' ? mockNameEn(Z.cls) + ' ' + Z.paper + (+Z.cls === 12 ? ' · ' + subjNameEn(Z.subj) : '') : CLASSES[Z.cls - 1].n + ' · ' + subjNameEn(Z.subj) + ' · ' + LV[Z.lvl].t + ' · Paper ' + Z.paper;
 const freeText = () => CONFIG.freePapers === 1 ? '1' : '1–' + CONFIG.freePapers;
 
 /* ---- install as an app ---- */
@@ -2743,13 +2962,15 @@ function classView(){
   <header class="board" style="--board:${c.c}"><div class="wrap">
     <div class="top"><button class="back" data-a="home" style="color:var(--chalk)">${t('← All classes', '← Toutes les classes')}</button>${langSwitch()}</div>
     <h1>${t(cname(c) + ' ' + SUBJ[subj()].long, SUBJ[subj()].longFr + ' · ' + cname(c))}</h1>
-    <div class="lang light" role="group" aria-label="Subject" style="margin-top:10px">${stageSubj(isShs(S.cls) ? 'shs' : 'basic').map(k => `<button data-a="subj" data-c="${k}" aria-pressed="${subj() === k}">${SUBJ[k].icon} ${subjName(k)}</button>`).join('')}</div>
+    <div class="lang light" role="group" aria-label="Subject" style="margin-top:10px">${classSubj(S.cls).map(k => `<button data-a="subj" data-c="${k}" aria-pressed="${subj() === k}">${SUBJ[k].icon} ${subjName(k)}</button>`).join('')}</div>
     <p>${c.s} · ${t(`${CONFIG.papersPerLevel} papers at each level.`, `${CONFIG.papersPerLevel} épreuves par niveau.`)} ${open ? t('Unlocked until the end of ', 'Débloqué jusqu’à fin ') + yymmText(accessUntil(S.cls)) + '.' : ''}</p>
   </div></header>
   <main class="wrap"><section>
     ${open ? '' : `<div class="banner"><div><b>${CONFIG.freePapers ? t(`Paper ${freeText()} at each level is free.`, `L’épreuve ${freeText()} de chaque niveau est gratuite.`) : t('All papers are locked.', 'Toutes les épreuves sont verrouillées.')}</b><br><span class="sub">${t(`Unlock all ${CONFIG.papersPerLevel * 3} ${cname(c)} ${subjNameEn()} papers with an access code.`, `Débloque les ${CONFIG.papersPerLevel * 3} épreuves de ${cname(c)} avec un code d’accès.`)}</span></div><button class="btn gold" data-a="pay" data-c="${S.cls}">${t('Unlock ', 'Débloquer ') + cname(c)}</button></div>`}
-    <div class="tabs" role="tablist">${LV.map((l, i) => `<button class="tab" role="tab" aria-selected="${S.lvl === i}" data-a="lvl" data-c="${i}">${lvn(i)}<small>${lvt(i)}</small></button>`).join('')}${hasMock(S.cls) ? `<button class="tab" role="tab" aria-selected="${S.lvl === 3}" data-a="lvl" data-c="3">🎓 ${mockName(S.cls)}<small>${CONFIG.mockQuestions} Q · ${CONFIG.mockMinutes} min</small></button>` : ''}</div>
-    ${hasMock(S.cls) && S.lvl === 3 ? `<p class="sub" style="margin-top:0">${t(`Each mock has ${CONFIG.mockQuestions} questions from ${S.cls === 12 ? 'SHS 1, SHS 2 and SHS 3 ' + subjNameEn() : 'Moderate and Difficult JHS 3'} topics. You have ${CONFIG.mockMinutes} minutes; answers are marked when you submit, like a real exam.`, `Chaque examen blanc compte ${CONFIG.mockQuestions} questions de niveau Moyen et Difficile. Tu as ${CONFIG.mockMinutes} minutes ; la correction se fait quand tu rends ta copie, comme à l’examen.`)}</p>
+    <div class="tabs" role="tablist">${LV.map((l, i) => `<button class="tab" role="tab" aria-selected="${S.lvl === i}" data-a="lvl" data-c="${i}">${lvn(i)}<small>${lvt(i)}</small></button>`).join('')}${hasMock(S.cls) ? `<button class="tab" role="tab" aria-selected="${S.lvl === 3}" data-a="lvl" data-c="3">🎓 ${mockName(S.cls)}<small>${CONFIG.mockQuestions} Q · ${CONFIG.mockMinutes} min</small></button>` : ''}${hasTheory(S.cls) ? `<button class="tab" role="tab" aria-selected="${S.lvl === 4}" data-a="lvl" data-c="4">✍️ ${t('Theory', 'Théorie')}<small>${t('Paper 2 · self-marked', 'Épreuve 2 · auto-corrigée')}</small></button>` : ''}</div>
+    ${hasTheory(S.cls) && S.lvl === 4 ? `<p class="sub" style="margin-top:0">${t(`Each theory paper has ${CONFIG.theoryQuestions} structured questions with parts (a), (b) and (c), like Paper 2. Write your answers in your exercise book, then reveal the model answer and mark yourself honestly.`, `Chaque épreuve de théorie compte ${CONFIG.theoryQuestions} questions à parties (a), (b), (c), comme l’épreuve 2. Écris tes réponses dans ton cahier, puis affiche le corrigé et note-toi honnêtement.`)}</p>
+    <div class="papers">${Array.from({length: CONFIG.theoryPapers}, (_, i) => i + 1).map(n => { const sc = b[thKey(S.cls, subj(), n)], ok = n <= CONFIG.freePapers || open, free = n <= CONFIG.freePapers && !open;
+      return `<button class="pp ${sc !== undefined ? 'done' : !ok ? 'locked' : free ? 'free' : ''}" data-a="theory" data-c="${n}"><b>${t('Theory', 'Théorie')} ${n}</b><span>${sc !== undefined ? t('Best ', 'Record ') + sc + '/' + CONFIG.theoryQuestions * 10 : !ok ? t('🔒 Locked', '🔒 Verrouillé') : free ? t('Free', 'Gratuit') : t('Start', 'Commencer')}</span></button>`; }).join('')}</div>` : hasMock(S.cls) && S.lvl === 3 ? `<p class="sub" style="margin-top:0">${t(`Each mock has ${CONFIG.mockQuestions} questions from ${S.cls === 12 ? 'SHS 1, SHS 2 and SHS 3 ' + subjNameEn() : subj() === 'maths' ? 'Moderate and Difficult JHS 3' : 'JHS 1, JHS 2 and JHS 3 ' + subjNameEn()} topics. You have ${CONFIG.mockMinutes} minutes; answers are marked when you submit, like a real exam.`, `Chaque examen blanc compte ${CONFIG.mockQuestions} questions de niveau Moyen et Difficile. Tu as ${CONFIG.mockMinutes} minutes ; la correction se fait quand tu rends ta copie, comme à l’examen.`)}</p>
     <div class="papers">${Array.from({length: CONFIG.mocks}, (_, i) => i + 1).map(n => { const sc = b[mockKey(S.cls, subj(), n)], ok = mockOpen(n, S.cls, subj()), free = n <= CONFIG.freeMocks && !open;
       return `<button class="pp ${sc !== undefined ? 'done' : !ok ? 'locked' : free ? 'free' : ''}" data-a="mock" data-c="${n}"><b>${t('Mock', 'Examen')} ${n}</b><span>${sc !== undefined ? t('Best ', 'Record ') + sc + '/' + CONFIG.mockQuestions : !ok ? t('🔒 Locked', '🔒 Verrouillé') : free ? t('Free', 'Gratuit') : t('Start', 'Commencer')}</span></button>`; }).join('')}</div>` : `<div class="papers">${papers.map(p => {
       const sc = b[key(S.cls, S.lvl, p)], ok = isOpen(S.cls, p), free = p <= CONFIG.freePapers && !open;
@@ -2809,6 +3030,38 @@ function progressView(){
     <p class="sub">${t('Progress is saved on this phone only.', 'Les progrès sont enregistrés sur ce téléphone uniquement.')}</p>
   </main>`;
 }
+/* ---- theory (Paper 2) practice: structured questions, self-marked ---- */
+const thKey = (cls, s, n) => 'th-' + s + '-' + cls + '-' + n;
+const NOT_THEORY = /which of (these|the following)|^choose|\bNOT\b|<table/i;
+function theoryQs(s, cls, n){
+  const out = [], seen = {}, lv = isShs(cls) ? 2 : 2;
+  for (let p = 0; p < 40 && out.length < CONFIG.theoryQuestions * 3; p++){
+    genQs(s, cls, p % 3 === 2 ? 1 : lv, 700 + n * 37 + p, 'en').forEach(q => { if (out.length < CONFIG.theoryQuestions * 3 && !NOT_THEORY.test(q.q) && !seen[q.q]){ seen[q.q] = 1; out.push(q); } });
+  }
+  const qs = []; for (let i = 0; i < CONFIG.theoryQuestions; i++) qs.push(out.slice(i * 3, i * 3 + 3));
+  return qs.filter(g => g.length === 3);
+}
+function startTheory(n){
+  if (!(n <= CONFIG.freePapers || hasAccess(S.cls))){ openPay(S.cls); return; }
+  S.th = {subj: subj(), cls: S.cls, n, qs: theoryQs(subj(), S.cls, n), shown: {}, marks: {}};
+  go('theory');
+}
+const TH_MARKS = [3, 4, 3];
+function theoryView(){
+  const T = S.th, c = CLASSES[T.cls - 1], L = 'abc';
+  const total = Object.keys(T.marks).reduce((a, k) => a + T.marks[k], 0), max = T.qs.length * 10, done = Object.keys(T.marks).length === T.qs.length * 3;
+  return `<div class="qbar"><div class="wrap"><button class="x" data-a="thexit" aria-label="${t('Back', 'Retour')}">✕</button><div class="t">${cname(c)} · ${subjName(T.subj)} · ${t('Theory', 'Théorie')} ${T.n}</div><div class="t">${total}/${max}</div></div></div>
+  <main class="wrap"><p class="sub">${t('Answer in your exercise book first. Then tap “Show answer” and mark yourself: full marks, half marks or zero.', 'Réponds d’abord dans ton cahier. Puis touche « Voir la réponse » et note-toi : tous les points, la moitié ou zéro.')}</p>
+  ${T.qs.map((g, i) => `<div class="sheet thq"><h3>${t('Question', 'Question')} ${i + 1} <small>(10 ${t('marks', 'points')})</small></h3>
+    ${g.map((q, j) => { const k = i + '-' + j, mk = TH_MARKS[j], sh = T.shown[k], got = T.marks[k];
+      return `<div class="thp"><div class="q"><b>(${L[j]})</b> ${q.q} <small>[${mk}]</small></div>
+      ${sh ? `<div class="ma"><b>${t('Model answer:', 'Corrigé :')}</b> ${q.ans}<br>${q.exp}</div>
+        <div class="selfm">${[[mk, t('Full', 'Tout')], [Math.floor(mk / 2), t('Half', 'Moitié')], [0, t('Zero', 'Zéro')]].map(([v, lab]) => `<button class="btn sm ${got === v ? 'gold' : 'ghost'}" data-a="thmark" data-c="${k}|${v}">${lab} (${v})</button>`).join('')}</div>`
+      : `<button class="btn sm" data-a="thshow" data-c="${k}">${t('Show answer', 'Voir la réponse')}</button>`}</div>`; }).join('')}
+  </div>`).join('')}
+  <div class="acts">${done ? `<button class="btn gold" data-a="thdone">${t('Save my score', 'Enregistrer ma note')} (${total}/${max})</button>` : `<span class="sub">${t('Mark every part to save your score.', 'Note chaque partie pour enregistrer ta note.')}</span>`}</div>
+  </main>`;
+}
 function startQuiz(p){
   if (!isOpen(S.cls, p)){ openPay(S.cls); return; }
   S.quiz = { subj: subj(), cls:S.cls, lvl:S.lvl, paper:p, qs: genQs(subj(), S.cls, S.lvl, p, lang()), i:0, picked:[], score:0, start:Date.now() };
@@ -2817,7 +3070,7 @@ function startQuiz(p){
 let timerId = null;
 const mmss = ms => { const sec = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
 function startMock(n){
-  const cls = S.cls, sj = +cls === 12 ? subj() : 'maths';
+  const cls = S.cls, sj = hasMock(cls, subj()) ? subj() : 'maths';
   if (!mockOpen(n, cls, sj)){ openPay(cls); return; }
   S.quiz = { mode:'mock', subj: sj, cls, lvl:3, paper:n, qs: mockQs(n, lang(), sj, cls), i:0, picked:[], score:0, start:Date.now(), deadline: Date.now() + CONFIG.mockMinutes * 60000 };
   go('mock'); startTimer();
@@ -2995,13 +3248,14 @@ const toPlain = h => String(h).replace(/<sup>(.*?)<\/sup>/g, (m, x) => x.replace
 const SLUG_OF = ['', 'class-1', 'class-2', 'class-3', 'class-4', 'class-5', 'class-6', 'jhs-1', 'jhs-2', 'jhs-3', 'shs-1', 'shs-2', 'shs-3'];
 const subjSlug = s => s === 'maths' ? '' : '-' + s;
 const shsPrice = n => n <= 1 ? 40 : 70 + (n - 2) * 30;   // tutor's default amount; edit it if you agreed another price
-window.nyShsPrice = () => { const n = document.querySelectorAll('input[name=gsx]:checked').length, gp = $('#gp'); if (gp) gp.value = shsPrice(n); };
-window.nyShsToggle = () => { const v = $('#gc').value, shs = v !== 'A' && isShs(v); $('#gsb').style.display = shs ? 'none' : ''; $('#gss').style.display = shs ? '' : 'none';
-  if (shs) nyShsPrice(); else { const gs = $('#gs'); $('#gp').value = gs && gs.value === 'both' ? 70 : 40; } };
+const isJhsVal = v => v !== 'A' && +v >= 7 && +v <= 9;
+window.nyShsPrice = () => { const v = $('#gc') ? $('#gc').value : '', n = document.querySelectorAll(isJhsVal(v) ? 'input[name=gjx]:checked' : 'input[name=gsx]:checked').length, gp = $('#gp'); if (gp) gp.value = shsPrice(n); };
+window.nyShsToggle = () => { const v = $('#gc').value, shs = v !== 'A' && isShs(v), jhs = isJhsVal(v); $('#gsb').style.display = shs || jhs ? 'none' : ''; $('#gss').style.display = shs ? '' : 'none'; $('#gsj').style.display = jhs ? '' : 'none';
+  if (shs || jhs) nyShsPrice(); else { const gs = $('#gs'); $('#gp').value = gs && gs.value === 'both' ? 70 : 40; } };
 function makeQotd(cls, sub){
   for (let k = 0; k < 30; k++){
     const qs = genQs(sub, cls, cls >= 7 ? 2 : 1, 1000 + Math.floor(Math.random() * 9000), 'en');
-    if (isShs(cls) !== SHS_SUBJ.includes(sub)) return {post: 'Choose an SHS subject for SHS classes, and Maths or English for Class 1 – JHS 3.', answer: ''};
+    if (!classSubj(cls).includes(sub)) return {post: 'That subject is not available for this class. Science and Social Studies are for JHS 1 – 3; SHS subjects are for SHS 1 – 3.', answer: ''};
     const q = qs.find(x => !/<table|emo|passage/.test(x.q));
     if (q){
       const L = 'ABCD', c = CLASSES[cls - 1];
@@ -3028,6 +3282,7 @@ function tutorView(){
     <div class="grid2">
       <div><label for="gc">Class</label><select id="gc" onchange="nyShsToggle()">${CLASSES.map(c => `<option value="${c.id}">${c.n}</option>`).join('')}<option value="A">All basic classes, Class 1 – JHS 3 (family / school)</option></select></div>
       <div id="gsb"><label for="gs">Subject</label><select id="gs" onchange="document.getElementById('gp').value=this.value==='both'?70:40"><option value="maths">Maths (${esc(CONFIG.priceShort)})</option><option value="english">English (${esc(CONFIG.priceShort)})</option><option value="both">Maths + English (GH₵ 70)</option></select></div>
+      <div id="gsj" style="display:none"><label>JHS subjects (tick all that were paid for)</label><div class="chks">${JHS_SUBJ.map((k, i) => `<label class="chk"><input type="checkbox" name="gjx" value="${k}" ${i === 0 ? 'checked' : ''} onchange="nyShsPrice()"> ${SUBJ[k].en}</label>`).join('')}</div></div>
       <div id="gss" style="display:none"><label>SHS subjects (tick all that were paid for)</label><div class="chks">${SHS_SUBJ.map((k, i) => `<label class="chk"><input type="checkbox" name="gsx" value="${k}" ${i === 0 ? 'checked' : ''} onchange="nyShsPrice()"> ${SUBJ[k].en}</label>`).join('')}</div></div>
       <div><label for="gm">Valid for</label><select id="gm"><option value="1">This month (until end of ${yymmEn(now)})</option><option value="2">2 months</option><option value="3" selected>3 months (a term)</option><option value="6">6 months</option><option value="12">12 months</option></select></div>
       <div><label for="gn">How many codes</label><select id="gn">${[1,2,3,5,10,20,40].map(n => `<option>${n}</option>`).join('')}</select></div>
@@ -3081,7 +3336,7 @@ function copyText(txt){
 function render(){
   const v = S.view, app = $('#app');
   document.documentElement.lang = lang();
-  app.innerHTML = v === 'home' ? home() : v === 'class' ? classView() : v === 'quiz' ? quizView() : v === 'mock' ? mockView() : v === 'result' ? resultView() : v === 'progress' ? progressView() : tutorView();
+  app.innerHTML = v === 'home' ? home() : v === 'class' ? classView() : v === 'quiz' ? quizView() : v === 'mock' ? mockView() : v === 'result' ? resultView() : v === 'progress' ? progressView() : v === 'theory' ? theoryView() : tutorView();
   const nm = $('#nm'); if (nm) nm.addEventListener('input', () => store.set('name', nm.value.trim()));
   if (v === 'quiz'){ const nb = $('#nextb'); if (nb) nb.focus({preventScroll:true}); }
   if (v === 'tutor'){ const qc = $('#qc'); if (qc) qc.addEventListener('change', () => { S.qcls = +qc.value; }); }
@@ -3094,12 +3349,20 @@ function setLang(l){
 }
 function act(a, c, el, ev){
   if (a === 'lang') return setLang(c);
-  if (a === 'subj'){ setSubj(c); if (!hasMock(S.cls, c) && S.lvl === 3) S.lvl = 0; return render(); }
+  if (a === 'subj'){ setSubj(c); if (!hasMock(S.cls, c) && S.lvl === 3) S.lvl = 0; if (!hasTheory(S.cls, c) && S.lvl === 4) S.lvl = 0; return render(); }
   if (a === 'stage'){ store.set('stage', c); return render(); }
   if (a === 'home') return go('home');
   if (a === 'progress') return go('progress');
+  if (a === 'theory') return startTheory(+c);
+  if (a === 'thshow'){ S.th.shown[c] = 1; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (a === 'thmark'){ const [k, v] = String(c).split('|'); S.th.marks[k] = +v; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (a === 'thdone'){ const T = S.th, tot = Object.values(T.marks).reduce((x, y) => x + y, 0), b = best(), k = thKey(T.cls, T.subj, T.n);
+    if (b[k] === undefined || tot > b[k]){ b[k] = tot; store.set('best', b); }
+    const h = store.get('hist', []); h.unshift({d: today(), s: T.subj, c: T.cls, l: CLASSES[T.cls - 1].n + ' · ' + subjNameEn(T.subj) + ' · Theory ' + T.n, sc: tot, n: T.qs.length * 10}); store.set('hist', h.slice(0, 30));
+    S.cls = T.cls; S.lvl = 4; return go('class'); }
+  if (a === 'thexit'){ S.cls = S.th.cls; S.lvl = 4; return go('class'); }
   if (a === 'weak'){ const [sj, cl] = String(c).split('|'); setSubj(sj); S.cls = +cl; return startWeak(+cl, sj); }
-  if (a === 'class'){ S.cls = +c; store.set('stage', isShs(c) ? 'shs' : 'basic'); S.lvl = store.get('lvl' + c, 0); if (!hasMock(S.cls) && S.lvl === 3) S.lvl = 0; return go('class'); }
+  if (a === 'class'){ S.cls = +c; store.set('stage', isShs(c) ? 'shs' : 'basic'); S.lvl = store.get('lvl' + c, 0); if (!classSubj(S.cls).includes(subj())) setSubj(classSubj(S.cls)[0]); if (!hasMock(S.cls) && S.lvl === 3) S.lvl = 0; if (!hasTheory(S.cls) && S.lvl === 4) S.lvl = 0; return go('class'); }
   if (a === 'lvl'){ S.lvl = +c; store.set('lvl' + S.cls, S.lvl); return render(); }
   if (a === 'paper'){ if (S.quiz && S.view === 'result'){ S.cls = S.quiz.cls; S.lvl = S.quiz.lvl; if (S.quiz.subj) setSubj(S.quiz.subj); } return startQuiz(+c); }
   if (a === 'pay') return openPay(+c || 0);
@@ -3132,15 +3395,15 @@ function act(a, c, el, ev){
   if (a === 'toclass'){ S.cls = S.quiz.cls; S.lvl = S.quiz.lvl; if (S.quiz.subj) setSubj(S.quiz.subj); return go('class'); }
   if (a === 'tutor') return go('tutor');
   if (a === 'login'){ if ($('#pin').value === CONFIG.tutorPin){ S.tutor = true; render(); } else $('#pmsg').textContent = 'Wrong PIN.'; return; }
-  if (a === 'gen'){ const gcv = $('#gc').value, shs = gcv !== 'A' && isShs(gcv), picks = Array.from(document.querySelectorAll('input[name=gsx]:checked')).map(x => x.value);
-    if (shs && !picks.length){ $('#gmsg').textContent = 'Tick at least one SHS subject.'; return; }
-    const sub = shs ? picks : $('#gs').value, cls = encodeCls(gcv, sub), k = +$('#gm').value, n = +$('#gn').value, y = addMonths(yymmNow(), k - 1); S.gsub = shs ? 'maths' : sub; S.gpicks = picks; S.gcls = gcv;
+  if (a === 'gen'){ const gcv = $('#gc').value, shs = gcv !== 'A' && isShs(gcv), jhs = isJhsVal(gcv), picks = Array.from(document.querySelectorAll(jhs ? 'input[name=gjx]:checked' : 'input[name=gsx]:checked')).map(x => x.value);
+    if ((shs || jhs) && !picks.length){ $('#gmsg').textContent = 'Tick at least one subject.'; return; }
+    const sub = shs || jhs ? picks : $('#gs').value, cls = encodeCls(gcv, sub), k = +$('#gm').value, n = +$('#gn').value, y = addMonths(yymmNow(), k - 1); S.gsub = shs || jhs ? 'maths' : sub; S.gpicks = picks; S.gcls = gcv;
     const who = $('#gw').value.trim().slice(0, 60), agent = $('#ga').value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20), amt = +$('#gp').value || 0;
     S.gen = Array.from({length:n}, () => ({code: makeCode(cls, y), cls, yymm:y}));
     const d = new Date(), date = d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
     store.set('sales', sales().concat(S.gen.map((g, i) => ({date, ym: yymmNow(), code: g.code, cls, who, agent: i === 0 ? agent : '', amt: i === 0 ? amt : 0}))));
     render(); const sel = $('#gc'); if (sel) sel.value = S.gcls; const ss = $('#gs'); if (ss) ss.value = S.gsub;
-    document.querySelectorAll('input[name=gsx]').forEach(x => { x.checked = (S.gpicks || []).includes(x.value); }); window.nyShsToggle(); $('#gp').value = amt; return; }
+    const pk = S.gpicks || []; document.querySelectorAll('input[name=gsx]').forEach(x => { x.checked = pk.some(v => SHS_SUBJ.includes(v)) ? pk.includes(x.value) : x.value === 'core'; }); document.querySelectorAll('input[name=gjx]').forEach(x => { x.checked = pk.some(v => JHS_SUBJ.includes(v)) ? pk.includes(x.value) : x.value === 'maths'; }); window.nyShsToggle(); $('#gp').value = amt; return; }
   if (a === 'copy'){ const g = S.gen[+c], txt = msgFor(g); const ta = $('#gt'); if (ta) ta.value = txt; return copyText(txt); }
 }
 document.addEventListener('click', e => {
@@ -3162,11 +3425,11 @@ document.addEventListener('keydown', e => {
 try{ const rq = new URLSearchParams(location.search).get('ref'); if (rq) store.set('ref', rq.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20)); }catch(e){}
 const SLUGS = ['class-1','class-2','class-3','class-4','class-5','class-6','jhs-1','jhs-2','jhs-3','shs-1','shs-2','shs-3'];
 let hsh = String(location.hash).slice(1).toLowerCase();
-for (const k of ['english', 'maths', 'core', 'elective', 'physics', 'chemistry']){ const re = new RegExp('(^|-)' + k + '($|-)'); if (re.test(hsh)){ setSubj(k); hsh = hsh.replace(new RegExp('-?' + k), ''); break; } }
+for (const k of ['english', 'maths', 'core', 'elective', 'physics', 'chemistry', 'science', 'social']){ const re = new RegExp('(^|-)' + k + '($|-)'); if (re.test(hsh)){ setSubj(k); hsh = hsh.replace(new RegExp('-?' + k), ''); break; } }
 if (hsh === 'shs'){ store.set('stage', 'shs'); hsh = ''; }
 if (/(^|-)fr$/.test(hsh)){ store.set('lang', 'fr'); hsh = hsh.replace(/-?fr$/, ''); } else if (hsh === 'en') store.set('lang', 'en');
 const hi = SLUGS.indexOf(hsh);
-if (hi >= 0){ S.cls = hi + 1; if (isShs(S.cls) !== (stage() === 'shs')){ store.set('stage', isShs(S.cls) ? 'shs' : 'basic'); } S.lvl = store.get('lvl' + S.cls, 0); if (!hasMock(S.cls) && S.lvl === 3) S.lvl = 0; S.view = 'class'; }
+if (hi >= 0){ S.cls = hi + 1; if (isShs(S.cls) !== (stage() === 'shs')){ store.set('stage', isShs(S.cls) ? 'shs' : 'basic'); } if (!classSubj(S.cls).includes(subj())) setSubj(classSubj(S.cls)[0]); S.lvl = store.get('lvl' + S.cls, 0); if (!hasMock(S.cls) && S.lvl === 3) S.lvl = 0; if (!hasTheory(S.cls) && S.lvl === 4) S.lvl = 0; S.view = 'class'; }
 render();
 if (!inFrame && 'serviceWorker' in navigator && location.protocol === 'https:') { try{ navigator.serviceWorker.register('/sw.js').catch(() => {}); }catch(e){} }
 }
