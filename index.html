@@ -135,6 +135,7 @@ section{padding:26px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1b2a20;font-weight:800;display:grid;place-items:center}
 .field{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:18px;min-height:48px;letter-spacing:1px;text-transform:uppercase}
 .msg{margin-top:8px;font-weight:700;min-height:1.4em}.msg.e{color:var(--bad)}.msg.s{color:var(--ok)}
+.contacts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.wa.sms{background:#1f6fd1}.wa.mail{background:#9b2848}.fcontact a{color:inherit}
 .wa{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;text-decoration:none;min-height:44px}
 .price{font-family:"Baloo 2";font-size:28px;color:var(--board)}
 :root[data-theme=dark] .price{color:var(--gold)}
@@ -2529,6 +2530,9 @@ const CONFIG = {
   momoNumber: '059 835 6726',
   momoName: 'Florent Saliou',
   whatsapp: '233240713294',   // international format, digits only
+  sms: '+233240713294',       // number for normal text messages
+  smsLocal: '024 071 3294',
+  email: 'kwesiflorent@gmail.com',
   freePapers: 1,             // papers free at every level (0 = everything paid)
   papersPerLevel: 30,
   questionsPerPaper: 20,
@@ -2726,7 +2730,7 @@ function home(){
     </section>
   </main>${foot()}`;
 }
-function foot(){ return `<footer><div class="wrap"><span>© ${new Date().getFullYear()} ${esc(CONFIG.brand)} · ${t('Questions follow the NaCCA Standards-Based Curriculum (B1–B6), Common Core Programme (B7–B9) and SHS curriculum (2023).', 'Les questions suivent le programme NaCCA du Ghana (B1–B6), le Common Core Programme (B7–B9) et le programme SHS (2023).')}</span><button class="link" data-a="tutor">${t('Tutor login', 'Espace tuteur')}</button></div></footer>`; }
+function foot(){ return `<footer><div class="wrap"><span>© ${new Date().getFullYear()} ${esc(CONFIG.brand)} · ${t('Questions follow the NaCCA Standards-Based Curriculum (B1–B6), Common Core Programme (B7–B9) and SHS curriculum (2023).', 'Les questions suivent le programme NaCCA du Ghana (B1–B6), le Common Core Programme (B7–B9) et le programme SHS (2023).')}</span><span class="fcontact">${t('Contact', 'Contact')}: <a href="https://wa.me/${esc(CONFIG.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a> · <a href="sms:${esc(CONFIG.sms)}">SMS ${esc(CONFIG.smsLocal)}</a> · <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></span><button class="link" data-a="tutor">${t('Tutor login', 'Espace tuteur')}</button></div></footer>`; }
 
 function classView(){
   const c = CLASSES[S.cls - 1], b = best(), open = hasAccess(S.cls);
@@ -2904,7 +2908,9 @@ function openPay(cls){
     <p class="sub" style="margin:4px 0 0">📚 ${esc(isShs(c.id) ? t(CONFIG.priceShs2, CONFIG.priceShs2Fr) : t(CONFIG.priceBoth, CONFIG.priceBothFr))} · 👨‍👩‍👧 ${t('Family: ', 'Famille : ')}${esc(t(CONFIG.familyPrice, CONFIG.familyPriceFr))} · 🏫 ${t('Schools: ', 'Écoles : ')}${esc(t(CONFIG.schoolPrice, CONFIG.schoolPriceFr))}</p>
     <ol class="steps">
       <li>${ready ? t(`Send <b>${esc(CONFIG.priceShort)}</b> by Mobile Money to <b>${esc(CONFIG.momoNumber)}</b>`, `Envoie <b>${esc(CONFIG.priceShort)}</b> par Mobile Money au <b>${esc(CONFIG.momoNumber)}</b>`) + (CONFIG.momoName ? ' (' + esc(CONFIG.momoName) + ')' : '') + '.' : t('Contact the tutor to pay for access.', 'Contacte le tuteur pour payer l’accès.')}</li>
-      <li>${t('Send the payment reference and the learner’s name on WhatsApp.', 'Envoie la référence du paiement et le nom de l’élève sur WhatsApp.')}${CONFIG.whatsapp ? `<br><a class="wa" style="margin-top:8px" href="https://wa.me/${esc(CONFIG.whatsapp)}?text=${waText}" target="_blank" rel="noopener">${t('Message on WhatsApp', 'Écrire sur WhatsApp')}</a> <span class="sub">+${esc(CONFIG.whatsapp)}</span>` : ''}</li>
+      <li>${t('Send the payment reference and the learner’s name by WhatsApp, text message (SMS) or email.', 'Envoie la référence du paiement et le nom de l’élève par WhatsApp, SMS ou e-mail.')}
+        <div class="contacts">${CONFIG.whatsapp ? `<a class="wa" href="https://wa.me/${esc(CONFIG.whatsapp)}?text=${waText}" target="_blank" rel="noopener">💬 ${t('WhatsApp', 'WhatsApp')}</a>` : ''}${CONFIG.sms ? `<a class="wa sms" href="sms:${esc(CONFIG.sms)}?body=${waText}">✉️ ${t('Text message', 'SMS')}</a>` : ''}${CONFIG.email ? `<a class="wa mail" href="mailto:${esc(CONFIG.email)}?subject=${encodeURIComponent(CONFIG.brand + ' payment')}&body=${waText}">📧 ${t('Email', 'E-mail')}</a>` : ''}</div>
+        <span class="sub">${CONFIG.smsLocal ? t('WhatsApp / SMS: ', 'WhatsApp / SMS : ') + esc(CONFIG.smsLocal) : ''}${CONFIG.email ? ' · ' + esc(CONFIG.email) : ''}</span></li>
       <li>${t(`You will receive an access code. Type it below to unlock every ${c.n} ${subjNameEn()} paper.`, `Tu recevras un code d’accès. Saisis-le ci-dessous pour débloquer toutes les épreuves de ${c.nf} (${subjName()}).`)}</li>
     </ol>` : `<p class="sub">${t('Type the code you received after payment.', 'Saisis le code reçu après le paiement.')}</p>`}
     <label for="code">${t('Access code', 'Code d’accès')}</label>
