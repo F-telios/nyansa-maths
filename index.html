@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nyansa Maths">
 <meta property="og:title" content="Nyansa Maths — Maths, English &amp; Science past questions, Class 1 to SHS 3">
-<meta property="og:description" content="Maths and English for Class 1 to JHS 3, plus SHS Core Maths, Elective Maths, Physics and Chemistry with WASSCE mocks. Marked instantly with full explanations and voice help. Works offline. Paper 1 at every level is FREE.">
+<meta property="og:description" content="Maths and English for Class 1 to JHS 3, Integrated Science and Social Studies for JHS with BECE mocks and auto-marked theory, plus SHS Core Maths, Elective Maths, Physics and Chemistry with WASSCE mocks. Marked instantly with full explanations and voice help. Works offline. Paper 1 at every level is FREE.">
 <meta property="og:url" content="https://nyansamaths.netlify.app/">
 <meta property="og:image" content="https://nyansamaths.netlify.app/preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -138,7 +138,7 @@ section{padding:26px 0}
 .pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.pstats>div{background:var(--paper,#fffdf6);border:1.5px solid var(--line,#d9d2bd);border-radius:14px;padding:12px;text-align:center}.pstats b{display:block;font-size:24px}.pstats small{color:var(--muted,#6b6b6b)}
 .pg{margin:14px 0}.tp{margin:10px 0}.tpl{display:flex;justify-content:space-between;font-weight:700;font-size:15px}.tpb{height:10px;border-radius:6px;background:#ece6d3;overflow:hidden;margin:4px 0}.tpb i{display:block;height:100%;border-radius:6px}.tp small{color:var(--muted,#6b6b6b)}
 .hr{display:grid;grid-template-columns:90px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px dashed #ddd5bf;font-size:14px}.hr:last-child{border:none}
-.thq h3{margin:0 0 8px}.thq h3 small{font-weight:400;color:var(--muted,#6b6b6b)}.thp{padding:10px 0;border-top:1px dashed #ddd5bf}.thp .q{margin-bottom:8px}.thp .q small{color:var(--muted,#6b6b6b)}.ma{background:#eef6ee;border-left:4px solid #1e7d3a;padding:8px 10px;border-radius:8px;margin:6px 0;font-size:15px}.selfm{display:flex;gap:8px;flex-wrap:wrap}
+.thq h3{margin:0 0 8px}.thq h3 small{font-weight:400;color:var(--muted,#6b6b6b)}.thp{padding:10px 0;border-top:1px dashed #ddd5bf}.thp .q{margin-bottom:8px}.thp .q small{color:var(--muted,#6b6b6b)}.ma{background:#eef6ee;border-left:4px solid #1e7d3a;padding:8px 10px;border-radius:8px;margin:6px 0;font-size:15px}.selfm{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stem{margin:0 0 6px;font-style:italic}.tha{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid #cfc6ad;border-radius:10px;margin:0 0 8px;resize:vertical;background:#fff}.tha:focus{outline:2px solid #f2b705;border-color:#18432f}.mine{background:#f6f3ea;padding:8px 10px;border-radius:8px;margin:4px 0;font-size:15px;white-space:pre-wrap}.auto{padding:6px 10px;border-radius:8px;margin:6px 0;font-size:15px}.auto.ok{background:#e4f4e8;color:#14532d}.auto.part{background:#fff4d6;color:#7a5200}.auto.no{background:#fde8e8;color:#8a1c1c}
 .contacts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.wa.sms{background:#1f6fd1}.wa.mail{background:#9b2848}.fcontact a{color:inherit}
 .wa{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;text-decoration:none;min-height:44px}
 .price{font-family:"Baloo 2";font-size:28px;color:var(--board)}
@@ -2711,6 +2711,302 @@ var SHS = (function () {
     var b = r.n(30, 45), d = r.n(8, 12), g = b - d; return Q(r, 'Social and economic development', 'A country has a birth rate of ' + b + ' per 1,000 and a death rate of ' + d + ' per 1,000. What is its natural growth rate as a percentage?', rd(g / 10, 1), [b + d, g, rd((b + d) / 10, 1)], 'Natural increase = ' + b + ' − ' + d + ' = ' + g + ' per 1,000 = ' + fmt(rd(g / 10, 1)) + '%.', { suf: '%' });
   };
   var SOC = { 7: [ssEnv, ssEnv, ssGov, ssCulture, ssEcon, ssCalc], 8: [ssEnv, ssGov, ssGov, ssCulture, ssEcon, ssCalc], 9: [ssEnv, ssGov, ssCulture, ssEcon, ssEcon, ssCalc] };
+  /* ================= JHS EXPANSION: class-specific Science + Social Studies ================= */
+  var sB7 = bank('Diversity of matter', [
+    ['The SI unit of length is the', 'metre', ['centimetre', 'kilometre', 'foot'], 'Length is measured in metres (m) in the SI system.'],
+    ['The SI unit of mass is the', 'kilogram', ['gram', 'newton', 'pound'], 'Mass is measured in kilograms (kg).'],
+    ['The SI unit of time is the', 'second', ['minute', 'hour', 'day'], 'Time is measured in seconds (s).'],
+    ['Which instrument is used to measure the mass of an object?', 'Beam balance', ['Thermometer', 'Measuring cylinder', 'Metre rule'], 'A beam balance (or electronic balance) measures mass.'],
+    ['Which instrument is used to measure temperature?', 'Thermometer', ['Barometer', 'Ammeter', 'Hydrometer'], 'A thermometer measures how hot or cold something is.'],
+    ['The volume of an irregular solid such as a stone can be found by', 'displacement of water', ['using a metre rule only', 'weighing it on a balance', 'heating it'], 'The rise in water level in a measuring cylinder equals the volume of the stone.'],
+    ['When reading the volume of water in a measuring cylinder, the eye should be level with the', 'bottom of the meniscus', ['top of the meniscus', 'top of the cylinder', 'base of the cylinder'], 'Water curves down in the middle, so read at the bottom of the curve to avoid parallax error.'],
+    ['Which of these is a metal?', 'Copper', ['Sulphur', 'Carbon', 'Oxygen'], 'Copper is a shiny metal that conducts heat and electricity.'],
+    ['Which property is typical of metals?', 'They conduct electricity', ['They are brittle', 'They are dull', 'They are poor conductors of heat'], 'Metals are good conductors of heat and electricity, shiny, malleable and ductile.'],
+    ['Which non-metal conducts electricity?', 'Graphite', ['Sulphur', 'Iodine', 'Phosphorus'], 'Graphite (a form of carbon) has free electrons, so it conducts.'],
+    ['Metals that can be beaten into thin sheets are said to be', 'malleable', ['ductile', 'brittle', 'volatile'], 'Malleable means it can be hammered into sheets; ductile means it can be drawn into wires.'],
+    ['Mushrooms belong to the kingdom', 'Fungi', ['Plantae', 'Animalia', 'Monera'], 'Fungi have no chlorophyll and feed on dead or living matter.'],
+    ['Organisms made of only one cell are called', 'unicellular organisms', ['multicellular organisms', 'vertebrates', 'tissues'], 'Amoeba and Paramecium are made of a single cell.'],
+    ['Amoeba is an example of a', 'unicellular organism', ['vertebrate', 'flowering plant', 'fungus'], 'Amoeba is a single-celled organism.'],
+    ['Which of these is a monocotyledonous plant?', 'Maize', ['Bean', 'Groundnut', 'Mango'], 'Maize has one seed leaf (cotyledon), parallel leaf veins and fibrous roots.'],
+    ['Plants with one seed leaf usually have', 'fibrous roots', ['tap roots', 'no roots', 'breathing roots only'], 'Monocots such as maize and grasses have fibrous roots.'],
+    ['Leaves of monocot plants usually have', 'parallel veins', ['net veins', 'no veins', 'spines only'], 'Grasses and maize leaves have parallel veins; dicots have net veins.'],
+    ['Which part of a flower develops into the fruit?', 'Ovary', ['Petal', 'Anther', 'Sepal'], 'After fertilisation, the ovary becomes the fruit and the ovules become seeds.'],
+    ['The male part of a flower is the', 'stamen', ['pistil', 'sepal', 'petal'], 'The stamen is made of the anther and filament.'],
+    ['The female part of a flower is the', 'pistil (carpel)', ['stamen', 'sepal', 'anther'], 'The pistil is made of stigma, style and ovary.']
+  ]);
+  var sB7e = bank('Forces and energy', [
+    ['A push or a pull on an object is called a', 'force', ['energy', 'power', 'mass'], 'A force can start, stop or change the direction or shape of an object.'],
+    ['The SI unit of force is the', 'newton', ['joule', 'watt', 'kilogram'], 'Force is measured in newtons (N).'],
+    ['The force that pulls objects towards the centre of the earth is', 'gravity', ['friction', 'magnetism', 'tension'], 'Gravity gives objects weight.'],
+    ['The force that opposes motion between two surfaces in contact is', 'friction', ['gravity', 'upthrust', 'weight'], 'Friction slows moving objects and produces heat.'],
+    ['Which form of energy is stored in food?', 'Chemical energy', ['Kinetic energy', 'Sound energy', 'Nuclear energy'], 'Food stores chemical energy that is released by respiration.'],
+    ['A moving car possesses', 'kinetic energy', ['only potential energy', 'nuclear energy', 'no energy'], 'Kinetic energy is energy due to motion.'],
+    ['Water stored behind a dam has', 'potential energy', ['kinetic energy only', 'sound energy', 'chemical energy'], 'Water held at a height has gravitational potential energy.'],
+    ['Like magnetic poles', 'repel each other', ['attract each other', 'have no effect on each other', 'become non-magnetic'], 'North repels north; south repels south. Unlike poles attract.'],
+    ['Which material is attracted by a magnet?', 'Iron', ['Copper', 'Aluminium', 'Wood'], 'Iron, nickel and cobalt are magnetic materials.'],
+    ['A freely suspended bar magnet comes to rest pointing', 'north–south', ['east–west', 'up–down', 'in any direction'], 'This is why a compass needle points north–south.'],
+    ['Light travels in', 'straight lines', ['curves', 'circles', 'zigzag lines only'], 'This is called rectilinear propagation of light; it explains shadows.'],
+    ['A shadow is formed when light is', 'blocked by an opaque object', ['reflected by a mirror', 'passed through clear glass', 'bent by water'], 'Opaque objects stop light, so a dark area forms behind them.'],
+    ['Which of these is a luminous object?', 'The sun', ['The moon', 'A mirror', 'A book'], 'Luminous objects give out their own light. The moon only reflects sunlight.'],
+    ['A material that allows light to pass through clearly is said to be', 'transparent', ['opaque', 'translucent', 'luminous'], 'Clear glass and clean water are transparent.'],
+    ['A see-saw is an example of a', 'lever', ['pulley', 'wedge', 'screw'], 'A see-saw turns about a pivot (fulcrum), like all levers.'],
+    ['The main source of energy for the earth is the', 'sun', ['moon', 'wind', 'sea'], 'Almost all energy on earth comes from the sun.'],
+    ['Sound cannot travel through a', 'vacuum', ['solid', 'liquid', 'gas'], 'Sound needs a medium (particles) to travel.']
+  ]);
+  var sB7l = bank('Systems', [
+    ['The organ that pumps blood round the body is the', 'heart', ['lungs', 'liver', 'kidney'], 'The heart is a muscular pump.'],
+    ['Breathing in is also called', 'inhalation', ['exhalation', 'excretion', 'digestion'], 'Inhalation takes air into the lungs; exhalation pushes it out.'],
+    ['Green plants make their own food by', 'photosynthesis', ['respiration', 'transpiration', 'germination'], 'Plants use light, water and carbon dioxide to make glucose.'],
+    ['The loss of water vapour from the leaves of a plant is called', 'transpiration', ['respiration', 'pollination', 'germination'], 'Water evaporates through the stomata of leaves.'],
+    ['The gas that plants take in for photosynthesis is', 'carbon dioxide', ['oxygen', 'nitrogen', 'hydrogen'], 'Carbon dioxide + water → glucose + oxygen (in light, with chlorophyll).'],
+    ['The tiny pores on leaves through which gases pass are called', 'stomata', ['root hairs', 'veins', 'petioles'], 'Stomata open and close to let gases in and out.'],
+    ['Which organ removes urea from the blood?', 'Kidney', ['Heart', 'Lung', 'Stomach'], 'Kidneys filter blood and make urine.'],
+    ['The skeleton protects the brain by means of the', 'skull', ['ribs', 'pelvis', 'femur'], 'The skull (cranium) encloses the brain.'],
+    ['The ribs protect the', 'heart and lungs', ['brain', 'stomach only', 'kidneys only'], 'The rib cage surrounds the heart and lungs.'],
+    ['The longest bone in the human body is the', 'femur', ['skull', 'radius', 'rib'], 'The femur is the thigh bone.']
+  ]);
+  var sB7v = bank('Humans and the environment', [
+    ['Which of these is a renewable source of energy?', 'Solar energy', ['Crude oil', 'Coal', 'Natural gas'], 'Sunlight will not run out; fossil fuels will.'],
+    ['The cutting down of forests without replanting is called', 'deforestation', ['afforestation', 'irrigation', 'crop rotation'], 'Deforestation destroys habitats and causes erosion.'],
+    ['Planting trees on land that had no forest before is called', 'afforestation', ['deforestation', 'bush burning', 'overgrazing'], 'Afforestation creates new forests.'],
+    ['Illegal small-scale mining (galamsey) mainly causes', 'pollution of rivers and destruction of land', ['more rainfall', 'cleaner air', 'more forests'], 'Galamsey muddies rivers, adds mercury to water and leaves open pits.'],
+    ['The water cycle is driven mainly by energy from the', 'sun', ['moon', 'wind', 'soil'], 'The sun’s heat evaporates water from seas, rivers and plants.'],
+    ['Which practice helps to keep the soil fertile?', 'Crop rotation', ['Bush burning', 'Overgrazing', 'Continuous cropping of one crop'], 'Rotating crops (e.g. with legumes) restores nutrients.'],
+    ['Plastic waste is harmful because it', 'is not biodegradable', ['rots very quickly', 'adds nutrients to soil', 'is eaten safely by animals'], 'Plastic stays in the environment for hundreds of years.'],
+    ['The 3Rs of waste management are reduce, reuse and', 'recycle', ['refuse', 'repair', 'remove'], 'Reduce, reuse and recycle cut the amount of waste.']
+  ]);
+  var sB8 = bank('Systems', [
+    ['The fusion of a male gamete with a female gamete is called', 'fertilisation', ['pollination', 'germination', 'ovulation'], 'Fertilisation forms a zygote.'],
+    ['The transfer of pollen grains from the anther to the stigma is', 'pollination', ['fertilisation', 'germination', 'seed dispersal'], 'Pollination comes before fertilisation in flowering plants.'],
+    ['Brightly coloured, scented flowers are usually pollinated by', 'insects', ['wind', 'water', 'gravity'], 'Colour, scent and nectar attract insects.'],
+    ['In humans, fertilisation normally takes place in the', 'oviduct (fallopian tube)', ['uterus', 'vagina', 'ovary'], 'The sperm meets the ovum in the oviduct; the embryo then implants in the uterus.'],
+    ['The male gamete in humans is the', 'sperm', ['ovum', 'zygote', 'embryo'], 'Sperm are made in the testes.'],
+    ['The female gamete in humans is the', 'ovum (egg)', ['sperm', 'zygote', 'placenta'], 'Ova are released from the ovaries.'],
+    ['The developing baby receives food and oxygen from the mother through the', 'placenta', ['ovary', 'oviduct', 'cervix'], 'Substances pass between mother and foetus across the placenta.'],
+    ['Digestion of starch begins in the', 'mouth', ['stomach', 'small intestine', 'large intestine'], 'Saliva contains amylase, which starts breaking down starch.'],
+    ['The enzyme found in saliva is', 'salivary amylase (ptyalin)', ['pepsin', 'lipase', 'trypsin'], 'Salivary amylase changes starch to maltose.'],
+    ['Most digested food is absorbed in the', 'small intestine (ileum)', ['stomach', 'mouth', 'large intestine'], 'Villi in the ileum give a large surface area for absorption.'],
+    ['Bile is produced by the', 'liver', ['pancreas', 'gall bladder', 'stomach'], 'Bile is made in the liver and stored in the gall bladder; it emulsifies fats.'],
+    ['Proteins are finally digested into', 'amino acids', ['glucose', 'fatty acids', 'starch'], 'Proteases break proteins into amino acids.'],
+    ['The main function of the large intestine is to absorb', 'water', ['proteins', 'fats', 'starch'], 'The colon absorbs water from undigested food.'],
+    ['The blood vessels that carry blood away from the heart are', 'arteries', ['veins', 'capillaries', 'valves'], 'Arteries have thick walls because the blood is under high pressure.'],
+    ['Which blood cells fight infection?', 'White blood cells', ['Red blood cells', 'Platelets', 'Plasma'], 'White cells engulf germs and make antibodies.'],
+    ['Which blood cells help blood to clot?', 'Platelets', ['Red blood cells', 'White blood cells', 'Plasma'], 'Platelets help form a clot at a wound.'],
+    ['Red blood cells carry oxygen using', 'haemoglobin', ['chlorophyll', 'insulin', 'bile'], 'Haemoglobin combines with oxygen in the lungs.']
+  ]);
+  var sB8m = bank('Diversity of matter', [
+    ['An acid turns blue litmus paper', 'red', ['blue', 'green', 'colourless'], 'Acids turn blue litmus red; alkalis turn red litmus blue.'],
+    ['A solution with a pH of 7 is', 'neutral', ['acidic', 'alkaline', 'very acidic'], 'pH 7 is neutral; below 7 is acidic; above 7 is alkaline.'],
+    ['A solution with a pH of 2 is', 'strongly acidic', ['neutral', 'weakly alkaline', 'strongly alkaline'], 'The lower the pH, the more acidic the solution.'],
+    ['Which household substance is alkaline?', 'Soap solution', ['Lemon juice', 'Vinegar', 'Orange juice'], 'Soap and wood ash solutions are alkaline.'],
+    ['Lime juice is sour because it contains', 'citric acid', ['sodium hydroxide', 'salt', 'sugar'], 'Citrus fruits contain citric acid.'],
+    ['The reaction between an acid and a base to form salt and water is', 'neutralisation', ['oxidation', 'rusting', 'decomposition'], 'Acid + base → salt + water.'],
+    ['A bee sting (acidic) can be relieved by applying', 'a mild alkali such as baking soda', ['vinegar', 'lemon juice', 'more acid'], 'A weak alkali neutralises the acid.'],
+    ['Rusting of iron requires', 'water and oxygen', ['heat only', 'sunlight only', 'nitrogen only'], 'Iron rusts when exposed to both air (oxygen) and moisture.'],
+    ['Which method prevents rusting?', 'Painting the iron', ['Adding salt water', 'Keeping it wet', 'Leaving it in the open'], 'Paint keeps air and water away from the iron.'],
+    ['Coating iron with zinc to prevent rusting is called', 'galvanising', ['electroplating with gold', 'tinning with lead', 'oiling'], 'Zinc protects the iron even when scratched.'],
+    ['The chemical formula of water is', 'H₂O', ['CO₂', 'O₂', 'NaCl'], 'Two hydrogen atoms and one oxygen atom.'],
+    ['The chemical symbol for sodium is', 'Na', ['S', 'So', 'Sd'], 'Na comes from the Latin name natrium.'],
+    ['The chemical symbol for iron is', 'Fe', ['Ir', 'I', 'In'], 'Fe comes from the Latin name ferrum.']
+  ]);
+  var sB8e = bank('Forces and energy', [
+    ['The unit of electric current is the', 'ampere', ['volt', 'ohm', 'watt'], 'Current is measured in amperes (A).'],
+    ['The instrument used to measure electric current is the', 'ammeter', ['voltmeter', 'thermometer', 'barometer'], 'An ammeter is connected in series.'],
+    ['A voltmeter is connected in a circuit', 'in parallel', ['in series', 'outside the circuit', 'only to the switch'], 'A voltmeter measures potential difference across a component.'],
+    ['A material that does not allow electric current to pass through it is', 'an insulator', ['a conductor', 'an electrolyte', 'a fuse'], 'Rubber, plastic and dry wood are insulators.'],
+    ['Which is a good conductor of electricity?', 'Copper', ['Rubber', 'Plastic', 'Dry wood'], 'Copper is used in electric wires.'],
+    ['Heat travels through a solid mainly by', 'conduction', ['convection', 'radiation', 'evaporation'], 'Particles pass vibrations to their neighbours.'],
+    ['Heat from the sun reaches the earth by', 'radiation', ['conduction', 'convection', 'insulation'], 'Radiation needs no medium, so it crosses empty space.'],
+    ['Land and sea breezes are caused by', 'convection currents', ['conduction', 'magnetism', 'friction'], 'Warm air rises and cooler air moves in to replace it.'],
+    ['Which surface absorbs heat best?', 'A dull black surface', ['A shiny white surface', 'A silver mirror', 'A shiny metal surface'], 'Dull black surfaces are good absorbers and emitters of radiation.'],
+    ['A vacuum flask keeps liquids hot by reducing', 'conduction, convection and radiation', ['only radiation', 'only evaporation', 'the mass of the liquid'], 'The vacuum stops conduction and convection; silvered walls reduce radiation.'],
+    ['In an electric circuit, a switch is used to', 'open or close the circuit', ['store charge', 'measure current', 'increase voltage'], 'A closed switch completes the circuit so current flows.']
+  ]);
+  var sB8h = bank('Humans and the environment', [
+    ['Which disease is caused by the Plasmodium parasite?', 'Malaria', ['Cholera', 'Typhoid', 'Tuberculosis'], 'Plasmodium is passed on by the bite of an infected female Anopheles mosquito.'],
+    ['The vector of malaria is the female', 'Anopheles mosquito', ['Culex mosquito', 'housefly', 'tsetse fly'], 'Only the female Anopheles mosquito transmits malaria.'],
+    ['Cholera is spread mainly through', 'contaminated food and water', ['mosquito bites', 'shaking hands', 'sunlight'], 'Good sanitation and safe water prevent cholera.'],
+    ['Sleeping sickness is spread by the', 'tsetse fly', ['Anopheles mosquito', 'housefly', 'blackfly'], 'The tsetse fly carries the trypanosome parasite.'],
+    ['River blindness (onchocerciasis) is spread by the', 'blackfly', ['tsetse fly', 'housefly', 'Anopheles mosquito'], 'Blackflies breed in fast-flowing rivers.'],
+    ['Immunisation protects the body by', 'helping it to make antibodies', ['killing all bacteria in food', 'increasing body fat', 'stopping blood flow'], 'A vaccine trains the immune system to fight a disease.'],
+    ['Tuberculosis mainly attacks the', 'lungs', ['kidneys', 'skin', 'eyes'], 'TB is spread through droplets from coughing.'],
+    ['Washing hands with soap mainly helps to prevent', 'the spread of germs', ['sunburn', 'malaria', 'goitre'], 'Soap removes germs picked up from surfaces and toilets.']
+  ]);
+  var sB9 = bank('Systems', [
+    ['The passing of characteristics from parents to offspring is called', 'heredity', ['variation', 'mutation', 'evolution'], 'Characteristics are inherited through genes.'],
+    ['Units of heredity found on chromosomes are called', 'genes', ['cells', 'tissues', 'enzymes'], 'Genes are sections of DNA.'],
+    ['A normal human body cell contains', '46 chromosomes', ['23 chromosomes', '44 chromosomes', '48 chromosomes'], '46 chromosomes in 23 pairs; gametes have 23.'],
+    ['The sex chromosomes of a human male are', 'XY', ['XX', 'YY', 'XO'], 'Females are XX; males are XY.'],
+    ['Which of these shows continuous variation?', 'Height', ['Blood group', 'Tongue rolling', 'Sex'], 'Height has a range of values; the others fall into distinct groups.'],
+    ['Aerobic respiration releases energy and produces', 'carbon dioxide and water', ['oxygen and glucose', 'alcohol only', 'lactic acid only'], 'Glucose + oxygen → carbon dioxide + water + energy.'],
+    ['Anaerobic respiration in yeast produces', 'alcohol and carbon dioxide', ['lactic acid', 'oxygen', 'water only'], 'This is used in brewing and in baking bread.'],
+    ['Muscle fatigue after hard exercise is caused by the build-up of', 'lactic acid', ['alcohol', 'glucose', 'oxygen'], 'Muscles respire anaerobically when short of oxygen.'],
+    ['In a food chain, green plants are the', 'producers', ['primary consumers', 'decomposers', 'carnivores'], 'Plants make food by photosynthesis.'],
+    ['Organisms that break down dead plants and animals are', 'decomposers', ['producers', 'herbivores', 'parasites'], 'Bacteria and fungi return nutrients to the soil.'],
+    ['A tapeworm living in the human intestine is an example of', 'parasitism', ['mutualism', 'commensalism', 'competition'], 'The tapeworm benefits while the host is harmed.'],
+    ['Nitrogen-fixing bacteria in the root nodules of legumes show', 'mutualism', ['parasitism', 'predation', 'competition'], 'Both the bacteria and the plant benefit.'],
+    ['A grasshopper that eats grass is a', 'primary consumer', ['producer', 'secondary consumer', 'decomposer'], 'Herbivores are primary consumers.'],
+    ['The hormone that controls blood sugar level is', 'insulin', ['adrenaline', 'thyroxine', 'oestrogen'], 'Insulin from the pancreas lowers blood glucose.'],
+    ['The part of the brain that controls balance is the', 'cerebellum', ['cerebrum', 'medulla oblongata', 'spinal cord'], 'The cerebellum coordinates movement and balance.']
+  ]);
+  var sB9n = bank('Humans and the environment', [
+    ['A balanced diet contains', 'all the food classes in the right proportions', ['only carbohydrates', 'only proteins', 'plenty of fat only'], 'Carbohydrates, proteins, fats, vitamins, minerals and water are all needed.'],
+    ['Kwashiorkor is caused by a lack of', 'protein', ['vitamin C', 'iron', 'iodine'], 'Children with kwashiorkor have swollen bellies and thin limbs.'],
+    ['Scurvy is caused by a lack of', 'vitamin C', ['vitamin A', 'vitamin D', 'iron'], 'Bleeding gums are a sign of scurvy; citrus fruits prevent it.'],
+    ['Goitre is caused by a lack of', 'iodine', ['iron', 'calcium', 'vitamin B'], 'Iodated salt prevents goitre.'],
+    ['Night blindness is caused by a lack of', 'vitamin A', ['vitamin C', 'vitamin K', 'iodine'], 'Carrots, palm oil and green vegetables supply vitamin A.'],
+    ['Rickets in children is caused by a lack of', 'vitamin D', ['vitamin C', 'vitamin A', 'iodine'], 'Vitamin D (and calcium) is needed for strong bones.'],
+    ['Anaemia can result from a lack of', 'iron', ['iodine', 'vitamin A', 'fat'], 'Iron is needed to make haemoglobin.'],
+    ['Which gas is the main cause of global warming from human activity?', 'Carbon dioxide', ['Oxygen', 'Nitrogen', 'Hydrogen'], 'Burning fossil fuels and cutting forests increase CO₂.'],
+    ['The layer of the atmosphere that protects us from ultraviolet rays is the', 'ozone layer', ['troposphere', 'ionosphere', 'cloud layer'], 'Ozone absorbs harmful UV radiation.'],
+    ['Which of these is a fossil fuel?', 'Coal', ['Firewood', 'Biogas', 'Sunlight'], 'Fossil fuels formed from remains of ancient organisms.']
+  ]);
+  var sB9e = bank('Forces and energy', [
+    ['A device that allows current to flow in one direction only is a', 'diode', ['resistor', 'capacitor', 'transformer'], 'Diodes are used to change a.c. to d.c. (rectification).'],
+    ['Which component stores electric charge?', 'Capacitor', ['Diode', 'Resistor', 'Fuse'], 'A capacitor stores charge on its plates.'],
+    ['A fuse protects a circuit by', 'melting when the current is too large', ['increasing the voltage', 'storing charge', 'cooling the wire'], 'The thin fuse wire melts and breaks the circuit.'],
+    ['In a modern three-pin plug, the earth wire is coloured', 'green and yellow', ['brown', 'blue', 'red'], 'Brown is live, blue is neutral, green/yellow is earth.'],
+    ['In a modern three-pin plug, the brown wire is the', 'live wire', ['neutral wire', 'earth wire', 'fuse'], 'The fuse is connected to the live (brown) wire.'],
+    ['The energy change in a dry cell is', 'chemical to electrical', ['electrical to chemical', 'heat to light', 'sound to electrical'], 'Chemicals in the cell react to produce electricity.'],
+    ['A generator changes', 'mechanical (kinetic) energy to electrical energy', ['electrical energy to mechanical energy', 'chemical energy to heat', 'light to sound'], 'Turning a coil in a magnetic field produces electricity.'],
+    ['An electric motor changes', 'electrical energy to mechanical energy', ['mechanical energy to electrical energy', 'heat to electricity', 'light to chemical energy'], 'Motors are used in fans, blenders and pumps.'],
+    ['A solar panel changes', 'light energy to electrical energy', ['electrical energy to light', 'heat to sound', 'chemical energy to light'], 'Solar (photovoltaic) cells generate electricity from light.'],
+    ['Which metal is extracted from bauxite?', 'Aluminium', ['Iron', 'Gold', 'Manganese'], 'Ghana has bauxite deposits at Awaso and Nyinahin.'],
+    ['Brass is an alloy of copper and', 'zinc', ['tin', 'iron', 'lead'], 'Bronze is copper and tin.'],
+    ['Steel is an alloy of iron and', 'carbon', ['copper', 'tin', 'zinc'], 'Adding a little carbon makes iron stronger.'],
+    ['Which of these metals is the most reactive?', 'Potassium', ['Iron', 'Copper', 'Gold'], 'Potassium reacts violently with water; gold hardly reacts.']
+  ]);
+  var sCalc2 = function (r, lvl) {
+    var k = r.n(0, lvl === 0 ? 3 : 6);
+    if (k === 0) { var m = r.n(2, 60), w = m * 10; return Q(r, 'Forces and energy', 'Find the weight of a ' + m + ' kg bag of rice. (g = 10 N/kg)', w, [m, m / 10, m + 10], 'Weight = mass × g = ' + m + ' × 10 = ' + w + ' N.', { suf: ' N' }); }
+    if (k === 1) { var F = r.n(2, 40) * 10, A = r.pick([2, 4, 5, 10]); return Q(r, 'Forces and energy', 'A box of weight ' + F + ' N rests on an area of ' + A + ' m². Find the pressure it exerts.', rd(F / A, 2), [F * A, rd(A / F, 3), F + A], 'Pressure = force ÷ area = ' + F + ' ÷ ' + A + ' = ' + fmt(rd(F / A, 2)) + ' N/m².', { suf: ' N/m²' }); }
+    if (k === 2) { var W = r.n(5, 60) * 100, t = r.pick([5, 10, 20, 25, 50]); return Q(r, 'Forces and energy', 'A pump does ' + fmt(W) + ' J of work in ' + t + ' s. Find its power.', rd(W / t, 2), [W * t, rd(t / W, 4), W - t], 'Power = work ÷ time = ' + fmt(W) + ' ÷ ' + t + ' = ' + fmt(rd(W / t, 2)) + ' W.', { suf: ' W' }); }
+    if (k === 3) { var sp = r.n(2, 25), tt = r.n(3, 40); return Q(r, 'Forces and energy', 'A cyclist moves at a steady ' + sp + ' m/s for ' + tt + ' s. How far does she travel?', sp * tt, [sp + tt, rd(sp / tt, 2), sp * tt * 2], 'Distance = speed × time = ' + sp + ' × ' + tt + ' = ' + (sp * tt) + ' m.', { suf: ' m' }); }
+    if (k === 4) { var P = r.pick([100, 200, 500, 1000, 1500, 2000]), h = r.n(2, 10), d = r.n(5, 30), c = r.pick([1, 2]), kwh = P / 1000 * h * d; return Q(r, 'Forces and energy', 'A ' + P + ' W appliance is used for ' + h + ' hours a day for ' + d + ' days. If 1 kWh costs GH₵ ' + c + ', find the cost.', rd(kwh * c, 2), [rd(P * h * d * c, 2), rd(kwh, 2) === rd(kwh * c, 2) ? rd(kwh * c * 2, 2) : rd(kwh, 2), rd(P / 1000 * h * c, 2)], 'Energy = ' + P / 1000 + ' kW × ' + (h * d) + ' h = ' + fmt(rd(kwh, 2)) + ' kWh. Cost = ' + fmt(rd(kwh, 2)) + ' × ' + c + ' = GH₵ ' + fmt(rd(kwh * c, 2)) + '.', { pre: 'GH₵ ' }); }
+    if (k === 5) { var a = r.pick([2, 3, 4, 5, 6]), Fa = r.n(2, 12) * 10, b = r.pick([1, 2, 3, 4, 5, 6, 8, 10]); if (a === b) b = a + 2; var Fb = rd(Fa * a / b, 2); return Q(r, 'Forces and energy', 'A load of ' + Fa + ' N hangs ' + a + ' m from the pivot of a balanced lever. What force is needed ' + b + ' m from the pivot on the other side?', Fb, [rd(Fa * b / a, 2), Fa, rd(Fa * a * b, 2)], 'Principle of moments: ' + Fa + ' × ' + a + ' = F × ' + b + ', so F = ' + (Fa * a) + ' ÷ ' + b + ' = ' + fmt(Fb) + ' N.', { suf: ' N' }); }
+    var out = r.n(20, 90) * 10, inp = out + r.n(2, 40) * 10, eff = rd(out / inp * 100, 1); return Q(r, 'Forces and energy', 'A machine gives out ' + out + ' J of useful work when ' + inp + ' J of energy is put in. Find its efficiency.', eff, [rd(inp / out * 100, 1), out, rd(100 - eff, 1)], 'Efficiency = output ÷ input × 100% = ' + out + ' ÷ ' + inp + ' × 100 = ' + fmt(eff) + '%.', { suf: '%' });
+  };
+  SCI = {
+    7: [sMatter, sCycles, sSystems, sEnergy, sEnv, sCalc, sB7, sB7, sB7e, sB7e, sB7l, sB7v, sCalc2],
+    8: [sMatter, sCycles, sSystems, sEnergy, sEnv, sCalc, sB8, sB8, sB8m, sB8e, sB8h, sB7e, sCalc2],
+    9: [sMatter, sCycles, sSystems, sEnergy, sEnv, sCalc, sB9, sB9, sB9n, sB9e, sB9e, sB8, sB8m, sB7l, sCalc2, sCalc2]
+  };
+
+  /* ---------- Social Studies expansion ---------- */
+  var ssHist = bank('Governance and citizenship', [
+    ['Ghana gained independence on', '6th March 1957', ['1st July 1960', '24th February 1966', '7th January 1993'], 'The Gold Coast became independent Ghana on 6th March 1957.'],
+    ['Ghana became a republic on', '1st July 1960', ['6th March 1957', '7th January 1993', '13th January 1972'], 'On 1st July 1960 Ghana became a republic with Dr Kwame Nkrumah as President.'],
+    ['The 1992 Constitution of Ghana (Fourth Republic) came into force on', '7th January 1993', ['6th March 1957', '1st July 1960', '31st December 1981'], 'It was approved by referendum on 28th April 1992 and came into force on 7th January 1993.'],
+    ['The first President of the Republic of Ghana was', 'Dr Kwame Nkrumah', ['Dr J. B. Danquah', 'Dr K. A. Busia', 'Lt Gen. J. A. Ankrah'], 'Nkrumah was Prime Minister from 1957 and President from 1960 to 1966.'],
+    ['The United Gold Coast Convention (UGCC) was formed in', '1947', ['1949', '1957', '1960'], 'The UGCC was formed in August 1947; Nkrumah was invited as its General Secretary.'],
+    ['Kwame Nkrumah formed the Convention People’s Party (CPP) in', '1949', ['1947', '1951', '1957'], 'The CPP was formed on 12th June 1949 and demanded “Self-government now”.'],
+    ['The 1948 shooting of ex-servicemen at the Christiansborg crossroads led to the death of', 'Sergeant Adjetey', ['Yaa Asantewaa', 'Tetteh Quarshie', 'Nana Prempeh I'], 'Sgt Adjetey and others were killed on 28th February 1948, sparking riots.'],
+    ['Which of these was NOT one of the “Big Six”?', 'Dr K. A. Busia', ['Ako Adjei', 'Emmanuel Obetsebi-Lamptey', 'William Ofori Atta'], 'The Big Six were Nkrumah, Danquah, Akufo-Addo, Ofori Atta, Ako Adjei and Obetsebi-Lamptey.'],
+    ['Yaa Asantewaa led the Asante against the British in the war of', '1900', ['1874', '1844', '1957'], 'The Yaa Asantewaa War (War of the Golden Stool) was fought in 1900.'],
+    ['The Bond of 1844 was signed between the British and', 'Fante chiefs', ['Asante chiefs', 'the Danes', 'the Germans'], 'It recognised British jurisdiction in parts of the coast.'],
+    ['According to tradition, the Golden Stool was brought down from the sky by', 'Okomfo Anokye', ['Tetteh Quarshie', 'Yaa Asantewaa', 'Nana Prempeh I'], 'It was for Osei Tutu I, the first Asantehene.'],
+    ['Cocoa was brought to the Gold Coast in 1879 by', 'Tetteh Quarshie', ['Kwame Nkrumah', 'Sergeant Adjetey', 'Okomfo Anokye'], 'He brought cocoa beans from Fernando Po and planted them at Mampong-Akuapem.'],
+    ['The first European people to arrive on the Gold Coast were the', 'Portuguese', ['British', 'Dutch', 'Danes'], 'The Portuguese arrived in 1471 and built Elmina Castle in 1482.'],
+    ['Elmina Castle was built by the Portuguese in', '1482', ['1957', '1844', '1874'], 'It is the oldest European building south of the Sahara.'],
+    ['The Gold Coast was declared a British colony in', '1874', ['1844', '1900', '1957'], 'The coastal area became the Gold Coast Colony in 1874.']
+  ]);
+  var ssGov2 = bank('Governance and citizenship', [
+    ['The arm of government that makes laws is the', 'legislature', ['executive', 'judiciary', 'police service'], 'In Ghana the legislature is Parliament.'],
+    ['The arm of government that interprets laws and settles disputes is the', 'judiciary', ['legislature', 'executive', 'Electoral Commission'], 'The courts form the judiciary.'],
+    ['The arm of government that carries out laws is the', 'executive', ['legislature', 'judiciary', 'Council of State'], 'The President, Vice President and Ministers form the executive.'],
+    ['The head of the judiciary in Ghana is the', 'Chief Justice', ['Speaker of Parliament', 'Attorney-General', 'Vice President'], 'The Chief Justice heads the Supreme Court and the Judicial Service.'],
+    ['Parliament of Ghana is presided over by the', 'Speaker', ['President', 'Chief Justice', 'Majority Leader'], 'The Speaker controls debates in Parliament.'],
+    ['The President of Ghana is elected for a term of', '4 years', ['5 years', '6 years', '7 years'], 'A President may serve at most two four-year terms.'],
+    ['The minimum age for voting in Ghana is', '18 years', ['16 years', '21 years', '25 years'], 'Every citizen aged 18 and above of sound mind may register and vote.'],
+    ['The body that conducts elections in Ghana is the', 'Electoral Commission (EC)', ['CHRAJ', 'NCCE', 'Ghana Revenue Authority'], 'The EC registers voters and conducts elections and referendums.'],
+    ['The body that educates citizens about the Constitution and their rights is the', 'NCCE', ['Electoral Commission', 'CHRAJ', 'Ghana Revenue Authority'], 'NCCE means National Commission for Civic Education.'],
+    ['CHRAJ was set up mainly to investigate', 'human rights abuses and corruption', ['armed robbery only', 'elections', 'tax collection'], 'CHRAJ is the Commission on Human Rights and Administrative Justice.'],
+    ['Which of these is a responsibility of a good citizen?', 'Paying taxes', ['Destroying public property', 'Evading taxes', 'Littering the streets'], 'Taxes pay for roads, schools and hospitals.'],
+    ['Which of these is a fundamental human right?', 'Freedom of speech', ['The right to steal', 'The right to destroy property', 'The right to avoid tax'], 'Chapter 5 of the 1992 Constitution protects fundamental rights.'],
+    ['The rule of law means that', 'everyone is equal before the law', ['the President is above the law', 'only the poor obey laws', 'chiefs make all laws'], 'No one is above the law and laws apply to all.'],
+    ['A vote by all citizens to decide on an important national issue is a', 'referendum', ['census', 'budget', 'by-election'], 'The 1992 Constitution was approved by referendum.'],
+    ['The highest court in Ghana is the', 'Supreme Court', ['High Court', 'Court of Appeal', 'Circuit Court'], 'The Supreme Court interprets the Constitution.'],
+    ['Ghana is divided into how many administrative regions?', '16', ['10', '12', '14'], 'Six new regions were created in 2019, bringing the total to 16.'],
+    ['The Economic Community of West African States (ECOWAS) was formed in', '1975', ['1963', '1957', '2002'], 'ECOWAS was formed by the Treaty of Lagos in May 1975.'],
+    ['The headquarters of the ECOWAS Commission is in', 'Abuja', ['Accra', 'Lomé', 'Dakar'], 'The ECOWAS Commission is in Abuja, Nigeria.'],
+    ['The Organisation of African Unity (OAU) was replaced in 2002 by the', 'African Union (AU)', ['ECOWAS', 'United Nations', 'Commonwealth'], 'The OAU was formed in 1963; the AU replaced it in 2002.'],
+    ['The headquarters of the African Union is in', 'Addis Ababa', ['Accra', 'Abuja', 'Nairobi'], 'The AU is based in Addis Ababa, Ethiopia.'],
+    ['The United Nations Organisation was formed in', '1945', ['1957', '1963', '1919'], 'The UN was formed after the Second World War.']
+  ]);
+  var ssGeo = bank('Environment', [
+    ['The highest mountain in Ghana is', 'Mount Afadja (Afadjato)', ['Mount Krobo', 'the Kwahu Plateau', 'the Atewa Hills'], 'Mount Afadja in the Volta Region is about 885 m high.'],
+    ['The largest man-made lake in Ghana is', 'Lake Volta', ['Lake Bosomtwe', 'Weija Lake', 'Kpong Lake'], 'Lake Volta was formed when the Akosombo Dam was built.'],
+    ['Lake Bosomtwe in the Ashanti Region is', 'a natural crater lake', ['a man-made lake', 'a lagoon', 'a reservoir behind a dam'], 'It lies in a crater believed to have been formed by a meteorite.'],
+    ['The Akosombo Dam was built on the', 'Volta River', ['Pra River', 'Ankobra River', 'Tano River'], 'It was completed in 1965 to generate hydro-electric power.'],
+    ['The dry, dusty wind that blows over Ghana from the Sahara between November and March is the', 'harmattan', ['south-west monsoon', 'sea breeze', 'land breeze'], 'The harmattan is the north-east trade wind.'],
+    ['The wind that brings rain to Ghana is the', 'south-west monsoon wind', ['harmattan', 'north-east trade wind', 'land breeze'], 'It blows from the Atlantic Ocean and carries moisture.'],
+    ['The main type of vegetation in northern Ghana is', 'savanna', ['tropical rain forest', 'mangrove swamp', 'desert'], 'Grassland with scattered trees such as shea and baobab.'],
+    ['Mangrove vegetation is found mainly along', 'the coast and around lagoons', ['the northern savanna', 'mountain tops', 'the Sahara'], 'Mangroves grow in salty, swampy coastal areas.'],
+    ['The line of 0° longitude which passes through Tema is the', 'Greenwich Meridian', ['Equator', 'Tropic of Cancer', 'International Date Line'], 'Tema lies very close to the Prime (Greenwich) Meridian.'],
+    ['Lines of latitude run from', 'east to west', ['north to south', 'pole to pole', 'top to bottom only'], 'Latitudes are parallel to the Equator.'],
+    ['The earth rotates once on its axis in about', '24 hours', ['365 days', '12 hours', '30 days'], 'One rotation gives one day and one night.'],
+    ['Day and night are caused by the', 'rotation of the earth', ['revolution of the earth round the sun', 'movement of the moon', 'tilting of the sun'], 'The side facing the sun has day; the other side has night.'],
+    ['The earth takes about how long to revolve round the sun?', '365¼ days', ['24 hours', '30 days', '7 days'], 'The extra quarter day gives a leap year every four years.'],
+    ['The imaginary line at 0° latitude is the', 'Equator', ['Greenwich Meridian', 'Tropic of Capricorn', 'Arctic Circle'], 'The Equator divides the earth into northern and southern hemispheres.'],
+    ['Soil erosion can be reduced by', 'planting cover crops', ['bush burning', 'overgrazing', 'cutting down trees'], 'Plant roots and cover hold the soil together.'],
+    ['Obuasi is famous for the mining of', 'gold', ['bauxite', 'manganese', 'diamonds'], 'Obuasi in the Ashanti Region has one of the oldest gold mines.'],
+    ['Nsuta in the Western Region is famous for the mining of', 'manganese', ['gold', 'diamonds', 'salt'], 'Nsuta has large manganese deposits.'],
+    ['Akwatia in the Eastern Region is famous for the mining of', 'diamonds', ['bauxite', 'manganese', 'oil'], 'Akwatia is Ghana’s main diamond-mining town.'],
+    ['Ghana discovered oil in commercial quantities in 2007 at the', 'Jubilee Field', ['Akosombo Dam', 'Obuasi mine', 'Tarkwa mine'], 'Production started at the Jubilee Field in 2010.'],
+    ['The longest river in Ghana is the', 'Volta', ['Pra', 'Ankobra', 'Densu'], 'The Volta river system drains most of the country.']
+  ]);
+  var ssEcon2 = bank('Social and economic development', [
+    ['Ghana’s main agricultural export is', 'cocoa', ['maize', 'cassava', 'rice'], 'Ghana is one of the world’s largest cocoa producers.'],
+    ['A government’s plan of income and spending for a year is called the', 'budget', ['census', 'constitution', 'manifesto'], 'The Finance Minister presents the budget to Parliament.'],
+    ['The central bank of Ghana is the', 'Bank of Ghana', ['GCB Bank', 'Ecobank', 'ARB Apex Bank'], 'The Bank of Ghana issues the cedi and regulates other banks.'],
+    ['The agency that collects taxes in Ghana is the', 'Ghana Revenue Authority (GRA)', ['Electoral Commission', 'NCCE', 'CHRAJ'], 'GRA collects income tax, VAT and customs duties.'],
+    ['The official counting of all people in a country at a particular time is a', 'census', ['budget', 'referendum', 'election'], 'Ghana held a Population and Housing Census in 2021.'],
+    ['Rural–urban migration can lead to', 'congestion and slums in cities', ['more farmers in villages', 'fewer people in cities', 'cleaner cities'], 'Many young people move to cities looking for jobs.'],
+    ['A person who starts and manages a business and bears its risks is an', 'entrepreneur', ['employee', 'consumer', 'retiree'], 'Entrepreneurs create jobs and goods.'],
+    ['Money kept in a bank that earns interest is called', 'savings', ['debt', 'tax', 'expenditure'], 'Saving helps people plan for the future.'],
+    ['Tax collected on goods and services when they are bought is', 'VAT', ['income tax', 'property rate', 'import duty'], 'VAT means Value Added Tax.'],
+    ['Which of these is a direct tax?', 'Income tax', ['VAT', 'Import duty', 'Excise duty'], 'Direct taxes are paid straight from a person’s income.'],
+    ['Trade between Ghana and other countries is called', 'international trade', ['domestic trade', 'retail trade', 'barter only'], 'Exports and imports are international trade.'],
+    ['The exchange of goods for goods without money is called', 'barter', ['credit', 'savings', 'taxation'], 'Barter was common before money was used.'],
+    ['Which of these is a benefit of tourism to Ghana?', 'It earns foreign exchange', ['It reduces jobs', 'It destroys culture always', 'It stops trade'], 'Tourists spend money at hotels, castles and parks.'],
+    ['Kakum National Park is famous for its', 'canopy walkway', ['waterfalls', 'mountains', 'desert'], 'Kakum in the Central Region has a canopy walkway above the forest.']
+  ]);
+  var ssCult2 = bank('Culture and society', [
+    ['The Homowo festival is celebrated by the', 'Ga', ['Ewe', 'Dagomba', 'Fante'], 'Homowo means “hooting at hunger”.'],
+    ['The Hogbetsotso festival is celebrated by the', 'Anlo Ewe', ['Ga', 'Asante', 'Nzema'], 'It remembers the escape of the Ewe from Notsie.'],
+    ['The Aboakyir (deer-hunting) festival is celebrated by the people of', 'Winneba', ['Kumasi', 'Tamale', 'Ho'], 'The Effutu of Winneba hunt a live deer.'],
+    ['The Damba festival is celebrated mainly by the', 'Dagomba', ['Ga', 'Fante', 'Ewe'], 'Damba is celebrated by several northern peoples, especially the Dagomba.'],
+    ['The Fetu Afahye festival is celebrated by the people of', 'Cape Coast', ['Accra', 'Ho', 'Wa'], 'The Oguaa people celebrate Fetu Afahye.'],
+    ['The Kundum festival is celebrated by the', 'Nzema and Ahanta', ['Ga', 'Ewe', 'Dagomba'], 'Kundum is celebrated in the Western Region.'],
+    ['Kente cloth is famously woven at', 'Bonwire', ['Bolgatanga', 'Tamale', 'Winneba'], 'Bonwire in the Ashanti Region is the home of kente weaving.'],
+    ['A family made up of a father, a mother and their children is the', 'nuclear family', ['extended family', 'clan', 'lineage'], 'The extended family includes grandparents, uncles, aunts and cousins.'],
+    ['Inheritance through the mother’s line is called', 'matrilineal inheritance', ['patrilineal inheritance', 'bilateral inheritance', 'polygamy'], 'Among the Akan, a man’s heir is often his sister’s son.'],
+    ['Inheritance through the father’s line is called', 'patrilineal inheritance', ['matrilineal inheritance', 'monogamy', 'socialisation'], 'The Ewe and Ga practise patrilineal inheritance.'],
+    ['The process by which a person learns the values and norms of society is', 'socialisation', ['migration', 'urbanisation', 'inheritance'], 'Socialisation begins in the family.'],
+    ['The first agent of socialisation is the', 'family', ['school', 'church', 'government'], 'Children first learn values from their family.'],
+    ['Adolescence is the stage between', 'childhood and adulthood', ['birth and infancy', 'adulthood and old age', 'infancy and childhood'], 'It is marked by puberty and rapid growth.'],
+    ['Peer group influence is usually strongest during', 'adolescence', ['infancy', 'old age', 'middle age'], 'Teenagers spend much time with friends of their own age.'],
+    ['Drug abuse can lead to', 'mental illness', ['better health', 'more wealth', 'longer life'], 'Drugs damage the brain and other organs.'],
+    ['A marriage of one man to one woman is called', 'monogamy', ['polygamy', 'polyandry', 'divorce'], 'Polygamy is having more than one spouse.']
+  ]);
+  var REG = [['Ashanti', 'Kumasi'], ['Northern', 'Tamale'], ['Volta', 'Ho'], ['Upper East', 'Bolgatanga'], ['Upper West', 'Wa'], ['Western', 'Sekondi-Takoradi'], ['Central', 'Cape Coast'], ['Eastern', 'Koforidua'], ['Greater Accra', 'Accra'], ['Oti', 'Dambai'], ['Savannah', 'Damongo'], ['Bono', 'Sunyani'], ['Bono East', 'Techiman'], ['Ahafo', 'Goaso'], ['North East', 'Nalerigu'], ['Western North', 'Sefwi Wiawso']];
+  var ssRegions = function (r) {
+    var p = r.pick(REG), others = r.shuffle(REG.filter(function (x) { return x !== p; })).slice(0, 3);
+    if (r.n(0, 1)) return Q(r, 'Environment', 'What is the regional capital of the ' + p[0] + ' Region?', p[1], others.map(function (x) { return x[1]; }), p[1] + ' is the capital of the ' + p[0] + ' Region.');
+    return Q(r, 'Environment', p[1] + ' is the capital of which region?', p[0] + ' Region', others.map(function (x) { return x[0] + ' Region'; }), p[1] + ' is the capital of the ' + p[0] + ' Region.');
+  };
+  var ssCalc2 = function (r, lvl) {
+    var k = r.n(0, lvl === 0 ? 1 : 3);
+    if (k === 0) { var base = r.n(5, 40) * 100, rate = r.pick([5, 10, 12, 15, 20]); return Q(r, 'Social and economic development', 'A trader earns GH₵ ' + fmt(base) + ' and pays ' + rate + '% income tax. How much tax does she pay?', rd(base * rate / 100, 2), [rd(base / rate, 2), base - rate, rd(base * rate / 10, 2)], rate + '% of ' + fmt(base) + ' = ' + rate + ' ÷ 100 × ' + fmt(base) + ' = GH₵ ' + fmt(rd(base * rate / 100, 2)) + '.', { pre: 'GH₵ ' }); }
+    if (k === 1) { var P = r.n(2, 50) * 100, R = r.pick([5, 8, 10, 12, 15]), T = r.n(1, 4), I = rd(P * R * T / 100, 2); return Q(r, 'Social and economic development', 'Kofi saves GH₵ ' + fmt(P) + ' at ' + R + '% simple interest per year for ' + T + ' year' + (T > 1 ? 's' : '') + '. Find the interest.', I, [rd(P * R / 100, 2) === I ? rd(I * 2, 2) : rd(P * R / 100, 2), rd(P + I, 2), rd(P * R * T, 2)], 'I = PRT ÷ 100 = ' + fmt(P) + ' × ' + R + ' × ' + T + ' ÷ 100 = GH₵ ' + fmt(I) + '.', { pre: 'GH₵ ' }); }
+    if (k === 2) { var p0 = r.n(10, 40) * 1000, inc = r.n(1, 9) * 500, pc = rd(inc / p0 * 100, 2); return Q(r, 'Social and economic development', 'A town’s population grew from ' + fmt(p0) + ' to ' + fmt(p0 + inc) + '. Find the percentage increase.', pc, [rd(inc / (p0 + inc) * 100, 2), inc, rd(pc * 10, 2)], 'Increase = ' + fmt(inc) + '. % increase = ' + fmt(inc) + ' ÷ ' + fmt(p0) + ' × 100 = ' + fmt(pc) + '%.', { suf: '%' }); }
+    var deg = r.pick([15, 30, 45, 60, 90, 120]), hrs = deg / 15; return Q(r, 'Map work', 'Two places are ' + deg + '° of longitude apart. What is the time difference between them?', hrs, [deg, hrs * 2, deg / 30], 'The earth turns 15° in one hour. ' + deg + ' ÷ 15 = ' + hrs + ' hour' + (hrs > 1 ? 's' : '') + '.', { suf: ' h' });
+  };
+  SOC = {
+    7: [ssEnv, ssGov, ssCulture, ssEcon, ssCalc, ssHist, ssGeo, ssGeo, ssCult2, ssCult2, ssRegions, ssGov2, ssEcon2, ssCalc2],
+    8: [ssEnv, ssGov, ssCulture, ssEcon, ssCalc, ssHist, ssHist, ssGov2, ssGov2, ssGeo, ssCult2, ssEcon2, ssRegions, ssCalc2],
+    9: [ssEnv, ssGov, ssCulture, ssEcon, ssCalc, ssHist, ssHist, ssGov2, ssGov2, ssGeo, ssGeo, ssEcon2, ssEcon2, ssCult2, ssRegions, ssCalc2, ssCalc2]
+  };
   var BANKS = { core: CORE, elective: ELECT, physics: PHYS, chemistry: CHEM, science: SCI, social: SOC };
   function paper(subject, cls, lvl, num, count) {
     count = count || 20;
@@ -2726,6 +3022,284 @@ var SHS = (function () {
     return out;
   }
   return { paper: paper, subjects: ['core', 'elective', 'physics', 'chemistry'], _banks: BANKS };
+})();
+
+/* ===== Nyansa written theory bank (Paper 2 style) with marking keys =====
+   Each item: [class, subject, stem, parts]. Each part: [question, marks, model answer, keys, perKey]
+   keys: 'a|b;c|d' -> groups separated by ';', alternatives by '|'. '=x' means whole word x. Each group found = perKey marks (default 1), capped at marks.
+   keys can also be {num: value or [values]} for a numeric answer (full marks if correct). Every question totals 10 marks. */
+var THEORY = (function () {
+  var B = [
+  /* ---------- SCIENCE · JHS 1 ---------- */
+  [7, 'science', 'Living things carry out life processes that non-living things do not.', [
+    ['State four characteristics of living things.', 4, 'Any four: respiration, growth, reproduction, excretion, nutrition (feeding), movement, sensitivity (irritability).', 'respir;grow;reproduc;excret;nutrition|feed|=eat|=eats|eating;move|locomot;sensitiv|irritab|respond'],
+    ['State two ways in which green plants differ from animals.', 4, 'Plants make their own food by photosynthesis (they have chlorophyll); plants have cell walls; plants do not move from place to place; plants grow throughout life.', 'chlorophyll|photosynth|own food|make food;cell wall;move|locomot|one place|fixed;grow throughout|grow all|continu', 2],
+    ['Name the kingdom to which the mushroom belongs.', 2, 'Fungi.', 'fung', 2]]],
+  [7, 'science', 'Ama has a mixture of sand, common salt and water.', [
+    ['Name the method she would use to remove the sand.', 2, 'Filtration (the sand stays on the filter paper as the residue).', 'filtr', 2],
+    ['How can she obtain the salt from the salt solution?', 2, 'By evaporation: heat the filtrate until all the water evaporates and the salt is left.', 'evapor|heat|boil|crystal', 2],
+    ['Describe how iron filings can be separated from a mixture of iron filings and sulphur.', 3, 'Pass a magnet over the mixture. The iron filings are attracted to the magnet and removed; the sulphur is left behind.', 'magnet;attract|stick|pick|pull;sulphur|left|remain'],
+    ['State three uses of filtration in everyday life.', 3, 'Purifying drinking water; straining tea, sobolo or fruit juice; oil and air filters in cars; face masks; air conditioner filters.', 'water|purif;tea|coffee;oil|engine|car;sobolo|juice|drink|porridge|koko;air|mask|vacuum']]],
+  [7, 'science', 'Measurement is an important part of science.', [
+    ['State the SI units of (i) length (ii) mass (iii) time.', 3, '(i) metre (m) (ii) kilogram (kg) (iii) second (s).', 'metre|meter;kilogram|=kg;second'],
+    ['Describe how you would find the volume of an irregular stone using a measuring cylinder.', 4, 'Pour water into the cylinder and read the level (V1). Gently lower the tied stone into the water. Read the new level (V2). Volume of stone = V2 − V1.', 'water;read|record|note;lower|put|drop|immerse|place;rise|differen|subtract|minus|−|-'],
+    ['A stone raises the water level in a measuring cylinder from 40 cm³ to 65 cm³. Find the volume of the stone.', 3, '65 − 40 = 25 cm³.', {num: 25}]]],
+  [7, 'science', 'The flower is the reproductive organ of a flowering plant.', [
+    ['Name the male part and the female part of a flower.', 2, 'Male: stamen (anther and filament). Female: pistil/carpel (stigma, style and ovary).', 'stamen|anther|filament;pistil|carpel|ovary|stigma|style'],
+    ['State two agents of pollination.', 2, 'Insects, wind, water, birds/bats, humans.', 'insect|bee|butterfl;wind;water;bird|bat;=man|human|people'],
+    ['Give three features of insect-pollinated flowers.', 3, 'Large, brightly coloured petals; scent; nectar; sticky or rough pollen grains; stigma inside the flower.', 'colour|bright;scent|smell|fragran;nectar;large|big;sticky|rough'],
+    ['What does the ovary become after fertilisation?', 3, 'The fruit (and the ovules become seeds).', 'fruit', 3]]],
+  [7, 'science', 'Forces act on objects all around us.', [
+    ['What is a force?', 2, 'A force is a push or a pull on an object.', 'push|pull', 2],
+    ['State two effects of a force on an object.', 4, 'It can start a body moving, stop a moving body, change its speed or direction, or change its shape.', 'move|start;stop|slow;direction;shape|deform|bend|stretch;speed|accelerat|faster', 2],
+    ['State two ways of reducing friction.', 4, 'Using lubricants (oil, grease); ball bearings or rollers/wheels; making surfaces smooth (polishing); streamlining.', 'oil|lubric|grease;bearing|roller|wheel;smooth|polish;streamlin|shape', 2]]],
+  [7, 'science', 'Light enables us to see objects around us.', [
+    ['Distinguish between luminous and non-luminous objects, giving one example of each.', 4, 'Luminous objects give out their own light (e.g. sun, candle flame, torch). Non-luminous objects do not give out light; they are seen because they reflect light (e.g. moon, book, mirror).', 'own light|produce light|give out light|gives light|emit;reflect|do not give|does not give|cannot give;sun|star|candle|torch|bulb|fire|lamp|firefly;moon|book|mirror|table|wall|chair|people|tree|desk'],
+    ['Why are shadows formed?', 2, 'Light travels in straight lines, so an opaque object blocks it, leaving a dark area behind the object.', 'straight;opaque|block|stop|obstruct'],
+    ['State two uses of a plane mirror.', 2, 'Looking mirrors (dressing), periscopes, driving mirrors, kaleidoscopes, in barbering shops.', 'look|dress|see yourself|face|groom|barber|salon;periscop;car|driv|vehicle|side mirror;kaleido|decorat'],
+    ['What name is given to materials that allow some light through but not clearly?', 2, 'Translucent materials (e.g. frosted glass, tracing paper).', 'transluc', 2]]],
+  [7, 'science', 'Many forests in Ghana are being destroyed.', [
+    ['What is deforestation?', 2, 'The cutting down or removal of trees/forests without replacing them.', 'cut|fell|remov|clear|destr;tree|forest'],
+    ['State three effects of deforestation.', 3, 'Soil erosion; loss of animal habitats and extinction; reduced rainfall/drought; global warming; floods; loss of timber and medicinal plants.', 'erosion;habitat|animal|wildlife|extinct;rain|drought|desert;warm|carbon dioxide|temperature|climate;flood;timber|wood|medic|herb'],
+    ['Suggest three ways of conserving forests.', 3, 'Afforestation/reforestation; laws against illegal logging and enforcing them; education; stopping bush burning; creating forest reserves and parks.', 'afforest|reforest|plant;law|ban|punish|enforce;educat|aware;bush burn|bushfire|fire;reserve|park'],
+    ['Name one renewable source of energy.', 2, 'Solar, wind, hydro (water), biogas/biomass, geothermal, tidal.', 'solar|sun|wind|hydro|water|biogas|biomass|geotherm|tidal|tide|wave', 2]]],
+  [7, 'science', 'The human skeleton and blood are vital to the body.', [
+    ['State three functions of the skeleton.', 3, 'Support/shape, protection of delicate organs, movement (with muscles), production of blood cells, storage of minerals.', 'support|shape|frame;protect;move|locomot;blood|red cell|marrow;store|mineral|calcium'],
+    ['Name the bones that protect (i) the brain (ii) the heart and lungs.', 2, '(i) skull (cranium) (ii) ribs (rib cage) and sternum.', 'skull|cranium;rib'],
+    ['State two functions of blood.', 2, 'Transports oxygen, food and wastes; fights infection; clots wounds; distributes heat; carries hormones.', 'oxygen;food|nutrient|glucose;fight|infect|germ|diseas|defen;clot;heat|temperat;waste|carbon dioxide|urea;hormon'],
+    ['Why do we breathe faster during exercise?', 3, 'Muscles need more oxygen for respiration to release more energy, and more carbon dioxide must be removed.', 'oxygen;energy|respir;carbon dioxide|remove']]],
+  [7, 'science', 'Water moves round the earth in the water cycle.', [
+    ['Explain the following processes in the water cycle: (i) evaporation (ii) condensation (iii) precipitation.', 6, '(i) Heat from the sun turns water from seas, rivers and plants into water vapour. (ii) The vapour rises, cools and forms tiny droplets (clouds). (iii) Droplets join and fall as rain, hail or snow.', 'vapou|gas;cool|cloud|droplet;rain|fall|hail|snow', 2],
+    ['State two importance of the water cycle.', 2, 'Provides rain and fresh water; water for plants/crops; refills rivers and lakes; regulates temperature.', 'rain|fresh water|water supply|drinking;plant|crop|farm;temperat|climat|cool;river|lake|refill'],
+    ['Name the source of energy that drives the water cycle.', 2, 'The sun.', '=sun|solar', 2]]],
+  [7, 'science', 'Matter exists in different states.', [
+    ['State the three states of matter.', 3, 'Solid, liquid and gas.', 'solid;liquid;gas'],
+    ['Give one difference between a solid and a liquid.', 2, 'A solid has a fixed shape; a liquid takes the shape of its container (it can flow). Particles in solids are more closely packed.', 'shape|flow|close|tight|fixed|pack', 2],
+    ['Name the change of state when (i) ice turns to water (ii) water turns to steam (iii) steam turns to water.', 3, '(i) melting (ii) evaporation/boiling (iii) condensation.', 'melt;evapor|boil|vapori;condens'],
+    ['Name one substance that sublimes.', 2, 'Iodine, naphthalene (camphor), dry ice, ammonium chloride.', 'iodine|naphthal|camphor|dry ice|ammonium|moth', 2]]],
+  [7, 'science', 'A block of wood measures 10 cm by 5 cm by 2 cm and has a mass of 60 g.', [
+    ['Find the volume of the block.', 3, '10 × 5 × 2 = 100 cm³.', {num: 100}],
+    ['Find the density of the wood.', 4, 'Density = mass ÷ volume = 60 ÷ 100 = 0.6 g/cm³.', {num: 0.6}],
+    ['Will the block float in water (density 1 g/cm³)? Give a reason.', 3, 'Yes, it floats because its density (0.6 g/cm³) is less than that of water.', 'float|yes;less|lower|smaller|lighter;0.6|density|1 g']]],
+
+  /* ---------- SCIENCE · JHS 2 ---------- */
+  [8, 'science', 'Digestion breaks food down into simple substances.', [
+    ['Name the enzyme in saliva and the food it digests.', 2, 'Salivary amylase (ptyalin); it digests starch.', 'amylase|ptyalin;starch'],
+    ['State the end products of the digestion of (i) starch (ii) protein (iii) fats.', 3, '(i) glucose (ii) amino acids (iii) fatty acids and glycerol.', 'glucose;amino;fatty|glycerol'],
+    ['Where is most digested food absorbed?', 2, 'In the small intestine (ileum), through the villi.', 'small intest|ileum|villi', 2],
+    ['Give three ways of keeping the teeth healthy.', 3, 'Brush at least twice a day; use fluoride toothpaste; floss; reduce sugary foods; visit the dentist regularly; eat calcium-rich food.', 'brush;floss;sugar|sweet|toffee|candy;dentist;calcium|milk;fluorid']]],
+  [8, 'science', 'Flowering plants reproduce sexually.', [
+    ['Distinguish between pollination and fertilisation.', 4, 'Pollination is the transfer of pollen grains from the anther to the stigma. Fertilisation is the fusion (joining) of the male gamete with the female gamete (egg cell in the ovule).', 'transfer;pollen;fus|join|unite|combin;gamete|nucle|ovule|egg'],
+    ['State three ways by which seeds and fruits are dispersed.', 3, 'By wind, water, animals (including humans), and explosive (self) mechanism.', 'wind;water;animal|bird|=man|human;explos|self|burst'],
+    ['State three conditions necessary for seed germination.', 3, 'Water (moisture), oxygen (air) and a suitable (warm) temperature.', 'water|moist;oxygen|air;warm|temperat|heat']]],
+  [8, 'science', 'Puberty brings changes in boys and girls.', [
+    ['Name the male and female gametes in humans.', 2, 'Male: sperm. Female: ovum (egg).', 'sperm;ovum|egg|ova'],
+    ['Where does fertilisation take place in humans?', 2, 'In the oviduct (fallopian tube).', 'oviduct|fallopian', 2],
+    ['State three changes that occur in boys at puberty.', 3, 'Deepening voice; growth of hair (beard, armpits, pubic); broad shoulders and muscles; production of sperm; growth spurt; pimples.', 'voice|deep;hair|beard;shoulder|broad|muscle;sperm|wet dream|testes;grow|height|tall;pimple|acne'],
+    ['State three changes that occur in girls at puberty.', 3, 'Breasts develop; menstruation begins; hips widen; growth of hair (armpits, pubic); growth spurt; pimples.', 'breast;menstru|period;hip|wide;hair;grow|height|tall;pimple|acne']]],
+  [8, 'science', 'Acids and bases are found in the home.', [
+    ['State two properties of acids.', 2, 'Sour taste; turn blue litmus red; pH below 7; react with bases (neutralisation); corrosive.', 'sour;=red|litmus;neutrali|react with base|base;corros|burn;ph|below 7|less than 7'],
+    ['Give two acids found in the home and their sources.', 4, 'Citric acid – lemon/lime/orange; ethanoic (acetic) acid – vinegar; lactic acid – sour milk; tartaric acid – grapes; ascorbic acid – fruits (vitamin C).', 'citric|lemon|lime|orange;ethanoic|acetic|vinegar;lactic|milk;tartaric|grape;ascorbic|vitamin c', 2],
+    ['What is neutralisation?', 2, 'The reaction between an acid and a base (alkali) to form salt and water only.', 'acid;base|alkali'],
+    ['Give one everyday use of neutralisation.', 2, 'Treating bee/ant stings; antacids for indigestion; liming acidic soil; toothpaste neutralising mouth acids.', 'sting|bee|ant;indigest|antacid|stomach;soil|lime|farm;toothpaste|teeth|tooth', 2]]],
+  [8, 'science', 'Electric circuits are used in homes and schools.', [
+    ['Distinguish between a conductor and an insulator, giving one example of each.', 4, 'A conductor allows electric current to pass through it (e.g. copper, iron, graphite). An insulator does not allow current to pass (e.g. rubber, plastic, dry wood).', 'allow|let|pass|conduct;not allow|does not|doesn|cannot|prevent|do not;copper|iron|alumin|silver|metal|graphite|gold|steel;rubber|plastic|wood|glass|cloth|paper'],
+    ['Name the instruments used to measure (i) electric current (ii) potential difference (voltage).', 2, '(i) ammeter (ii) voltmeter.', 'ammeter;voltmeter'],
+    ['A torch bulb does not light when the switch is closed. Give two possible reasons.', 4, 'The cells are dead/weak; the bulb is blown (filament broken); a loose or broken wire/connection; a faulty switch; cells wrongly placed.', 'battery|cell|dead|flat|weak;bulb|blown|burnt|fused|filament;wire|loose|broken|connect;switch|faulty;revers|wrong|wrongly|direction', 2]]],
+  [8, 'science', 'Heat can be transferred from one place to another.', [
+    ['Name the three methods of heat transfer.', 3, 'Conduction, convection and radiation.', 'conduct;convect;radiat'],
+    ['Explain why cooking pots are made of metal but have wooden or plastic handles.', 4, 'Metals are good conductors, so heat passes quickly to the food. Wood and plastic are insulators (poor conductors), so the handle stays cool and we do not get burnt when holding it.', 'conduct;heat|cook|food;insulat|poor|bad;burn|hand|touch|hold|cool'],
+    ['Explain how a sea breeze is formed.', 3, 'During the day the land heats faster than the sea. Warm air over the land rises, and cooler air from the sea moves in to replace it.', 'land;warm|heat|hot;rise|light;cool|sea|replace']]],
+  [8, 'science', 'Iron gates and roofing sheets rust.', [
+    ['State the two conditions necessary for rusting.', 2, 'Water (moisture) and oxygen (air).', 'water|moist;oxygen|air'],
+    ['State three methods of preventing rusting.', 3, 'Painting; oiling/greasing; galvanising (zinc coating); plastic coating; tin or chrome plating; using stainless steel.', 'paint;oil|grease;galvan|zinc;plastic|coat;tin|plat|chrom;stainless|alloy'],
+    ['Give two disadvantages of rusting.', 2, 'Weakens iron structures (they may collapse); costly to repair/replace; rusty objects can cause tetanus; spoils appearance.', 'weak|break|collapse|destroy;cost|money|replace|expens;tetanus|injur|cut;ugly|appearance|look'],
+    ['Rusting is a chemical change. Give three reasons.', 3, 'A new substance (rust) is formed; it cannot easily be reversed; there is a change in colour and mass.', 'new substance|new product|new material;revers;colour|color|mass|weight']]],
+  [8, 'science', 'Malaria and cholera are common in Ghana.', [
+    ['Name the organism that causes malaria and the vector that spreads it.', 2, 'Plasmodium (a protozoan parasite); the female Anopheles mosquito.', 'plasmodium;anopheles|mosquito'],
+    ['State four ways of controlling malaria.', 4, 'Sleeping under treated mosquito nets; draining stagnant water/clearing bushes; spraying insecticides or using repellents; screening windows and doors; prompt treatment with anti-malarial drugs; larviciding.', 'net;stagnant|drain|bush|weed|gutter|container;spray|insecticide|repellent;drug|treat|medic|hospital|clinic;screen|window|door;larv'],
+    ['State two ways of preventing cholera.', 2, 'Drink safe (boiled/treated) water; wash hands with soap; cover food from flies; proper disposal of faeces/use of toilets; wash fruits and vegetables.', 'boil|safe water|treated|clean water;wash|hand;cover|fly|flies;toilet|latrine|defecat|sanit|dispos;fruit|vegetable'],
+    ['Name one disease spread by the tsetse fly.', 2, 'Sleeping sickness (trypanosomiasis).', 'sleeping|trypano', 2]]],
+  [8, 'science', 'Blood is pumped round the body in blood vessels.', [
+    ['Name the three types of blood vessels.', 3, 'Arteries, veins and capillaries.', 'arter;vein;capillar'],
+    ['State two differences between arteries and veins.', 4, 'Arteries carry blood away from the heart; veins carry blood to the heart. Arteries have thick walls; veins have thin walls. Veins have valves. Blood in arteries is under high pressure.', 'away|from the heart|towards|to the heart;thick|thin;valve;pressure;oxygenat|deoxygen', 2],
+    ['Name three components of blood.', 3, 'Red blood cells, white blood cells, platelets and plasma.', 'red;white;platelet;plasma']]],
+  [8, 'science', 'A car travels 180 km in 3 hours.', [
+    ['Find its average speed in km/h.', 3, '180 ÷ 3 = 60 km/h.', {num: 60}],
+    ['Express this speed in m/s.', 4, '60 km/h = 60 000 m ÷ 3600 s ≈ 16.67 m/s.', {num: 16.67}],
+    ['How far would it travel in 5 hours at the same speed?', 3, '60 × 5 = 300 km.', {num: 300}]]],
+
+  /* ---------- SCIENCE · JHS 3 ---------- */
+  [9, 'science', 'Living things respire to release energy.', [
+    ['Write the word equation for aerobic respiration.', 3, 'Glucose + oxygen → carbon dioxide + water + energy.', 'glucose;oxygen;carbon dioxide'],
+    ['State two differences between aerobic and anaerobic respiration.', 4, 'Aerobic uses oxygen; anaerobic does not. Aerobic releases more energy. Aerobic produces carbon dioxide and water; anaerobic produces lactic acid (animals) or alcohol and carbon dioxide (yeast).', 'oxygen;energy;lactic|alcohol|ethanol;water', 2],
+    ['Give one industrial use of anaerobic respiration in yeast.', 3, 'Baking bread (dough rises); brewing beer, pito, palm wine or akpeteshie.', 'bread|bak|dough;brew|beer|wine|alcohol|akpeteshie|pito', 3]]],
+  [9, 'science', 'Green plants make their own food.', [
+    ['Write the word equation for photosynthesis.', 3, 'Carbon dioxide + water → glucose + oxygen (in the presence of light and chlorophyll).', 'carbon dioxide;water;glucose|sugar|starch'],
+    ['State the four conditions necessary for photosynthesis.', 4, 'Light (sunlight), chlorophyll, carbon dioxide and water.', 'light|sun;chlorophyll;carbon dioxide;water'],
+    ['How would you test a leaf for starch? State the colour change for a positive result.', 3, 'Boil the leaf in water, decolourise it in hot alcohol, rinse, then add iodine solution. It turns blue-black if starch is present.', 'iodine;blue|black;boil|alcohol|decolo|ethanol']]],
+  [9, 'science', 'Organisms in an ecosystem depend on one another.', [
+    ['Construct a food chain with four organisms.', 4, 'E.g. grass → grasshopper → frog → snake.', 'grass|plant|leaf|leaves|maize|algae|cassava;grasshopper|goat|rabbit|insect|caterpillar|cow|sheep|grasscutter|antelope|locust|mouse|rat;frog|lizard|bird|toad|fowl|chicken|cat|spider;snake|hawk|eagle|lion|fox|owl|leopard|python'],
+    ['What is the role of decomposers in an ecosystem?', 3, 'They break down dead plants and animals and return nutrients (minerals) to the soil to be reused.', 'break|decay|decompos|rot;dead;nutrient|mineral|soil|recycl'],
+    ['Explain the term parasitism and give one example.', 3, 'A relationship in which one organism (the parasite) benefits while the host is harmed, e.g. tapeworm in humans, ticks on cattle, mistletoe on trees.', 'benefit|gain|feed;harm|host;tapeworm|tick|lice|louse|mistletoe|dodder|flea|roundworm|hookworm|mosquito|plasmodium|leech']]],
+  [9, 'science', 'Children resemble their parents in many ways.', [
+    ['What is heredity?', 2, 'The passing of characteristics (traits) from parents to their offspring.', 'pass|transfer|transmit|inherit;parent|offspring|generation|children'],
+    ['Explain how the sex of a baby is determined.', 4, 'The mother always gives an X chromosome. The father’s sperm carries either X or Y. XX gives a girl; XY gives a boy. So the father’s sperm determines the sex.', '=xx;=xy;sperm|father;girl|female'],
+    ['Give two examples of discontinuous variation in humans.', 4, 'Blood group, ability to roll the tongue, sex, albinism, attached/free earlobes, dimples.', 'blood group;tongue|roll;=sex|gender;albin;ear lobe|earlobe;dimple;eye colour', 2]]],
+  [9, 'science', 'A balanced diet keeps the body healthy.', [
+    ['State four classes of food.', 4, 'Carbohydrates, proteins, fats and oils, vitamins, minerals, water (and roughage).', 'carbohydrate|starch;protein;=fat|fats|oil|lipid;vitamin;mineral;water;roughage|fibre|fiber'],
+    ['Name the deficiency disease caused by a lack of (i) protein (ii) vitamin C (iii) iodine.', 3, '(i) kwashiorkor (ii) scurvy (iii) goitre.', 'kwashiorkor|marasmus;scurvy;goitre|goiter'],
+    ['State three importance of water in the body.', 3, 'Regulates body temperature (sweat); transports substances in blood; dissolves food for digestion; removes wastes in urine; prevents dehydration.', 'temperat|cool|sweat;transport|blood|dissolv|solvent;digest;waste|urine|excret;dehydrat|lubric|joint']]],
+  [9, 'science', 'Electrical appliances must be used safely.', [
+    ['State the colours of the live, neutral and earth wires in a modern plug.', 3, 'Live – brown; neutral – blue; earth – green and yellow.', 'brown;blue;green|yellow'],
+    ['Explain why a fuse is used in a plug.', 3, 'If too much current flows, the fuse wire melts and breaks the circuit, protecting the appliance and preventing fire.', 'melt|blow|break;current|too much|excess|large|surge;protect|fire|damage|appliance'],
+    ['State the energy change in (i) a dry cell (ii) a generator.', 4, '(i) Chemical energy → electrical energy. (ii) Mechanical (kinetic) energy → electrical energy.', 'chemical;mechanic|kinetic|motion', 2]]],
+  [9, 'science', 'Many objects are made from alloys.', [
+    ['What is an alloy?', 2, 'A mixture of a metal with one or more other metals (or a non-metal such as carbon).', 'mixture|combin|mix;metal'],
+    ['Name the main components of (i) brass (ii) bronze (iii) steel.', 3, '(i) copper and zinc (ii) copper and tin (iii) iron and carbon.', 'zinc;=tin;carbon'],
+    ['Give two reasons why alloys are used instead of pure metals.', 2, 'They are stronger/harder; resist rusting/corrosion; better appearance; lower melting point (solder).', 'strong|hard;rust|corros;melting|cheap|appearance|attractive|shine'],
+    ['Name one ore or mineral mined in Ghana.', 3, 'Gold, bauxite (aluminium ore), manganese, diamonds, iron ore, limestone.', 'bauxite|gold|manganese|diamond|iron|limestone|salt|=oil', 3]]],
+  [9, 'science', 'A boy of mass 50 kg runs up a staircase 4 m high in 10 s. (Take g = 10 N/kg.)', [
+    ['Find his weight.', 3, 'W = mg = 50 × 10 = 500 N.', {num: 500}],
+    ['Find the work done in climbing the stairs.', 3, 'Work = force × height = 500 × 4 = 2000 J.', {num: 2000}],
+    ['Find his power.', 4, 'Power = work ÷ time = 2000 ÷ 10 = 200 W.', {num: 200}]]],
+  [9, 'science', 'A 12 V battery is connected across a 4 Ω resistor.', [
+    ['Find the current that flows.', 3, 'I = V ÷ R = 12 ÷ 4 = 3 A.', {num: 3}],
+    ['Find the power used by the resistor.', 3, 'P = VI = 12 × 3 = 36 W.', {num: 36}],
+    ['Find the energy used in 10 minutes, in joules.', 4, 'E = Pt = 36 × 600 = 21 600 J.', {num: 21600}]]],
+
+  /* ---------- SOCIAL STUDIES · JHS 1 ---------- */
+  [7, 'social', 'Human beings depend on the environment for survival.', [
+    ['What is the environment?', 2, 'Our surroundings: everything around us, living and non-living, that affects our lives.', 'surround|around us|everything|around', 2],
+    ['State two components of the physical environment.', 2, 'Land (relief, soil, rocks), water bodies, air/climate, vegetation and animals.', 'land|soil|rock|relief;water|river|sea|ocean|lake;air|climat|weather|atmosph;vegetat|plant|forest|animal'],
+    ['State three ways in which humans depend on the environment.', 3, 'Food (farming, fishing); water; shelter and building materials; clothing; medicine; minerals; energy/fuel.', 'food|farm|fish;water;shelter|house|building|wood;cloth;medic|herb;mineral|mining|gold;energy|fuel|firewood|charcoal'],
+    ['Give three human activities that destroy the environment.', 3, 'Galamsey (illegal mining); bush burning; deforestation/logging; littering and dumping plastics; sand winning; overgrazing; misuse of chemicals.', 'galamsey|mining;bush burn|bushfire;deforest|cutting|logging|felling|lumber|tree;pollut|litter|dump|plastic;sand;overgraz;chemical|fertili|pesticid']]],
+  [7, 'social', 'The earth moves in two main ways.', [
+    ['Explain the difference between the rotation and the revolution of the earth.', 4, 'Rotation: the earth spins on its axis from west to east once every 24 hours. Revolution: the earth moves round the sun in its orbit once in about 365¼ days.', 'axis|spin;24|day;sun|orbit;365|year'],
+    ['State two effects of the rotation of the earth.', 2, 'Day and night; time differences between places; tides; deflection of winds.', 'night;time;tide;wind|deflect'],
+    ['State two effects of the revolution of the earth.', 2, 'Seasons; changes in the length of day and night; the year (leap year).', 'season;length|longer|shorter;year|leap'],
+    ['Name the imaginary line at 0° latitude.', 2, 'The Equator.', 'equator', 2]]],
+  [7, 'social', 'On a map of scale 1 : 50 000, two towns are 6 cm apart.', [
+    ['Find the actual distance between the towns in kilometres.', 4, '1 cm = 50 000 cm = 0.5 km, so 6 cm = 6 × 0.5 = 3 km.', {num: 3}],
+    ['State two elements of a good map.', 4, 'Title, scale, key (legend), north direction (compass), frame/border, grid lines.', 'title;scale;=key|legend;north|direction|compass;frame|border|margin;grid', 2],
+    ['What is a map?', 2, 'A representation (drawing) of the whole or part of the earth’s surface on a flat surface, drawn to scale.', 'represent|drawing|picture|diagram|draw;earth|area|place|surface|land']]],
+  [7, 'social', 'The family is the smallest unit of society.', [
+    ['Distinguish between a nuclear family and an extended family.', 4, 'A nuclear family is made up of a father, a mother and their children. An extended family includes the nuclear family plus other relatives such as grandparents, uncles, aunts and cousins.', 'father|parent;mother;child;grand|uncle|aunt|cousin|relative'],
+    ['State three roles of the family in society.', 3, 'Provides basic needs (food, shelter, clothing); educates and socialises children (values); gives protection and security; gives love and care; reproduction; gives identity and inheritance.', 'food|feed|provide|need|shelter;educat|train|teach|social|value|moral;protect|security;love|care|affection;reproduc|procreat|=birth;identity|name|inherit'],
+    ['State three responsibilities of children in the home.', 3, 'Obey and respect parents; help with chores; learn hard; take care of younger siblings and family property.', 'obey|respect;chore|sweep|wash|clean|work|errand|cook;learn|study|school;care|look after|help|protect']]],
+  [7, 'social', 'Adolescence is a period of many changes.', [
+    ['What is adolescence?', 2, 'The stage of growth between childhood and adulthood (roughly 10–19 years).', 'childhood|child;adult'],
+    ['State three physical changes that occur during adolescence.', 3, 'Voice changes; growth of body hair; breasts develop (girls); menstruation (girls); hips/shoulders broaden; growth spurt; pimples.', 'voice;hair;breast;menstru|period;hip|shoulder;tall|height|grow;pimple|acne'],
+    ['State three ways adolescents can resist negative peer pressure.', 3, 'Learn to say no (be assertive); choose good friends; seek advice from parents, teachers or counsellors; keep busy with hobbies and sports; set goals and stick to values/religion.', 'say no|refuse|decline|assert;friend|company|choose;parent|teacher|counsel|advice;hobb|busy|sport|club;goal|focus|value|god|church|mosque|relig'],
+    ['Name two agents of socialisation.', 2, 'Family, school, religious bodies, peer group, mass media, community.', 'family|home|parent;school|teacher;church|mosque|relig;peer|friend;media|radio|television|=tv|internet;community|club']]],
+  [7, 'social', 'Ghana has a rich culture.', [
+    ['What is culture?', 2, 'The total way of life of a people: their beliefs, values, language, food, dress and practices.', 'way of life|ways of life|way of living|way people live', 2],
+    ['State four components of culture.', 4, 'Language, food, dress, festivals, religion/beliefs, music and dance, marriage, rites (naming, puberty, funeral), arts and crafts.', 'language;food;dress|cloth;festival;religio|belief;music|dance|song|drum;marriage;funeral|naming|rite|puberty;art|craft'],
+    ['Name one festival in Ghana and the people who celebrate it.', 2, 'E.g. Homowo – Ga; Hogbetsotso – Anlo Ewe; Aboakyir – Effutu (Winneba); Damba – Dagomba; Fetu Afahye – Oguaa (Cape Coast); Kundum – Nzema/Ahanta; Odwira – Akuapem.', 'homowo|hogbetsotso|aboakyir|damba|fetu|kundum|odwira|akwasidae|bugum|odambea|ohum|dipo|apoo|ngmayem|sasabobirim|yam festival|aboakyer|asafotufiam;=ga|ewe|anlo|effutu|winneba|dagomba|cape coast|oguaa|nzema|ahanta|akuapem|asante|ashanti|fante|krobo|akyem|bono|techiman|ada'],
+    ['State two importance of festivals.', 2, 'Promote unity; raise funds for development; attract tourists and income; remember ancestors and history/give thanks; preserve culture.', 'unity|unite|together;clean|develop|fund|project;touris|money|income|revenue;remember|ancestor|history|past|thank;culture|tradition|heritage|preserv']]],
+  [7, 'social', 'Weather and climate affect human activities.', [
+    ['Distinguish between weather and climate.', 4, 'Weather is the condition of the atmosphere of a place at a particular (short) time. Climate is the average weather condition of a place over a long period (about 30–35 years).', 'short|day|daily|particular|specific|moment;long|years|30|35|average;place|area|region;condition|atmosph'],
+    ['Name three instruments found in a weather station and what each measures.', 3, 'Thermometer – temperature; rain gauge – rainfall; barometer – air pressure; wind vane – wind direction; anemometer – wind speed; hygrometer – humidity.', 'thermometer|temperat;rain gauge|rainfall;barometer|pressure;wind vane|direction;anemometer|speed;hygrometer|humid;sunshine'],
+    ['Name the two main seasons in Ghana.', 2, 'The rainy (wet) season and the dry season (harmattan).', 'rain|wet;dry|harmattan'],
+    ['Name the wind that brings the harmattan.', 1, 'The north-east trade wind (tropical continental air mass).', 'north-east|north east|northeast|trade|continental']]],
+  [7, 'social', 'Every group needs good leadership.', [
+    ['State four qualities of a good leader.', 4, 'Honesty/integrity, fairness, humility, courage, decisiveness, good listening, knowledge/wisdom, being a role model, commitment, confidence, good communication.', 'honest|integr;fair|just;humble|humil;courag|bold|brave;decis;listen|consult|toleran|patien;knowled|intelli|wise|wisdom;example|model;commit|dedicat|hardwork|hard work|hard-work;confiden;communicat'],
+    ['State three types of leadership.', 3, 'Democratic, autocratic (dictatorial), laissez-faire (free-rein), traditional, charismatic.', 'democrat;autocrat|dictator|authoritarian;laissez|free rein|free-rein;tradition|chief;charismat'],
+    ['State three duties of a class prefect.', 3, 'Maintains order and discipline; takes the attendance register; organises cleaning; represents the class and links it with teachers; collects exercise books.', 'order|disciplin|noise|control;attend|register|roll;clean|sanit|sweep|tidy;represent|report|link|teacher;collect|books|exercise']]],
+
+  /* ---------- SOCIAL STUDIES · JHS 2 ---------- */
+  [8, 'social', 'Ghana’s journey to independence was led by nationalists.', [
+    ['Name four members of the “Big Six”.', 4, 'Kwame Nkrumah, J. B. Danquah, Edward Akufo-Addo, William Ofori Atta, Ebenezer Ako Adjei and Emmanuel Obetsebi-Lamptey.', 'nkrumah;danquah;akufo|akuffo;ofori;adjei;obetsebi|lamptey'],
+    ['State three factors that led to Ghana’s independence.', 3, 'Rise of educated elite and nationalist leaders; formation of political parties (UGCC, CPP); return of ex-servicemen after World War II and the 1948 riots; boycott of European goods; positive action; role of the press.', 'educat|elite;servicemen|soldier|world war|1948;party|parties|cpp|ugcc|nationalis|leader;boycott|riot|strike|positive action;press|newspaper'],
+    ['Give the years in which Ghana became (i) independent (ii) a republic.', 3, '(i) 6th March 1957 (ii) 1st July 1960.', '1957;1960;march|july']]],
+  [8, 'social', 'Ghana’s government has three arms.', [
+    ['Name the three arms of government.', 3, 'The legislature (Parliament), the executive and the judiciary.', 'legislat|parliament;execut;judic|court'],
+    ['State two functions of Parliament.', 4, 'Makes laws; approves the budget and taxes; debates national issues; checks the executive (questions ministers, approves appointments); ratifies treaties.', '=law|laws;budget|approve|=tax|money|financ|fund;debate|discuss;check|monitor|oversight|question|minist|vet;ratif|treat|agreement;represent', 2],
+    ['Explain the term separation of powers.', 3, 'The powers of government are divided among the three arms (legislature, executive, judiciary), each with its own functions, so that no one arm abuses power.', 'divid|separat|share|distribut;arm|organ|branch;abuse|check|dictator|concentrat|balance']]],
+  [8, 'social', 'Citizens have rights and responsibilities.', [
+    ['Who is a citizen of Ghana?', 2, 'A person who is a member of the country by birth (a parent is Ghanaian), registration, marriage, adoption or naturalisation.', 'born|birth|parent|natural|registr|marriage|adopt', 2],
+    ['State four rights of a citizen.', 4, 'Right to life; freedom of speech/expression; right to vote; freedom of worship; right to education; freedom of movement; freedom of association; right to own property; right to a fair trial; right to health.', '=life;speech|express;vote;religio|worship;educat;movement;associat|assembl;property|own;fair trial|justice;health'],
+    ['State four responsibilities of a citizen.', 4, 'Pay taxes; obey the laws; vote; protect public property; defend the nation; keep the environment clean; report crime; respect the rights of others.', '=tax|taxes;law|obey;vote;protect|public property|care;defen|nation;clean|sanit|environ;report|crime;respect']]],
+  [8, 'social', 'Ghana practises constitutional democracy.', [
+    ['What is a constitution?', 2, 'The body of fundamental laws and principles by which a country is governed.', 'law|rule|principle;govern|country|state|nation'],
+    ['State three features of democracy.', 3, 'Free and fair elections; rule of law; respect for rights and freedoms; free press; separation of powers; multi-party system; independent judiciary; majority rule.', 'election|vote;rule of law;freedom|rights|liberties;majority|people;press|media;separation;multi|parties|opposition;independen'],
+    ['State three functions of the Electoral Commission.', 3, 'Conducts elections and referendums; registers voters; demarcates constituency boundaries; educates people on voting; declares results.', 'conduct|organis|organiz|election;register|registration;demarcat|constituenc|boundar;educat;referend;declare|result'],
+    ['Who is the head of the judiciary in Ghana?', 2, 'The Chief Justice.', 'chief justice', 2]]],
+  [8, 'social', 'Ghana conducts a population census regularly.', [
+    ['What is a census?', 2, 'An official count of all the people in a country at a particular time.', 'count;people|population|person'],
+    ['State three importance of a census.', 3, 'Helps government plan development; decides where to put schools, hospitals and amenities; helps create constituencies; helps share resources; helps budgeting and revenue planning.', 'plan;school|hospital|facilit|amenit|service;constituenc|vote|elect;resourc|distribut|alloca|share;budget|revenue|=tax'],
+    ['State three causes of rural–urban migration.', 3, 'Search for jobs; better social amenities (electricity, water, hospitals); education; trade; better living standards; conflicts in rural areas.', 'job|employ|work;amenit|electric|water|hospital|social;educat|school;trade|business;better|standard|life;conflict|war|chieftaincy'],
+    ['State two effects of rural–urban migration on cities.', 2, 'Congestion/overcrowding; growth of slums; crime; unemployment; pressure on amenities and poor sanitation.', 'congest|crowd|traffic;slum;crime;unemploy;pressure|shortage|sanit|filth|pollut']]],
+  [8, 'social', 'Ghana has many physical features and resources.', [
+    ['Name four regions of Ghana and their capitals.', 4, 'E.g. Ashanti – Kumasi; Northern – Tamale; Volta – Ho; Central – Cape Coast; Western – Sekondi-Takoradi; Eastern – Koforidua; Upper East – Bolgatanga; Upper West – Wa; Greater Accra – Accra; Bono – Sunyani; Bono East – Techiman; Ahafo – Goaso; Oti – Dambai; Savannah – Damongo; North East – Nalerigu; Western North – Sefwi Wiawso.', 'kumasi;tamale;=ho;bolgatanga|bolga;=wa;takoradi|sekondi;cape coast;koforidua;accra;dambai;damongo;sunyani;techiman;goaso;nalerigu;wiawso'],
+    ['State two economic importance of the Akosombo Dam and Volta Lake.', 4, 'Generates hydro-electric power; fishing; transport by boats/ferries; irrigation for farming; tourism; water supply.', 'electric|power|hydro|energy;fish;transport|boat|ferry|navig;irrigat|farm;touris;water supply|drinking', 2],
+    ['Name the highest mountain in Ghana.', 2, 'Mount Afadja (Afadjato), in the Volta Region.', 'afadja|afadjato', 2]]],
+  [8, 'social', 'Town A is on longitude 0° and Town B is on longitude 45° E.', [
+    ['Find the time difference between the two towns.', 3, '45° ÷ 15° = 3 hours.', {num: 3}],
+    ['If it is 12 noon at Town A, what is the time at Town B?', 4, 'Places to the east are ahead: 12 noon + 3 hours = 3:00 pm (15:00).', {num: [3, 15]}],
+    ['Explain why places to the east are ahead in time.', 3, 'The earth rotates from west to east, so places in the east see the sun (sunrise) first.', 'rotat|spin|turn;west to east|from west|towards the east;first|earlier|sunrise|rises|before']]],
+
+  /* ---------- SOCIAL STUDIES · JHS 3 ---------- */
+  [9, 'social', 'Governments raise money through taxation.', [
+    ['State three reasons why governments collect taxes.', 3, 'To raise revenue for development (roads, schools, hospitals); to control the consumption of harmful goods; to protect local industries; to redistribute income.', 'revenue|income|money|fund;road|school|hospital|social|amenit|infrastruct|develop;control|discourag|harmful|alcohol|cigarette|tobacco;protect|local|industr|import;redistribut|inequal|gap|rich'],
+    ['Distinguish between direct and indirect taxes, giving one example of each.', 4, 'Direct taxes are paid directly from income by the person on whom they are imposed (e.g. income tax, company tax, property rate). Indirect taxes are paid on goods and services when bought (e.g. VAT, import duty, excise duty).', 'income|salar|earn|direct;goods|purchas|buy|bought|service;income tax|company tax|corporat|property|paye|=rate;=vat|import|excise|sales|duty|levy|nhil'],
+    ['Name the body that collects taxes in Ghana.', 2, 'The Ghana Revenue Authority (GRA).', '=gra|revenue authority', 2],
+    ['State one problem of tax collection in Ghana.', 1, 'Tax evasion/avoidance; corruption; large informal sector; poor record keeping; low awareness; smuggling.', 'evas|avoid|corrupt|informal|record|aware|smuggl']]],
+  [9, 'social', 'Entrepreneurship creates jobs for the youth.', [
+    ['Who is an entrepreneur?', 2, 'A person who starts and manages a business, organises the factors of production and bears the risks in order to make profit.', 'business|enterprise|start|set up;risk|manage|organis|organiz|profit'],
+    ['State four qualities of a good entrepreneur.', 4, 'Risk-taking, creativity/innovation, hard work, honesty, good decision-making, confidence, patience/perseverance, leadership, planning, time management.', 'risk;creativ|innovat|idea;hard work|hardwork|hard-work|dilig;honest|integr|trust;decis;confiden;patien|perseveran|determin;leader|manage;plan;time'],
+    ['State four sources of capital for a small business.', 4, 'Personal savings; bank or microfinance loans; family and friends; susu; government or NGO grants; partners/investors; inheritance or gifts.', 'saving;loan|bank|credit|microfinance;family|friend|relativ;susu;grant|government|ngo;investor|share|partner;inherit|gift']]],
+  [9, 'social', 'Tourism is a growing industry in Ghana.', [
+    ['Name three tourist sites in Ghana.', 3, 'Kakum National Park, Cape Coast and Elmina Castles, Mole National Park, Wli Waterfalls, Lake Bosomtwe, Mount Afadja, Larabanga Mosque, Paga Crocodile Pond, Kwame Nkrumah Memorial Park, Manhyia Palace Museum, Boti Falls, Kintampo Falls.', 'kakum;elmina|castle;mole;wli|boti|kintampo|waterfall|falls;bosomtwe;afadja|afadjato;larabanga|mosque;paga|crocodile;nkrumah|mausoleum|memorial;manhyia|museum;labadi|beach;aburi|garden'],
+    ['State three benefits of tourism to Ghana.', 3, 'Earns foreign exchange/income; creates jobs; leads to infrastructure development (roads, hotels); promotes Ghanaian culture and image.', 'foreign exchange|money|income|revenue|forex;job|employ;infrastruct|road|hotel|develop;culture|promote|image|publicit'],
+    ['State two problems facing tourism in Ghana.', 2, 'Poor roads/access; inadequate funding; poor publicity; limited accommodation; insecurity/harassment; high cost; poor maintenance of sites.', 'road|infrastruct|access|transport;fund|money|invest;publicit|advertis|aware;accommod|hotel;security|crime|harass|insecur;cost|expensiv|price;maint|neglect|dirty|sanit'],
+    ['In which region is Kakum National Park found?', 2, 'Central Region.', 'central', 2]]],
+  [9, 'social', 'Ghana is a member of ECOWAS.', [
+    ['State three aims of ECOWAS.', 3, 'Promote trade and economic co-operation; free movement of people and goods; maintain peace and security; regional integration; joint development of infrastructure; a common currency.', 'trade|econom;movement;peace|security|conflict;operation|integrat|unity;develop|infrastruct|transport;currency'],
+    ['State three problems facing ECOWAS.', 3, 'Language differences (English/French); political instability and coups; lack of funds/unpaid dues; border problems and smuggling; loyalty to former colonial powers; poor infrastructure; similar products for export.', 'language|anglo|franco|french;conflict|war|coup|instabil;fund|dues|financ;border|smuggl;loyal|colonial;infrastruct|road;similar|same'],
+    ['When and where was ECOWAS formed?', 2, 'In 1975 (28th May) in Lagos, Nigeria.', '1975;lagos'],
+    ['Name the organisation that replaced the OAU in 2002.', 2, 'The African Union (AU).', 'african union|=au', 2]]],
+  [9, 'social', 'Drug abuse is a problem among the youth.', [
+    ['What is drug abuse?', 2, 'The wrong or excessive use of drugs, or the use of drugs without a doctor’s prescription for non-medical purposes.', 'wrong|misuse|improper|excess|prescription|non-medical|illegal|without', 2],
+    ['State four effects of drug abuse.', 4, 'Mental illness; crime and violence; dropping out of school; damage to organs and death; addiction; poverty/waste of money; broken family relationships.', 'mental|madness|psychiat|insan;crime|steal|violen;school|drop;health|organ|liver|kidney|lung|death|die;addict;poverty|money|waste;family|relationship|disgrace'],
+    ['State four ways of preventing drug abuse among the youth.', 4, 'Education/awareness campaigns; guidance and counselling; enforcing laws; avoiding bad company; engaging in sports and hobbies; parental monitoring; religious and moral teaching.', 'educat|aware|campaign;counsel|guidance|advice;law|police|punish|enforce;friend|company|peer;hobb|sport|club|busy|recreation;parent|family|monitor;religio|church|mosque|moral']]],
+  [9, 'social', 'Conflicts slow down national development.', [
+    ['State three causes of chieftaincy disputes in Ghana.', 3, 'Succession disputes over the stool/skin; land disputes; boundary disputes; political interference; greed for wealth and power.', 'success|throne|stool|skin|enstool;land;boundar;politic|interfer;greed|wealth|power'],
+    ['State three effects of conflicts on a community.', 3, 'Loss of lives; destruction of property; displacement of people (refugees); slows development and scares investors; fear and insecurity; disruption of schooling.', 'death|kill|life|lives;property|destr;displace|refugee|flee;develop|investor|econom;fear|trauma|insecur;school|educat'],
+    ['Suggest four ways of resolving conflicts peacefully.', 4, 'Dialogue; mediation/arbitration/negotiation; going to court; involving chiefs, elders and religious leaders; compromise and reconciliation; National Peace Council.', 'dialog|talk|discuss;mediat|arbitrat|negotiat|third party;court|=law|judicia;chief|elder|religious leader|peace council;compromis|forgiv|reconcil']]],
+  [9, 'social', 'Esi saves GH₵ 2,000 at a bank at 10% simple interest per year.', [
+    ['Find the interest after 1 year.', 3, 'I = PRT ÷ 100 = 2000 × 10 × 1 ÷ 100 = GH₵ 200.', {num: 200}],
+    ['Find the total amount in her account after 3 years.', 4, 'Interest for 3 years = 2000 × 10 × 3 ÷ 100 = GH₵ 600. Amount = 2000 + 600 = GH₵ 2,600.', {num: 2600}],
+    ['State three advantages of saving with a bank.', 3, 'Earns interest; money is safe from theft and fire; helps you qualify for loans; helps planning for the future and emergencies.', 'interest;safe|secur|theft|fire|steal;loan|credit;plan|future|emergenc']]]
+  ];
+  function norm(s) { return String(s).toLowerCase().replace(/<[^>]+>/g, ' ').replace(/[’‘`]/g, "'").replace(/[–—−]/g, '-').replace(/\s+/g, ' '); }
+  function has(txt, alt) {
+    if (alt.charAt(0) === '=') { var w = alt.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return new RegExp('(^|[^a-z])' + w + '([^a-z]|$)').test(txt); }
+    return txt.indexOf(alt) >= 0;
+  }
+  function nums(s) { var m = String(s).replace(/[−–]/g, '-').replace(/(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g, function (_, x, y) { return ' ' + (x / y) + ' '; }).replace(/(\d),(?=\d{3})/g, '$1').replace(/(\d) (?=\d{3}\b)/g, '$1').match(/-?\d+(\.\d+)?/g); return m ? m.map(Number) : []; }
+  function near(a, b) { return Math.abs(a - b) <= Math.max(Math.abs(b) * 0.01, 0.011); }
+  /* mark one written part: returns {m, hit:[group indexes]} */
+  function markPart(p, txt) {
+    var t = norm(txt); if (!t.trim()) return {m: 0, hit: []};
+    if (p.num !== undefined) { var want = [].concat(p.num), got = nums(t); return {m: want.some(function (w) { return got.some(function (g) { return near(g, w); }); }) ? p.mk : 0, hit: []}; }
+    var groups = p.keys.split(';'), hit = [];
+    groups.forEach(function (g, i) { if (g.split('|').some(function (a) { return has(t, a.trim()); })) hit.push(i); });
+    return {m: Math.min(p.mk, hit.length * (p.per || 1)), hit: hit};
+  }
+  /* mark a generated short-answer part against its model answer */
+  function markShort(ans, mk, txt) {
+    var t = norm(txt), a = norm(ans).trim(); if (!t.trim()) return 0;
+    var sq = function (x) { return x.replace(/gh₵|ghc|cedis?|[\s,]/g, ''); };
+    if (sq(t).indexOf(sq(a)) >= 0) return mk;
+    var an = nums(a); if (an.length) { var tn = nums(t); return an.every(function (x) { return tn.some(function (y) { return near(y, x); }); }) ? mk : 0; }
+    var words = a.split(/[^a-z0-9₀-₉]+/).filter(function (w) { return w.length >= 3 && ['the', 'and', 'for', 'are', 'its'].indexOf(w) < 0; });
+    if (!words.length) return 0;
+    var ok = words.filter(function (w) { return t.indexOf(w.length > 5 ? w.slice(0, -2) : w) >= 0; }).length;
+    return ok / words.length >= 0.75 ? mk : 0;
+  }
+  function pick(subj, cls) { return B.filter(function (b) { return b[1] === subj && b[0] <= cls; }).map(function (b) { return {cls: b[0], stem: b[2], parts: b[3].map(function (p) { return Array.isArray(p) ? {q: p[0], mk: p[1], model: p[2], keys: typeof p[3] === 'string' ? p[3] : null, num: typeof p[3] === 'object' ? p[3].num : undefined, per: p[4] || 1} : null; }).filter(Boolean)}; }); }
+  return {pick: pick, markPart: markPart, markShort: markShort, _bank: B};
 })();
 
 </script>
@@ -2967,8 +3541,8 @@ function classView(){
   </div></header>
   <main class="wrap"><section>
     ${open ? '' : `<div class="banner"><div><b>${CONFIG.freePapers ? t(`Paper ${freeText()} at each level is free.`, `L’épreuve ${freeText()} de chaque niveau est gratuite.`) : t('All papers are locked.', 'Toutes les épreuves sont verrouillées.')}</b><br><span class="sub">${t(`Unlock all ${CONFIG.papersPerLevel * 3} ${cname(c)} ${subjNameEn()} papers with an access code.`, `Débloque les ${CONFIG.papersPerLevel * 3} épreuves de ${cname(c)} avec un code d’accès.`)}</span></div><button class="btn gold" data-a="pay" data-c="${S.cls}">${t('Unlock ', 'Débloquer ') + cname(c)}</button></div>`}
-    <div class="tabs" role="tablist">${LV.map((l, i) => `<button class="tab" role="tab" aria-selected="${S.lvl === i}" data-a="lvl" data-c="${i}">${lvn(i)}<small>${lvt(i)}</small></button>`).join('')}${hasMock(S.cls) ? `<button class="tab" role="tab" aria-selected="${S.lvl === 3}" data-a="lvl" data-c="3">🎓 ${mockName(S.cls)}<small>${CONFIG.mockQuestions} Q · ${CONFIG.mockMinutes} min</small></button>` : ''}${hasTheory(S.cls) ? `<button class="tab" role="tab" aria-selected="${S.lvl === 4}" data-a="lvl" data-c="4">✍️ ${t('Theory', 'Théorie')}<small>${t('Paper 2 · self-marked', 'Épreuve 2 · auto-corrigée')}</small></button>` : ''}</div>
-    ${hasTheory(S.cls) && S.lvl === 4 ? `<p class="sub" style="margin-top:0">${t(`Each theory paper has ${CONFIG.theoryQuestions} structured questions with parts (a), (b) and (c), like Paper 2. Write your answers in your exercise book, then reveal the model answer and mark yourself honestly.`, `Chaque épreuve de théorie compte ${CONFIG.theoryQuestions} questions à parties (a), (b), (c), comme l’épreuve 2. Écris tes réponses dans ton cahier, puis affiche le corrigé et note-toi honnêtement.`)}</p>
+    <div class="tabs" role="tablist">${LV.map((l, i) => `<button class="tab" role="tab" aria-selected="${S.lvl === i}" data-a="lvl" data-c="${i}">${lvn(i)}<small>${lvt(i)}</small></button>`).join('')}${hasMock(S.cls) ? `<button class="tab" role="tab" aria-selected="${S.lvl === 3}" data-a="lvl" data-c="3">🎓 ${mockName(S.cls)}<small>${CONFIG.mockQuestions} Q · ${CONFIG.mockMinutes} min</small></button>` : ''}${hasTheory(S.cls) ? `<button class="tab" role="tab" aria-selected="${S.lvl === 4}" data-a="lvl" data-c="4">✍️ ${t('Theory', 'Théorie')}<small>${t('Paper 2 · marked for you', 'Épreuve 2 · corrigée')}</small></button>` : ''}</div>
+    ${hasTheory(S.cls) && S.lvl === 4 ? `<p class="sub" style="margin-top:0">${t(`Each theory paper has ${CONFIG.theoryQuestions} structured questions with parts (a), (b) and (c), like Paper 2. Type your answers and the app marks them against a marking scheme, or write in your exercise book and mark yourself.`, `Chaque épreuve de théorie compte ${CONFIG.theoryQuestions} questions à parties (a), (b), (c), comme l’épreuve 2. Écris tes réponses : l’application les corrige avec un barème, ou écris dans ton cahier et note-toi.`)}</p>
     <div class="papers">${Array.from({length: CONFIG.theoryPapers}, (_, i) => i + 1).map(n => { const sc = b[thKey(S.cls, subj(), n)], ok = n <= CONFIG.freePapers || open, free = n <= CONFIG.freePapers && !open;
       return `<button class="pp ${sc !== undefined ? 'done' : !ok ? 'locked' : free ? 'free' : ''}" data-a="theory" data-c="${n}"><b>${t('Theory', 'Théorie')} ${n}</b><span>${sc !== undefined ? t('Best ', 'Record ') + sc + '/' + CONFIG.theoryQuestions * 10 : !ok ? t('🔒 Locked', '🔒 Verrouillé') : free ? t('Free', 'Gratuit') : t('Start', 'Commencer')}</span></button>`; }).join('')}</div>` : hasMock(S.cls) && S.lvl === 3 ? `<p class="sub" style="margin-top:0">${t(`Each mock has ${CONFIG.mockQuestions} questions from ${S.cls === 12 ? 'SHS 1, SHS 2 and SHS 3 ' + subjNameEn() : subj() === 'maths' ? 'Moderate and Difficult JHS 3' : 'JHS 1, JHS 2 and JHS 3 ' + subjNameEn()} topics. You have ${CONFIG.mockMinutes} minutes; answers are marked when you submit, like a real exam.`, `Chaque examen blanc compte ${CONFIG.mockQuestions} questions de niveau Moyen et Difficile. Tu as ${CONFIG.mockMinutes} minutes ; la correction se fait quand tu rends ta copie, comme à l’examen.`)}</p>
     <div class="papers">${Array.from({length: CONFIG.mocks}, (_, i) => i + 1).map(n => { const sc = b[mockKey(S.cls, subj(), n)], ok = mockOpen(n, S.cls, subj()), free = n <= CONFIG.freeMocks && !open;
@@ -3034,30 +3608,45 @@ function progressView(){
 const thKey = (cls, s, n) => 'th-' + s + '-' + cls + '-' + n;
 const NOT_THEORY = /which of (these|the following)|^choose|\bNOT\b|<table/i;
 function theoryQs(s, cls, n){
-  const out = [], seen = {}, lv = isShs(cls) ? 2 : 2;
-  for (let p = 0; p < 40 && out.length < CONFIG.theoryQuestions * 3; p++){
-    genQs(s, cls, p % 3 === 2 ? 1 : lv, 700 + n * 37 + p, 'en').forEach(q => { if (out.length < CONFIG.theoryQuestions * 3 && !NOT_THEORY.test(q.q) && !seen[q.q]){ seen[q.q] = 1; out.push(q); } });
+  const out = [], seen = {}, lv = 2;
+  const W = typeof THEORY !== 'undefined' && JHS_ONLY.includes(s) ? THEORY.pick(s, +cls).sort((a, b) => b.cls - a.cls) : [];
+  const nW = W.length ? Math.min(2, W.length) : 0, groups = [];
+  for (let i = 0; i < nW; i++) groups.push(W[((n - 1) * nW + i) % W.length]);
+  const need = (CONFIG.theoryQuestions - groups.length) * 3;
+  for (let p = 0; p < 40 && out.length < need; p++){
+    genQs(s, cls, p % 3 === 2 ? 1 : lv, 700 + n * 37 + p, 'en').forEach(q => { if (out.length < need && !NOT_THEORY.test(q.q) && !seen[q.q]){ seen[q.q] = 1; out.push(q); } });
   }
-  const qs = []; for (let i = 0; i < CONFIG.theoryQuestions; i++) qs.push(out.slice(i * 3, i * 3 + 3));
-  return qs.filter(g => g.length === 3);
+  for (let i = 0; i + 3 <= out.length; i += 3) groups.push({stem: '', parts: out.slice(i, i + 3).map((q, j) => ({q: q.q, mk: TH_MARKS[j], model: q.ans, exp: q.exp, short: true}))});
+  return groups.slice(0, CONFIG.theoryQuestions);
 }
 function startTheory(n){
   if (!(n <= CONFIG.freePapers || hasAccess(S.cls))){ openPay(S.cls); return; }
-  S.th = {subj: subj(), cls: S.cls, n, qs: theoryQs(subj(), S.cls, n), shown: {}, marks: {}};
+  S.th = {subj: subj(), cls: S.cls, n, qs: theoryQs(subj(), S.cls, n), shown: {}, marks: {}, ans: {}, auto: {}};
   go('theory');
 }
 const TH_MARKS = [3, 4, 3];
+const thPart = (k) => { const [i, j] = k.split('-').map(Number); return S.th.qs[i].parts[j]; };
+function thAutoMark(k){
+  const p = thPart(k), txt = S.th.ans[k] || '';
+  if (!txt.trim()) return null;
+  if (p.short) return {m: THEORY.markShort(p.model, p.mk, txt)};
+  return THEORY.markPart(p, txt);
+}
 function theoryView(){
-  const T = S.th, c = CLASSES[T.cls - 1], L = 'abc';
-  const total = Object.keys(T.marks).reduce((a, k) => a + T.marks[k], 0), max = T.qs.length * 10, done = Object.keys(T.marks).length === T.qs.length * 3;
+  const T = S.th, c = CLASSES[T.cls - 1], L = 'abcd';
+  const all = []; T.qs.forEach((g, i) => g.parts.forEach((_, j) => all.push(i + '-' + j)));
+  const total = Object.keys(T.marks).reduce((a, k) => a + T.marks[k], 0), max = T.qs.reduce((a, g) => a + g.parts.reduce((x, p) => x + p.mk, 0), 0), done = all.every(k => T.marks[k] !== undefined);
   return `<div class="qbar"><div class="wrap"><button class="x" data-a="thexit" aria-label="${t('Back', 'Retour')}">✕</button><div class="t">${cname(c)} · ${subjName(T.subj)} · ${t('Theory', 'Théorie')} ${T.n}</div><div class="t">${total}/${max}</div></div></div>
-  <main class="wrap"><p class="sub">${t('Answer in your exercise book first. Then tap “Show answer” and mark yourself: full marks, half marks or zero.', 'Réponds d’abord dans ton cahier. Puis touche « Voir la réponse » et note-toi : tous les points, la moitié ou zéro.')}</p>
-  ${T.qs.map((g, i) => `<div class="sheet thq"><h3>${t('Question', 'Question')} ${i + 1} <small>(10 ${t('marks', 'points')})</small></h3>
-    ${g.map((q, j) => { const k = i + '-' + j, mk = TH_MARKS[j], sh = T.shown[k], got = T.marks[k];
+  <main class="wrap"><p class="sub">${t('Type your answer in the box and tap “Mark my answer” – the app marks it against the marking scheme. Or write in your exercise book, tap “Show answer” and mark yourself. You can always change the mark.', 'Écris ta réponse et touche « Corriger » – l’application la corrige avec le barème. Ou écris dans ton cahier, touche « Voir la réponse » et note-toi. Tu peux toujours changer la note.')}</p>
+  ${T.qs.map((g, i) => `<div class="sheet thq"><h3>${t('Question', 'Question')} ${i + 1} <small>(${g.parts.reduce((x, p) => x + p.mk, 0)} ${t('marks', 'points')})</small></h3>${g.stem ? `<p class="stem">${g.stem}</p>` : ''}
+    ${g.parts.map((q, j) => { const k = i + '-' + j, mk = q.mk, sh = T.shown[k], got = T.marks[k], au = T.auto[k], typed = (T.ans[k] || '').trim();
       return `<div class="thp"><div class="q"><b>(${L[j]})</b> ${q.q} <small>[${mk}]</small></div>
-      ${sh ? `<div class="ma"><b>${t('Model answer:', 'Corrigé :')}</b> ${q.ans}<br>${q.exp}</div>
-        <div class="selfm">${[[mk, t('Full', 'Tout')], [Math.floor(mk / 2), t('Half', 'Moitié')], [0, t('Zero', 'Zéro')]].map(([v, lab]) => `<button class="btn sm ${got === v ? 'gold' : 'ghost'}" data-a="thmark" data-c="${k}|${v}">${lab} (${v})</button>`).join('')}</div>`
-      : `<button class="btn sm" data-a="thshow" data-c="${k}">${t('Show answer', 'Voir la réponse')}</button>`}</div>`; }).join('')}
+      ${sh ? `${typed ? `<div class="mine"><b>${t('Your answer:', 'Ta réponse :')}</b> ${esc(typed)}</div>` : ''}
+        ${au !== undefined ? `<div class="auto ${au === mk ? 'ok' : au === 0 ? 'no' : 'part'}">${t('Marked:', 'Note :')} <b>${au}/${mk}</b>${au < mk ? ' – ' + t('compare with the model answer below and add marks if your answer means the same thing.', 'compare avec le corrigé et ajoute des points si ta réponse veut dire la même chose.') : ' ✓'}</div>` : ''}
+        <div class="ma"><b>${t('Model answer:', 'Corrigé :')}</b> ${q.model}${q.exp ? '<br>' + q.exp : ''}</div>
+        <div class="selfm"><span class="sub">${t('Your mark:', 'Ta note :')}</span> ${Array.from({length: mk + 1}, (_, v) => `<button class="btn sm ${got === v ? 'gold' : 'ghost'}" data-a="thmark" data-c="${k}|${v}">${v}</button>`).join('')}</div>`
+      : `<textarea class="tha" data-th="${k}" rows="${mk >= 4 ? 4 : 2}" placeholder="${t('Type your answer here…', 'Écris ta réponse ici…')}">${esc(T.ans[k] || '')}</textarea>
+        <div class="selfm"><button class="btn sm" data-a="thcheck" data-c="${k}">${t('Mark my answer', 'Corriger')}</button> <button class="btn sm ghost" data-a="thshow" data-c="${k}">${t('Show answer', 'Voir la réponse')}</button></div>`}</div>`; }).join('')}
   </div>`).join('')}
   <div class="acts">${done ? `<button class="btn gold" data-a="thdone">${t('Save my score', 'Enregistrer ma note')} (${total}/${max})</button>` : `<span class="sub">${t('Mark every part to save your score.', 'Note chaque partie pour enregistrer ta note.')}</span>`}</div>
   </main>`;
@@ -3338,6 +3927,7 @@ function render(){
   document.documentElement.lang = lang();
   app.innerHTML = v === 'home' ? home() : v === 'class' ? classView() : v === 'quiz' ? quizView() : v === 'mock' ? mockView() : v === 'result' ? resultView() : v === 'progress' ? progressView() : v === 'theory' ? theoryView() : tutorView();
   const nm = $('#nm'); if (nm) nm.addEventListener('input', () => store.set('name', nm.value.trim()));
+  if (v === 'theory') document.querySelectorAll('textarea[data-th]').forEach(ta => ta.addEventListener('input', () => { S.th.ans[ta.dataset.th] = ta.value; }));
   if (v === 'quiz'){ const nb = $('#nextb'); if (nb) nb.focus({preventScroll:true}); }
   if (v === 'tutor'){ const qc = $('#qc'); if (qc) qc.addEventListener('change', () => { S.qcls = +qc.value; }); }
 }
@@ -3355,10 +3945,11 @@ function act(a, c, el, ev){
   if (a === 'progress') return go('progress');
   if (a === 'theory') return startTheory(+c);
   if (a === 'thshow'){ S.th.shown[c] = 1; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (a === 'thcheck'){ const ta = document.querySelector(`textarea[data-th="${c}"]`); if (ta) S.th.ans[c] = ta.value; const r = thAutoMark(c); if (!r){ if (ta){ ta.focus(); ta.placeholder = t('Type your answer first, or tap “Show answer”.', 'Écris d’abord ta réponse, ou touche « Voir la réponse ».'); } return; } S.th.auto[c] = r.m; S.th.marks[c] = r.m; S.th.shown[c] = 1; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
   if (a === 'thmark'){ const [k, v] = String(c).split('|'); S.th.marks[k] = +v; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
   if (a === 'thdone'){ const T = S.th, tot = Object.values(T.marks).reduce((x, y) => x + y, 0), b = best(), k = thKey(T.cls, T.subj, T.n);
     if (b[k] === undefined || tot > b[k]){ b[k] = tot; store.set('best', b); }
-    const h = store.get('hist', []); h.unshift({d: today(), s: T.subj, c: T.cls, l: CLASSES[T.cls - 1].n + ' · ' + subjNameEn(T.subj) + ' · Theory ' + T.n, sc: tot, n: T.qs.length * 10}); store.set('hist', h.slice(0, 30));
+    const h = store.get('hist', []); h.unshift({d: today(), s: T.subj, c: T.cls, l: CLASSES[T.cls - 1].n + ' · ' + subjNameEn(T.subj) + ' · Theory ' + T.n, sc: tot, n: T.qs.reduce((x, g) => x + g.parts.reduce((y, p) => y + p.mk, 0), 0)}); store.set('hist', h.slice(0, 30));
     S.cls = T.cls; S.lvl = 4; return go('class'); }
   if (a === 'thexit'){ S.cls = S.th.cls; S.lvl = 4; return go('class'); }
   if (a === 'weak'){ const [sj, cl] = String(c).split('|'); setSubj(sj); S.cls = +cl; return startWeak(+cl, sj); }
