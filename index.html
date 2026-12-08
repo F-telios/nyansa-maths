@@ -135,6 +135,9 @@ section{padding:26px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1b2a20;font-weight:800;display:grid;place-items:center}
 .field{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:18px;min-height:48px;letter-spacing:1px;text-transform:uppercase}
 .msg{margin-top:8px;font-weight:700;min-height:1.4em}.msg.e{color:var(--bad)}.msg.s{color:var(--ok)}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.pstats>div{background:var(--paper,#fffdf6);border:1.5px solid var(--line,#d9d2bd);border-radius:14px;padding:12px;text-align:center}.pstats b{display:block;font-size:24px}.pstats small{color:var(--muted,#6b6b6b)}
+.pg{margin:14px 0}.tp{margin:10px 0}.tpl{display:flex;justify-content:space-between;font-weight:700;font-size:15px}.tpb{height:10px;border-radius:6px;background:#ece6d3;overflow:hidden;margin:4px 0}.tpb i{display:block;height:100%;border-radius:6px}.tp small{color:var(--muted,#6b6b6b)}
+.hr{display:grid;grid-template-columns:90px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px dashed #ddd5bf;font-size:14px}.hr:last-child{border:none}
 .contacts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.wa.sms{background:#1f6fd1}.wa.mail{background:#9b2848}.fcontact a{color:inherit}
 .wa{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;text-decoration:none;min-height:44px}
 .price{font-family:"Baloo 2";font-size:28px;color:var(--board)}
@@ -2663,8 +2666,8 @@ function mockQs(n, l, s, cls){
   return ENGINE.paper(9, 1, 100 + n, h, l).concat(ENGINE.paper(9, 2, 100 + n, h, l)); }
 const mockOpen = (n, cls, s) => n <= CONFIG.freeMocks || hasAccess(cls || 9, s || 'maths');
 const mockKey = (cls, s, n) => +cls === 12 ? 'mock-' + s + '-' + n : 'mock-' + n;
-const zLabel = Z => Z.mode === 'mock' ? mockName(Z.cls) + ' ' + Z.paper + (+Z.cls === 12 ? ' · ' + subjName(Z.subj) : '') : cname(CLASSES[Z.cls - 1]) + ' · ' + subjName(Z.subj) + ' · ' + lvt(Z.lvl) + ' · ' + t('Paper', 'Épreuve') + ' ' + Z.paper;
-const zLabelEn = Z => Z.mode === 'mock' ? mockNameEn(Z.cls) + ' ' + Z.paper + (+Z.cls === 12 ? ' · ' + subjNameEn(Z.subj) : '') : CLASSES[Z.cls - 1].n + ' · ' + subjNameEn(Z.subj) + ' · ' + LV[Z.lvl].t + ' · Paper ' + Z.paper;
+const zLabel = Z => Z.mode === 'weak' ? cname(CLASSES[Z.cls - 1]) + ' · ' + subjName(Z.subj) + ' · ' + t('Weak topics practice', 'Révision des points faibles') : Z.mode === 'mock' ? mockName(Z.cls) + ' ' + Z.paper + (+Z.cls === 12 ? ' · ' + subjName(Z.subj) : '') : cname(CLASSES[Z.cls - 1]) + ' · ' + subjName(Z.subj) + ' · ' + lvt(Z.lvl) + ' · ' + t('Paper', 'Épreuve') + ' ' + Z.paper;
+const zLabelEn = Z => Z.mode === 'weak' ? CLASSES[Z.cls - 1].n + ' · ' + subjNameEn(Z.subj) + ' · Weak topics practice' : Z.mode === 'mock' ? mockNameEn(Z.cls) + ' ' + Z.paper + (+Z.cls === 12 ? ' · ' + subjNameEn(Z.subj) : '') : CLASSES[Z.cls - 1].n + ' · ' + subjNameEn(Z.subj) + ' · ' + LV[Z.lvl].t + ' · Paper ' + Z.paper;
 const freeText = () => CONFIG.freePapers === 1 ? '1' : '1–' + CONFIG.freePapers;
 
 /* ---- install as an app ---- */
@@ -2712,6 +2715,7 @@ function home(){
     <section>
       <div class="sh"><h2>${t('More ways to learn', 'Pour aller plus loin')}</h2></div>
       <div class="how promo">
+        <div><b>📊 ${t('My progress', 'Mes progrès')}${streakInfo().n ? ' · 🔥 ' + streakInfo().n : ''}</b>${t('See your strong and weak topics, practise only what you got wrong, and send a progress report to your parent on WhatsApp.', 'Vois tes points forts et faibles, révise seulement ce que tu as raté et envoie un bilan à ton parent sur WhatsApp.')}<button class="btn gold sm" data-a="progress">${t('Open my progress', 'Voir mes progrès')}</button></div>
         <div><b>🎓 ${t('BECE mock exams', 'Examens blancs BECE')}</b>${t(`${CONFIG.mocks} full JHS 3 mocks: ${CONFIG.mockQuestions} questions in ${CONFIG.mockMinutes} minutes, marked at the end like a real exam. Mock 1 is free.`, `${CONFIG.mocks} examens blancs complets de JHS 3 : ${CONFIG.mockQuestions} questions en ${CONFIG.mockMinutes} minutes, corrigées à la fin comme un vrai examen. L’examen 1 est gratuit.`)}<button class="btn gold sm" data-a="mocks">${t('Try a mock', 'Essayer un examen blanc')}</button></div>
         <div><b>📝 ${t('WASSCE mock exams', 'Examens blancs WASSCE')}</b>${t(`${CONFIG.mocks} SHS 3 mocks in each of Core Maths, Elective Maths, Physics and Chemistry: ${CONFIG.mockQuestions} questions in ${CONFIG.mockMinutes} minutes, covering all three years. Mock 1 is free.`, `${CONFIG.mocks} examens blancs de SHS 3 dans chaque matière (maths tronc commun, maths option, physique, chimie) : ${CONFIG.mockQuestions} questions en ${CONFIG.mockMinutes} minutes, sur les trois années. L’examen 1 est gratuit.`)}<button class="btn gold sm" data-a="wmocks">${t('Try a WASSCE mock', 'Essayer un examen WASSCE')}</button></div>
         <div><b>👨‍👩‍👧 ${t('Family price', 'Tarif famille')}</b>${esc(t(CONFIG.familyPrice, CONFIG.familyPriceFr))}.<a class="btn ghost sm" href="${waLink('Hello, I would like the Nyansa Maths family price for my children. Their classes: ____')}" target="_blank" rel="noopener">${t('Ask on WhatsApp', 'Demander sur WhatsApp')}</a></div>
@@ -2755,6 +2759,56 @@ function classView(){
   </section></main>${foot()}`;
 }
 
+/* ---- progress tracking (stored on this device) ---- */
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function streakInfo(){ const st = store.get('streak', {last:'', n:0}); if (!st.last) return {n:0, today:false};
+  const diff = Math.round((Date.parse(today()) - Date.parse(st.last)) / 864e5); return {n: diff <= 1 ? st.n : 0, today: diff === 0}; }
+function recordResult(Z){
+  const all = store.get('stats', {}), k = Z.subj + '|' + Z.cls, T = all[k] || {};
+  Z.qs.forEach((q, i) => { const tp = q.topic || 'General', ok = q.opts[Z.picked[i]] === q.ans; const r = T[tp] || [0, 0]; if (Z.picked[i] !== undefined){ r[1]++; if (ok) r[0]++; } T[tp] = r; });
+  all[k] = T; store.set('stats', all);
+  const h = store.get('hist', []); h.unshift({d: today(), s: Z.subj, c: Z.cls, l: zLabelEn(Z), sc: Z.score, n: Z.qs.length}); store.set('hist', h.slice(0, 30));
+  const st = store.get('streak', {last:'', n:0}), td = today();
+  if (st.last !== td){ const diff = st.last ? Math.round((Date.parse(td) - Date.parse(st.last)) / 864e5) : 99; store.set('streak', {last: td, n: diff === 1 ? st.n + 1 : 1}); }
+}
+function topicRows(sj, cls){ const T = store.get('stats', {})[sj + '|' + cls] || {};
+  return Object.keys(T).map(tp => ({tp, ok: T[tp][0], n: T[tp][1], p: T[tp][1] ? Math.round(T[tp][0] / T[tp][1] * 100) : 0})).filter(r => r.n > 0).sort((a, b) => a.p - b.p || b.n - a.n); }
+const weakTopics = (sj, cls) => topicRows(sj, cls).filter(r => r.n >= 2 && r.p < 60).slice(0, 4).map(r => r.tp);
+function weakQs(sj, cls, topics){
+  const out = [], seen = {}, lvls = isShs(cls) ? [0, 1, 2] : [0, 1, 2], seed = Math.floor(Math.random() * 5000);
+  for (let p = 0; p < 60 && out.length < CONFIG.questionsPerPaper; p++){
+    const qs = genQs(sj, cls, lvls[p % 3], 2000 + seed + p, lang());
+    qs.forEach(q => { if (out.length < CONFIG.questionsPerPaper && topics.includes(q.topic) && !seen[q.q]){ seen[q.q] = 1; out.push(q); } });
+  }
+  return out;
+}
+function startWeak(cls, sj){
+  if (!hasAccess(cls, sj)){ openPay(cls); return; }
+  const tps = weakTopics(sj, cls); if (!tps.length) return;
+  const qs = weakQs(sj, cls, tps); if (!qs.length) return;
+  S.quiz = { mode:'weak', subj: sj, cls, lvl: 0, paper: 0, topics: tps, qs, i:0, picked:[], score:0, start:Date.now() };
+  go('quiz');
+}
+function progressView(){
+  const st = streakInfo(), hist = store.get('hist', []), all = store.get('stats', {}), name = store.get('name', '');
+  const groups = Object.keys(all).map(k => { const [sj, c] = k.split('|'); return {sj, cls:+c, rows: topicRows(sj, +c)}; }).filter(g => g.rows.length && SUBJ[g.sj] && CLASSES[g.cls - 1]);
+  const bar = r => `<div class="tp"><div class="tpl"><span>${esc(topicName(r.tp))}</span><b>${r.p}%</b></div><div class="tpb"><i style="width:${Math.max(4, r.p)}%;background:${r.p >= 75 ? 'var(--ok,#1e7d3a)' : r.p >= 50 ? '#d39b1c' : '#c0392b'}"></i></div><small>${r.ok}/${r.n} ${t('correct', 'justes')}</small></div>`;
+  const report = g => { const strong = g.rows.filter(r => r.p >= 75).map(r => topicName(r.tp)), weak = g.rows.filter(r => r.p < 60).map(r => topicName(r.tp)), tot = g.rows.reduce((a, r) => a + r.n, 0), ok = g.rows.reduce((a, r) => a + r.ok, 0);
+    return `${name || 'My child'}'s progress on ${CONFIG.brand} (${CLASSES[g.cls - 1].n} ${SUBJ[g.sj].en}): ${ok}/${tot} questions correct (${tot ? Math.round(ok / tot * 100) : 0}%).` + (strong.length ? `\nStrong: ${strong.join(', ')}.` : '') + (weak.length ? `\nNeeds practice: ${weak.join(', ')}.` : '') + `\nPractice streak: ${st.n} day(s). ${CONFIG.siteUrl}`; };
+  return `<main class="wrap">
+    <div class="sh"><h2>📊 ${t('My progress', 'Mes progrès')}</h2><button class="btn ghost sm" data-a="home">← ${t('Home', 'Accueil')}</button></div>
+    <div class="pstats"><div><b>🔥 ${st.n}</b><small>${t('day streak', 'jours d’affilée')}</small></div><div><b>${hist.length}</b><small>${t('papers done', 'épreuves faites')}</small></div><div><b>${hist.length ? Math.round(hist.reduce((a, h) => a + h.sc / h.n, 0) / hist.length * 100) : 0}%</b><small>${t('average score', 'note moyenne')}</small></div></div>
+    <p class="sub">${st.today ? t('Well done, you practised today! Come back tomorrow to keep your streak.', 'Bravo, tu t’es entraîné aujourd’hui ! Reviens demain pour garder ta série.') : t('Do one paper today to keep your streak going.', 'Fais une épreuve aujourd’hui pour continuer ta série.')}</p>
+    ${groups.length ? groups.map(g => { const w = weakTopics(g.sj, g.cls); return `<section class="sheet pg">
+      <div class="sh"><h2>${cname(CLASSES[g.cls - 1])} · ${SUBJ[g.sj].icon} ${subjName(g.sj)}</h2></div>
+      ${g.rows.map(bar).join('')}
+      <div class="acts">${w.length ? `<button class="btn gold" data-a="weak" data-c="${g.sj}|${g.cls}">🎯 ${t('Practise my weak topics', 'Réviser mes points faibles')}</button>` : `<span class="sub">${t('No weak topics yet. Keep going!', 'Pas encore de points faibles. Continue !')}</span>`}
+      <a class="wa" href="https://wa.me/?text=${encodeURIComponent(report(g))}" target="_blank" rel="noopener">${t('Send report to parent', 'Envoyer le bilan au parent')}</a></div>
+    </section>`; }).join('') : `<div class="sheet"><p>${t('Finish a paper and your strong and weak topics will appear here.', 'Termine une épreuve et tes points forts et faibles apparaîtront ici.')}</p></div>`}
+    ${hist.length ? `<section><div class="sh"><h2>${t('Recent papers', 'Épreuves récentes')}</h2></div><div class="sheet">${hist.slice(0, 10).map(h => `<div class="hr"><span>${esc(h.d)}</span><span>${esc(h.l)}</span><b>${h.sc}/${h.n}</b></div>`).join('')}</div></section>` : ''}
+    <p class="sub">${t('Progress is saved on this phone only.', 'Les progrès sont enregistrés sur ce téléphone uniquement.')}</p>
+  </main>`;
+}
 function startQuiz(p){
   if (!isOpen(S.cls, p)){ openPay(S.cls); return; }
   S.quiz = { subj: subj(), cls:S.cls, lvl:S.lvl, paper:p, qs: genQs(subj(), S.cls, S.lvl, p, lang()), i:0, picked:[], score:0, start:Date.now() };
@@ -2781,14 +2835,14 @@ function submitMock(auto){
   const Z = S.quiz; clearInterval(timerId);
   Z.score = Z.qs.reduce((a, q, i) => a + (q.opts[Z.picked[i]] === q.ans ? 1 : 0), 0); Z.end = Date.now(); Z.auto = !!auto;
   const b = best(), k = mockKey(Z.cls, Z.subj, Z.paper); if (b[k] === undefined || Z.score > b[k]){ b[k] = Z.score; store.set('best', b); }
-  $('#modal').innerHTML = ''; go('result');
+  recordResult(Z); $('#modal').innerHTML = ''; go('result');
 }
 function mockView(){
   const Z = S.quiz, q = Z.qs[Z.i], L = 'ABCD', pk = Z.picked[Z.i], done = Z.picked.filter(x => x !== undefined).length, last = Z.i + 1 >= Z.qs.length;
   return `
   <div class="qbar"><div class="wrap"><button class="x" data-a="exit" aria-label="${t('Leave this mock', 'Quitter l’examen')}">✕</button>
     <div class="t">${zLabel(Z)}</div>${langSwitch(true)}<div class="score" id="timer">⏱ ${mmss(Z.deadline - Date.now())}</div></div></div>
-  <div class="prog"><i style="width:${done / Z.qs.length * 100}%"></i></div>
+  <div class="pstats"><i style="width:${done / Z.qs.length * 100}%"></i></div>
   <main class="wrap"><div class="sheet">
     <div class="qn">${t('Question', 'Question')} ${Z.i + 1} ${t('of', 'sur')} ${Z.qs.length} <span class="chip">${done} ${t('answered', 'répondues')}</span></div>
     <div class="qtext">${q.q}</div>
@@ -2807,7 +2861,7 @@ function quizView(){
   return `
   <div class="qbar"><div class="wrap"><button class="x" data-a="exit" aria-label="${t('Leave this paper', 'Quitter cette épreuve')}">✕</button>
     <div class="t">${zLabel(Z)}</div>${langSwitch(true)}<div class="score" aria-label="Score">✓ ${Z.score}</div></div></div>
-  <div class="prog"><i style="width:${(Z.i + (answered ? 1 : 0)) / Z.qs.length * 100}%"></i></div>
+  <div class="pstats"><i style="width:${(Z.i + (answered ? 1 : 0)) / Z.qs.length * 100}%"></i></div>
   <main class="wrap"><div class="sheet">
     <div class="qn">${t('Question', 'Question')} ${Z.i + 1} ${t('of', 'sur')} ${Z.qs.length} <span class="chip">${esc(topicName(q.topic))}</span></div>
     <div class="qtext">${q.q}</div>
@@ -2829,7 +2883,7 @@ function resultView(){
   const isMock = Z.mode === 'mock', A = isMock ? 'mock' : 'paper';
   const share = t(`${name ? name + ' scored' : 'Score:'} ${Z.score}/${n} (${pct}%) — ${CONFIG.brand}, ${zLabelEn(Z)}. Try it: ${CONFIG.siteUrl}`, `${name ? name + ' a obtenu' : 'Note :'} ${Z.score}/${n} (${pct} %) — ${CONFIG.brand}, ${zLabel(Z)}. Essaie : ${CONFIG.siteUrl}`);
   const lesson = `Hello ${CONFIG.tutorName}, I would like to book maths lessons for ${name || 'my child'}. Result on ${CONFIG.brand}: ${zLabelEn(Z)} — ${Z.score}/${n}.`;
-  const hasNext = Z.paper < (isMock ? CONFIG.mocks : CONFIG.papersPerLevel);
+  const hasNext = Z.mode !== 'weak' && Z.paper < (isMock ? CONFIG.mocks : CONFIG.papersPerLevel);
   return `
   <div class="qbar"><div class="wrap"><button class="x" data-a="toclass" aria-label="${t('Back to papers', 'Retour aux épreuves')}">✕</button><div class="t">${zLabel(Z)}</div>${langSwitch(true)}</div></div>
   <main class="wrap"><div class="sheet res">
@@ -2838,7 +2892,8 @@ function resultView(){
     <p class="sub">${name ? esc(name) + ' · ' : ''}${zLabel(Z)} · ${t('about', 'environ')} ${mins} min${Z.auto ? ' · ' + t('time ran out', 'temps écoulé') : ''}</p>
     <div class="acts">
       ${hasNext ? `<button class="btn gold" data-a="${A}" data-c="${Z.paper + 1}">${isMock ? t('Next mock →', 'Examen suivant →') : t('Next paper →', 'Épreuve suivante →')}</button>` : ''}
-      <button class="btn" data-a="${A}" data-c="${Z.paper}">${t('Try again', 'Recommencer')}</button>
+      ${Z.mode === 'weak' ? `<button class="btn gold" data-a="weak" data-c="${Z.subj}|${Z.cls}">🎯 ${t('Another weak-topics paper', 'Une autre révision')}</button>` : `<button class="btn" data-a="${A}" data-c="${Z.paper}">${t('Try again', 'Recommencer')}</button>`}
+      <button class="btn ghost" data-a="progress">📊 ${t('My progress', 'Mes progrès')}</button>
       <button class="btn ghost" data-a="toclass">${t('All papers', 'Toutes les épreuves')}</button>
       <a class="wa" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">${t('Share score on WhatsApp', 'Partager la note sur WhatsApp')}</a>
     </div>
@@ -3026,7 +3081,7 @@ function copyText(txt){
 function render(){
   const v = S.view, app = $('#app');
   document.documentElement.lang = lang();
-  app.innerHTML = v === 'home' ? home() : v === 'class' ? classView() : v === 'quiz' ? quizView() : v === 'mock' ? mockView() : v === 'result' ? resultView() : tutorView();
+  app.innerHTML = v === 'home' ? home() : v === 'class' ? classView() : v === 'quiz' ? quizView() : v === 'mock' ? mockView() : v === 'result' ? resultView() : v === 'progress' ? progressView() : tutorView();
   const nm = $('#nm'); if (nm) nm.addEventListener('input', () => store.set('name', nm.value.trim()));
   if (v === 'quiz'){ const nb = $('#nextb'); if (nb) nb.focus({preventScroll:true}); }
   if (v === 'tutor'){ const qc = $('#qc'); if (qc) qc.addEventListener('change', () => { S.qcls = +qc.value; }); }
@@ -3034,7 +3089,7 @@ function render(){
 function setLang(l){
   if (l === lang()) return;
   store.set('lang', l); stopAudio();
-  if (S.quiz && (S.view === 'quiz' || S.view === 'mock' || S.view === 'result')) S.quiz.qs = S.quiz.mode === 'mock' ? mockQs(S.quiz.paper, l, S.quiz.subj, S.quiz.cls) : genQs(S.quiz.subj, S.quiz.cls, S.quiz.lvl, S.quiz.paper, l);
+  if (S.quiz && S.quiz.mode !== 'weak' && (S.view === 'quiz' || S.view === 'mock' || S.view === 'result')) S.quiz.qs = S.quiz.mode === 'mock' ? mockQs(S.quiz.paper, l, S.quiz.subj, S.quiz.cls) : genQs(S.quiz.subj, S.quiz.cls, S.quiz.lvl, S.quiz.paper, l);
   render();
 }
 function act(a, c, el, ev){
@@ -3042,6 +3097,8 @@ function act(a, c, el, ev){
   if (a === 'subj'){ setSubj(c); if (!hasMock(S.cls, c) && S.lvl === 3) S.lvl = 0; return render(); }
   if (a === 'stage'){ store.set('stage', c); return render(); }
   if (a === 'home') return go('home');
+  if (a === 'progress') return go('progress');
+  if (a === 'weak'){ const [sj, cl] = String(c).split('|'); setSubj(sj); S.cls = +cl; return startWeak(+cl, sj); }
   if (a === 'class'){ S.cls = +c; store.set('stage', isShs(c) ? 'shs' : 'basic'); S.lvl = store.get('lvl' + c, 0); if (!hasMock(S.cls) && S.lvl === 3) S.lvl = 0; return go('class'); }
   if (a === 'lvl'){ S.lvl = +c; store.set('lvl' + S.cls, S.lvl); return render(); }
   if (a === 'paper'){ if (S.quiz && S.view === 'result'){ S.cls = S.quiz.cls; S.lvl = S.quiz.lvl; if (S.quiz.subj) setSubj(S.quiz.subj); } return startQuiz(+c); }
@@ -3069,7 +3126,7 @@ function act(a, c, el, ev){
   if (a === 'fante') return playFante();
   if (a === 'pick'){ const Z = S.quiz; if (Z.picked[Z.i] !== undefined) return; Z.picked[Z.i] = +c; if (Z.qs[Z.i].opts[+c] === Z.qs[Z.i].ans) Z.score++; return render(); }
   if (a === 'next'){ stopAudio(); const Z = S.quiz; if (Z.i + 1 < Z.qs.length){ Z.i++; return go('quiz'); }
-    Z.end = Date.now(); const b = best(), k = key(Z.cls, Z.lvl, Z.paper, Z.subj); if (b[k] === undefined || Z.score > b[k]){ b[k] = Z.score; store.set('best', b); } return go('result'); }
+    Z.end = Date.now(); recordResult(Z); if (Z.mode !== 'weak'){ const b = best(), k = key(Z.cls, Z.lvl, Z.paper, Z.subj); if (b[k] === undefined || Z.score > b[k]){ b[k] = Z.score; store.set('best', b); } } return go('result'); }
   if (a === 'exit'){ $('#modal').innerHTML = `<div class="modal" data-a="close"><div class="box"><h2>${t('Leave this paper?', 'Quitter cette épreuve ?')}</h2><p class="sub">${t('Your answers on this paper will not be saved.', 'Tes réponses à cette épreuve ne seront pas enregistrées.')}</p><div class="nav"><button class="btn ghost" data-a="close">${t('Keep going', 'Continuer')}</button><button class="btn" data-a="leave">${t('Leave', 'Quitter')}</button></div></div></div>`; return; }
   if (a === 'leave'){ stopAudio(); clearInterval(timerId); $('#modal').innerHTML = ''; if (S.quiz){ S.cls = S.quiz.cls; S.lvl = S.quiz.lvl; if (S.quiz.subj) setSubj(S.quiz.subj); } return go('class'); }
   if (a === 'toclass'){ S.cls = S.quiz.cls; S.lvl = S.quiz.lvl; if (S.quiz.subj) setSubj(S.quiz.subj); return go('class'); }
